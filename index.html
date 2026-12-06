@@ -82,7 +82,7 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-18px)}}
 @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(115vh) rotate(540deg)}}
 /* campo minado */
-.ocg{height:min(100%,62vh);display:grid;gap:4px;padding:10px;border-radius:16px;background:#06264a}
+.ocg{height:min(100%,74vh);max-width:100%;display:grid;gap:4px;padding:10px;border-radius:16px;background:#06264acc;box-shadow:0 10px 40px #0008}
 .oc{border-radius:6px;background:linear-gradient(#1e6fd6,#0d47a1);position:relative;display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden}
 .oc.w{background:#0a3363}.oc.w::after{content:'';width:42%;height:42%;border-radius:50%;border:3px solid #ffffff55}
 .oc.h{background:#c81e1e}.oc.s{background:#4b5563}.oc.rv{background:#2f855a}.oc.last{box-shadow:0 0 0 3px var(--yel)}
@@ -102,11 +102,45 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 .join p{margin:0;font-size:18px}
 #qr{background:#fff;padding:12px;border-radius:16px}
 .code{font-family:"Baloo 2",system-ui,sans-serif;font-size:48px;letter-spacing:.12em;color:var(--cyan);line-height:1}
-#game{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;min-height:0}
-#game.full{grid-template-columns:minmax(0,1fr)}#game.full>.side{display:none}
-.stage{position:relative;border-radius:22px;overflow:hidden;background:#0c0620;box-shadow:0 20px 60px #0008;min-height:0}
-#kStage,#gArea{position:absolute;inset:0}
-#gArea{padding:26px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+#game{display:flex;min-height:0}
+.stage{position:relative;flex:1;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#0c0620;box-shadow:0 20px 60px #0008;min-height:0}
+.strip{display:flex;align-items:center;gap:18px;padding:6px 16px;min-height:54px;background:#0009;border-bottom:1px solid #ffffff1a;overflow:hidden;z-index:7;flex:none}
+.strip #gSide{display:flex;align-items:center;gap:18px;min-width:0;overflow:hidden;flex:1}
+.strip .panel{background:none;border:0;padding:0;border-radius:0;display:flex;align-items:center;gap:12px;min-width:0;max-height:none!important;flex-direction:row!important}
+.strip h2{font-size:15px;margin:0;color:var(--mut);white-space:nowrap;font-family:Nunito,system-ui,sans-serif;font-weight:800}
+.strip .q{flex-direction:row;flex-wrap:nowrap;gap:16px;overflow:hidden}
+.strip .q li{gap:6px;flex:none}.strip .q li>div{flex:none}
+.strip .q .av,.strip .chip .av{width:30px;height:30px;font-size:17px}
+.strip .q .t{font-size:15px}.strip .q small{font-size:12px}.strip .q .pts{font-size:20px}.strip .q .n{display:none}
+.strip p,.strip .mut{margin:0!important;font-size:14px;white-space:nowrap}
+.strip .vs{flex-direction:row;font-size:16px;gap:18px}.strip .vs .hint{display:none}
+.strip .keys{margin:0;font-size:14px}.strip .btns button{padding:5px 10px;min-height:32px;font-size:14px}
+.strip .bigname{font-size:22px}.strip .hint{display:none}
+#rankStrip{margin-left:auto;display:flex;align-items:center;gap:14px;flex:none}
+#rankStrip .lbl{color:var(--mut);font-size:14px;font-weight:800}
+.rchip{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;white-space:nowrap}.rchip .av{width:30px;height:30px;font-size:17px}.rchip .md{width:22px;height:22px;font-size:12px}
+.rchip b{color:var(--yel);font-family:"Baloo 2",system-ui,sans-serif;font-size:19px}
+.stage.nostrip .strip{display:none}
+.play{position:relative;flex:1;min-height:0;overflow:hidden;background:#0c0620}
+.play::before,.play::after{content:'';position:absolute;pointer-events:none;z-index:0}
+#kStage,#gArea{position:absolute;inset:0;z-index:1}
+/* cenários */
+.play[data-g=minado]{background:radial-gradient(ellipse at 50% -20%,#2a86d6,transparent 60%),linear-gradient(#0b3f75,#031a33)}
+.play[data-g=minado]::before,.play[data-g=minado]::after{left:0;right:0;bottom:0;height:26%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 35 Q50 5 100 35 T200 35 T300 35 T400 35 V100 H0z' fill='%2360a5fa'/%3E%3C/svg%3E") repeat-x;background-size:420px 100%;opacity:.18;animation:ondas 14s linear infinite}
+.play[data-g=minado]::after{height:18%;opacity:.25;background-size:300px 100%;animation-duration:9s;animation-direction:reverse}
+@keyframes ondas{to{background-position-x:420px}}
+.play[data-g=forca]{background:radial-gradient(ellipse at 25% 20%,#2f5a44,transparent 60%),radial-gradient(ellipse at 80% 90%,#26493a,transparent 55%),#1b3a2b;box-shadow:inset 0 0 0 14px #6b4423,inset 0 0 0 19px #3f2713,inset 0 0 60px 20px #0006}
+.play[data-g=forca]::after{left:6%;right:6%;bottom:14px;height:10px;background:linear-gradient(90deg,#f5f5f4 0 4%,transparent 4% 9%,#fde68a 9% 12%,transparent 12%);border-radius:3px}
+.play[data-g=quiz]{background:radial-gradient(ellipse 28% 75% at 18% -5%,#ffd23f40,transparent 70%),radial-gradient(ellipse 28% 75% at 82% -5%,#ff3d8b40,transparent 70%),radial-gradient(ellipse 30% 70% at 50% -10%,#3de0ff2e,transparent 70%),linear-gradient(#2a0f5c,#140632 72%,#3b1b73 72.3%,#1b0b3c)}
+.play[data-g=lig4]{background:radial-gradient(circle at 82% 30%,#fde68a 0 5%,#fb923c55 6%,transparent 22%),linear-gradient(#1e1b4b,#4338ca 50%,#c2410c 88%,#14532d 88%)}
+.play[data-g=velha]{background:repeating-linear-gradient(90deg,#ff3d8b1c 0 2px,transparent 2px 64px),repeating-linear-gradient(0deg,#3de0ff1c 0 2px,transparent 2px 64px),radial-gradient(ellipse at 50% 50%,#24104f,#0a0618 75%)}
+.play[data-g=stop]{background:linear-gradient(90deg,#facc15 0 10px,transparent 10px calc(100% - 10px),#facc15 calc(100% - 10px)),radial-gradient(#ffffff0a 1px,transparent 1.5px) 0 0/7px 7px,#26262d}
+.play[data-g=desenho]{background:radial-gradient(circle at 8% 18%,#ff3d8b55 0 5%,transparent 5.5%),radial-gradient(circle at 93% 82%,#3de0ff55 0 7%,transparent 7.5%),radial-gradient(circle at 97% 4%,#ffd23f44 0 3%,transparent 3.5%),radial-gradient(circle at 12% 88%,#7dffa855 0 6%,transparent 6.5%),radial-gradient(circle at 50% 96%,#a26bff44 0 5%,transparent 5.5%),#2a2140}
+.play[data-g=impostor]{background:radial-gradient(ellipse 35% 80% at 50% -10%,#ffffff26,transparent 70%),radial-gradient(ellipse at 50% 120%,#7f1d1d55,transparent 60%),#0a0a0f}
+.play[data-g=mimica]{background:linear-gradient(90deg,#5c0f0f,#b91c1c 3%,#7f1d1d 6%,#b91c1c 9%,#5c0f0f 11%,transparent 11% 89%,#5c0f0f 89%,#b91c1c 91%,#7f1d1d 94%,#b91c1c 97%,#5c0f0f),radial-gradient(ellipse 40% 70% at 50% 0,#ffe4a033,transparent 70%),radial-gradient(ellipse at 50% 110%,#3a1414,#140707 70%)}
+.play[data-g=mimica]::before{left:0;right:0;top:0;height:5%;background:repeating-linear-gradient(90deg,#991b1b 0 40px,#b91c1c 40px 80px);border-bottom:3px solid #facc15}
+.play[data-g=tele]{background:radial-gradient(ellipse at 50% 120%,#1d4ed8aa,transparent 60%),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 80px),#0a0f2c}
+#gArea{padding:20px 26px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
 #player{position:absolute;inset:0;width:100%;height:100%}
 .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px;background:radial-gradient(circle at 50% 30%,#3a1675,#120a2a 70%)}
 .cover h2{font-size:52px;color:var(--yel)}
@@ -142,13 +176,13 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 .who{display:flex;gap:10px;flex-wrap:wrap}
 .vs{display:flex;flex-direction:column;gap:12px;font-size:22px}
 /* tabuleiros */
-.b3{height:min(100%,62vh);aspect-ratio:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:12px}
+.b3{height:min(100%,66vh);aspect-ratio:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:12px}
 .cell{position:relative;background:#ffffff12;border-radius:20px;display:grid;place-items:center}
 .cell.hl{background:#ffd23f40;box-shadow:0 0 0 4px var(--yel) inset}
 .mk{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:13vh;line-height:1}
 .mk.X{color:var(--pink)}.mk.O{color:var(--cyan)}
 .cell .av{position:absolute;right:8%;bottom:8%;width:30%;height:auto;aspect-ratio:1;font-size:4vh;border-width:3px}
-.b4{height:min(100%,60vh);aspect-ratio:7/6;display:grid;grid-template:repeat(6,1fr)/repeat(7,1fr);gap:8px;background:#1d4ed8;padding:12px;border-radius:22px;box-shadow:0 12px 30px #0008}
+.b4{height:min(100%,64vh);aspect-ratio:7/6;display:grid;grid-template:repeat(6,1fr)/repeat(7,1fr);gap:8px;background:#1d4ed8;padding:12px;border-radius:22px;box-shadow:0 12px 30px #0008}
 .slot{border-radius:50%;background:#0c0620;display:grid;place-items:center;overflow:hidden}
 .slot.R{background:var(--red)}.slot.A{background:var(--yel)}
 .slot.hl{box-shadow:0 0 0 5px #fff}
@@ -181,6 +215,10 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 .tptext{position:absolute;left:8%;right:8%;top:0;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;font-weight:700;font-size:clamp(40px,6.4vh,68px);line-height:1.42;color:#fff;letter-spacing:.005em;will-change:transform}
 .tptext span{transition:color .4s}
 .tptext span.ok{color:#8b949e}
+.tptext span.b{color:#9ee7ff}.tptext span.b.ok{color:#5d8a99}
+.tph{display:block;font-size:.5em;letter-spacing:.2em;color:#ffd23f;margin:.6em 0 .1em;line-height:1.3}
+.tph.who{display:flex;align-items:center;gap:12px;letter-spacing:0;font-size:.55em;color:#fff;margin:.5em 0 0}
+.tph.who .av{width:1.6em;height:1.6em;font-size:1em}.tph.who.s0{color:#fff}.tph.who.s1{color:#9ee7ff}
 .onair{display:inline-flex;align-items:center;gap:8px;background:#e11d48;color:#fff;font-weight:800;padding:6px 14px;border-radius:10px;font-size:20px}
 .onair i{width:12px;height:12px;border-radius:50%;background:#fff;animation:pisca 1s infinite}
 @keyframes pisca{50%{opacity:.2}}
@@ -258,6 +296,7 @@ details summary{cursor:pointer;font-weight:800}
 .colors button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:3px solid #fff3}
 .colors button.sel{border-color:#fff;outline:0}
 .lst{margin:0;padding-left:18px}
+.pcmw{overflow:auto;max-height:58vh;border-radius:12px;background:#06264a;padding:4px;-webkit-overflow-scrolling:touch}
 .pcm{display:grid;gap:3px}
 .pcm button{aspect-ratio:1;padding:0;min-height:0;border-radius:5px;font-size:15px;background:linear-gradient(#7357dc,#4a2fa8);position:relative;display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif}
 .pcm button:disabled{opacity:1}.pcm button.op{background:#ffffff12}.pcm button.boom{background:#e11d48}
@@ -295,7 +334,9 @@ details summary{cursor:pointer;font-weight:800}
   </section>
 
   <section id="game" class="hide">
-    <div class="stage">
+    <div class="stage" id="stage">
+      <div class="strip"><div id="gSide"></div><div id="rankStrip"></div></div>
+      <div class="play" id="play">
       <div id="kStage" class="hide">
         <div id="player"></div>
         <div class="livebar hide" id="live"><span class="av" id="liveAv"></span><span id="liveName"></span><div class="meter"><i id="liveMeter"></i></div><span id="liveNum">0</span></div>
@@ -313,15 +354,8 @@ details summary{cursor:pointer;font-weight:800}
         </div>
       </div>
       <div id="gArea"></div>
-    </div>
-    <aside class="side">
-      <div id="gSide" class="side" style="flex:none"></div>
-      <div class="panel grow">
-        <h2>Ranking</h2>
-        <ul class="q" id="rankTv"></ul>
-        <p class="mut" id="emptyRank" style="margin:0">Ninguém pontuou ainda.</p>
       </div>
-    </aside>
+    </div>
   </section>
 </main>
 
@@ -475,6 +509,7 @@ const ART = {
 const JG = Object.fromEntries(JOGOS.map(j => [j.id, j]));
 const BEST = {karaoke:1, tele:1};
 const NIVEIS = {facil:'Fácil', medio:'Médio', dificil:'Difícil'};
+const MODOS_TP = {noticia:'Notícia', boletim:'Boletim', jornal:'Jornal completo', dupla:'Escalada em dupla'};
 const FRASES_TP = ['Corta!','Ixi, o TP caiu!','Estamos com problemas técnicos','Volta pro estúdio!'];
 const LETRAS = 'ABCDEFGHIJLMNOPRSTUV';
 const COLORS = ['#111111','#e63946','#1d70e8','#2a9d3a','#f4a100','#8e44ad','#8b5a2b','#ffffff'];
@@ -810,10 +845,10 @@ function tv(){
     $('#kStage').classList.toggle('hide', mode !== 'karaoke');
     $('#gArea').classList.toggle('hide', mode === 'karaoke');
     GM[mode].render();
-    $('#game').classList.toggle('full', (!!$('#gArea .pod') && mode !== 'karaoke') || (mode === 'tele' && TP.phase === 'live'));
+    $('#stage').classList.toggle('nostrip', (!!$('#gArea .pod') && mode !== 'karaoke') || (mode === 'tele' && TP.phase === 'live'));
+    $('#play').dataset.g = mode;
     const r = rankList(mode);
-    $('#rankTv').innerHTML = r.map((x,i) => `<li>${md(i)}${av(x.nome)}<div><div class="t">${esc(x.nome)}</div><small>${esc(x.sub)}</small></div><span class="pts">${x.main}</span></li>`).join('');
-    $('#emptyRank').classList.toggle('hide', r.length > 0);
+    $('#rankStrip').innerHTML = '<span class="lbl">Ranking</span>' + (r.length ? r.slice(0,4).map((x,i) => `<span class="rchip">${md(i)}${av(x.nome)}${esc(x.nome)} <b>${x.main}</b></span>`).join('') : '<span class="lbl" style="font-weight:600">ninguém pontuou</span>');
   }
   const area = html => { $('#gArea').innerHTML = html; };
   const side = html => { $('#gSide').innerHTML = html ? `<div class="panel">${html}</div>` : ''; };
@@ -1126,107 +1161,142 @@ function tv(){
 
   /* ---------- TELEPROMPTER ---------- */
   const WPS = {facil:2.0, medio:2.33, dificil:2.67};
-  const TP = {phase:'lobby', nivel:'facil', reader:null, txt:null, words:[], nw:[], total:1, start:0, cntEnd:0, endAt:0, pos:-1, hits:0, ok:[], lagSum:0, lagN:0, varv:null, frase:'', res:null, used:{}, id:0};
-  function tpAlign(text){
-    const r = norm(text).split(' ').filter(Boolean), nw = TP.nw; let pos = -1, hits = 0; const ok = [];
-    if (r.length > (TP.heardN || 0)) { TP.heardN = r.length; TP.heardAt = Date.now(); }
-    const nextW = j => { for (let k = j+1; k < nw.length; k++) if (nw[k]) return k; return -1; };
+  const TP = {phase:'lobby', modo:'noticia', nivel:'facil', readers:[], titulo:'', toks:[], nw:[], RT:[], rti:[], sw:[[],[]], swr:[[],[]], tot:[1,1],
+    start:0, cntEnd:0, endAt:0, pos:[-1,-1], hits:[0,0], okS:[[],[]], lag:[[0,0],[0,0]], heard:[{n:0,at:0},{n:0,at:0}], frase:'', res:null, used:{}, id:0};
+  const tpFill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+  const tpBusy = () => ['count','live','calc'].includes(TP.phase);
+  function tpNews(){
+    const lv = TP.nivel, list = D.tele[lv] || []; let used = TP.used[lv] || []; if (used.length >= list.length) used = [];
+    const idx = pick(list.map((_,i) => i).filter(i => !used.includes(i))); used.push(idx); TP.used[lv] = used; return list[idx];
+  }
+  function tpBuild(){
+    const pg = pick(D.tele.programas || [{n:'Jornal da Casa', c:'TV Casa', h:'amanhã'}]), [A, B] = TP.readers;
+    const v = {programa:pg.n, canal:pg.c, hora:pg.h, nome:A, A, B: B || A}, segs = [];
+    if (TP.modo === 'boletim') { TP.titulo = 'Plantão · ' + pg.n; segs.push({h:'PLANTÃO', t:tpFill(pick(D.tele.chamadas), v) + ' ' + pick(D.tele.notas) + ' ' + tpFill('Mais informações a qualquer momento, aqui na {canal}.', v)}); }
+    else if (TP.modo === 'jornal') { const n = tpNews(); TP.titulo = pg.n; segs.push({h:'ABERTURA', t:tpFill(pick(D.tele.aberturas), v)}, {h:'NOTÍCIA', t:n.x}, {h:'ENCERRAMENTO', t:tpFill(pick(D.tele.encerramentos), v)}); }
+    else if (TP.modo === 'dupla') { TP.titulo = 'Escalada · ' + pg.n; pick(D.tele.escaladas).forEach((l,i) => segs.push({who:i % 2, t:tpFill(l, v), s:i % 2})); }
+    else { const n = tpNews(); TP.titulo = n.t; segs.push({t:n.x}); }
+    const toks = [];
+    segs.forEach(sg => { const sp = sg.s || 0; if (sg.h) toks.push({w:sg.h, h:1, s:sp}); if (sg.who != null) toks.push({w:TP.readers[sg.who], h:2, s:sp}); sg.t.split(/\s+/).filter(Boolean).forEach(w => toks.push({w, s:sp})); });
+    TP.toks = toks; TP.nw = toks.map(t => t.h ? '' : norm(t.w).replace(/ /g,''));
+    TP.RT = []; TP.rti = toks.map((t,i) => t.h ? -1 : (TP.RT.push(i), TP.RT.length - 1));
+    TP.sw = [[],[]]; toks.forEach((t,i) => { if (TP.nw[i]) TP.sw[t.s].push(i); });
+    TP.swr = TP.sw.map(a => a.map(i => TP.rti[i]));
+    TP.tot = TP.sw.map(a => a.length || 1);
+  }
+  function tpStart(){
+    tpBuild();
+    Object.assign(TP, {pos:[-1,-1], hits:[0,0], okS:[[],[]], lag:[[0,0],[0,0]], heard:[{n:0,at:0},{n:0,at:0}], res:null, phase:'count', cntEnd:Date.now() + 4000, id:TP.id + 1});
+    sync();
+  }
+  function tpAlign(sp, text){
+    const r = norm(text).split(' ').filter(Boolean), idx = TP.sw[sp], nw = idx.map(i => TP.nw[i]); let pos = -1, hits = 0; const ok = [];
+    if (r.length > TP.heard[sp].n) TP.heard[sp] = {n:r.length, at:Date.now()};
     for (let x = 0; x < r.length; x++) {
       const w = r[x];
       for (let j = pos+1, seen = 0; j < nw.length && seen < 40; j++) {
-        if (!nw[j]) continue; seen++;
-        if (!simW(nw[j], w)) continue;
-        // saltos grandes só valem se a palavra seguinte também bater (evita pular para um "de" qualquer)
-        const k = nextW(j);
-        if (seen > 4 && w.length < 6 && !(x+1 < r.length && k >= 0 && simW(nw[k], r[x+1]))) continue;
-        pos = j; hits++; ok.push(j); break;
+        seen++; if (!simW(nw[j], w)) continue;
+        if (seen > 4 && w.length < 6 && !(x+1 < r.length && j+1 < nw.length && simW(nw[j+1], r[x+1]))) continue;
+        pos = j; hits++; ok.push(idx[j]); break;
       }
     }
-    if (pos >= TP.pos || hits >= TP.hits) { TP.pos = pos; TP.hits = hits; TP.ok = ok; }
-    const h = $('#tpHeardTv'); if (h) h.textContent = 'Ouvindo: ' + r.slice(-10).join(' ');
+    if (pos >= TP.pos[sp] || hits >= TP.hits[sp]) { TP.pos[sp] = pos; TP.hits[sp] = hits; TP.okS[sp] = ok; }
+    const h = $('#tpHeardTv'); if (h) h.textContent = `Ouvindo ${TP.readers[sp]}: ` + r.slice(-10).join(' ');
   }
-  function tpFail(){ TP.phase = 'fail'; TP.frase = pick(FRASES_TP); sync(); }
+  function tpFail(){ TP.phase = 'fail'; TP.frase = pick(FRASES_TP); sfx('wah'); sync(); }
   function tpCalc(){
-    const prec = Math.min(1, TP.hits / TP.total), rit = TP.lagN ? Math.max(0, 1 - (TP.lagSum/TP.lagN)/4) : 0;
-    const score = Math.round(100*(0.6*prec + 0.4*rit));
-    TP.res = {score, prec:Math.round(prec*100), rit:Math.round(rit*100)};
-    addBest('tele', TP.reader, score); TP.phase = 'fim'; sync();
+    const scores = TP.readers.map((n, sp) => {
+      const prec = Math.min(1, TP.hits[sp] / TP.tot[sp]), [ls, ln] = TP.lag[sp], rit = ln ? Math.max(0, 1 - (ls/ln)/4) : prec;
+      const score = Math.round(100*(0.6*prec + 0.4*rit)); addBest('tele', n, score);
+      return {n, score, prec:Math.round(prec*100), rit:Math.round(rit*100)};
+    });
+    TP.res = {scores, dupla: scores.length > 1 ? Math.round(scores.reduce((a,b) => a + b.score, 0) / scores.length) : null};
+    TP.phase = 'fim'; sfx('fanfare'); sync();
   }
   GM.tele = {
-    pub: () => ({phase:TP.phase, nivel:TP.nivel, reader:TP.reader, frase:TP.frase, res:TP.res, titulo: TP.txt ? TP.txt.t : '', left:secsLeft(TP.cntEnd)}),
+    pub: () => ({phase:TP.phase, modo:TP.modo, nivel:TP.nivel, readers:TP.readers, frase:TP.frase, res:TP.res, titulo:TP.titulo, left:secsLeft(TP.cntEnd)}),
     act(a, v, n){
-      if (a === 'nivel' && NIVEIS[v] && !['count','live','calc'].includes(TP.phase)) { TP.nivel = v; sync(); }
-      else if (a === 'ready' && !['count','live','calc'].includes(TP.phase)) {
-        const list = D.tele[TP.nivel] || []; if (!list.length) return;
-        let used = TP.used[TP.nivel] || []; if (used.length >= list.length) used = [];
-        const idx = pick(list.map((_,i) => i).filter(i => !used.includes(i))); used.push(idx); TP.used[TP.nivel] = used;
-        TP.txt = list[idx]; TP.words = TP.txt.x.split(/\s+/); TP.nw = TP.words.map(w => norm(w).replace(/ /g,''));
-        TP.total = TP.nw.filter(Boolean).length || 1;
-        Object.assign(TP, {reader:n, pos:-1, hits:0, ok:[], heardN:0, heardAt:0, lagSum:0, lagN:0, varv:null, res:null, phase:'count', cntEnd:Date.now() + 4000, id:TP.id + 1});
-        sync();
+      if (a === 'nivel' && NIVEIS[v] && !tpBusy()) { TP.nivel = v; sync(); }
+      else if (a === 'modo' && MODOS_TP[v] && !tpBusy()) { TP.modo = v; if (TP.phase === 'pair') TP.phase = 'lobby'; TP.readers = []; sync(); }
+      else if (a === 'ready' && !tpBusy()) {
+        if (TP.modo === 'dupla') {
+          if (TP.phase === 'pair' && TP.readers[0] && TP.readers[0] !== n) { TP.readers = [TP.readers[0], n]; tpStart(); }
+          else if (TP.phase !== 'pair') { TP.readers = [n]; TP.phase = 'pair'; sync(); }
+        } else { TP.readers = [n]; tpStart(); }
       }
-      else if (a === 'tr' && n === TP.reader && ['count','live','calc'].includes(TP.phase)) tpAlign(String(v || '').slice(0, 6000));
-      else if (a === 'var') {}
-      else if (a === 'again' && !['count','live','calc'].includes(TP.phase)) { TP.phase = 'lobby'; TP.reader = null; sync(); }
-      else if (a === 'stop' && n === TP.reader && TP.phase === 'live') tpFail();
+      else if (a === 'tr' && tpBusy()) { const sp = TP.readers.indexOf(n); if (sp >= 0) tpAlign(sp, String(v || '').slice(0, 6000)); }
+      else if (a === 'again' && !tpBusy()) { TP.phase = 'lobby'; TP.readers = []; sync(); }
+      else if (a === 'stop' && TP.readers.includes(n) && TP.phase === 'live') tpFail();
     },
     tick(now){
-      if (TP.phase === 'count' && now >= TP.cntEnd) { TP.phase = 'live'; TP.start = now; sync(); return; }
+      if (TP.phase === 'count' && now >= TP.cntEnd) { TP.phase = 'live'; TP.start = now; TP.heard.forEach(h => h.at = now); sync(); return; }
       if (TP.phase === 'live') {
-        const el = (now - TP.start)/1000, wps = WPS[TP.nivel], exp = el*wps;
-        if (exp >= TP.words.length + wps*1.5) { TP.phase = 'calc'; TP.endAt = now; sync(); return; }
-        const lag = (Math.min(exp, TP.words.length) - (TP.pos + 1))/wps - 2;
-        if (el > 3) { TP.lagSum += Math.min(4, Math.max(0, lag)); TP.lagN++; }
-        // cai se ficou mais de 4 s atrás E o celular parou de ouvir fala; ou se ficou muito atrás
-        if (el > 8 && exp < TP.words.length && ((lag > 4 && now - (TP.heardAt || TP.start) > 3000) || lag > 8)) { tpFail(); return; }
-        tpPaint(exp);
+        const el = (now - TP.start)/1000, wps = WPS[TP.nivel], e = el*wps, N = TP.RT.length;
+        if (e >= N + wps*1.5) { TP.phase = 'calc'; TP.endAt = now; sync(); return; }
+        const cur = TP.toks[TP.RT[Math.min(N - 1, Math.floor(e))]], sp = cur ? cur.s : 0;
+        const E = TP.swr[sp].filter(r => r < e).length, lag = (E - (TP.pos[sp] + 1))/wps - 2;
+        if (el > 3) { TP.lag[sp][0] += Math.min(4, Math.max(0, lag)); TP.lag[sp][1]++; }
+        // cai se quem está lendo agora ficou mais de 4 s atrás e parou de falar, ou ficou muito atrás
+        if (el > 8 && e < N && ((lag > 4 && now - TP.heard[sp].at > 3000) || lag > 8)) { tpFail(); return; }
+        tpPaint(e);
       }
       if (TP.phase === 'calc' && now > TP.endAt + 2500) tpCalc();
     },
     render(){
       const k = 'tele-' + TP.phase + '-' + TP.id;
-      side(`<h2>Como funciona</h2><p class="mut" style="margin:0">O texto rola sozinho. Leia em voz alta com o celular perto da boca. Se ficar uns 4 segundos para trás, o TP cai!<br><br>Nota: 60% precisão, 40% ritmo.<br>Embaixo do texto aparece o que o celular está ouvindo.</p>`);
+      side(`<p>${MODOS_TP[TP.modo]} · ${NIVEIS[TP.nivel]} · nota: 60% precisão, 40% ritmo</p>`);
       if ($('#gArea').dataset.k === k && TP.phase === 'live') return;
       $('#gArea').dataset.k = k;
-      if (TP.phase === 'lobby') area(`${titleRow('Teleprompter')}<div class="center" style="flex-direction:column;gap:18px;text-align:center"><div class="bigname">Nível: ${NIVEIS[TP.nivel]}</div><p class="hint">Quem vai ler toca em "Eu vou ler!" no celular.<br>Fácil: notícias simples. Médio: números, siglas e nomes estrangeiros. Difícil: termos técnicos e trava-línguas.</p></div>`);
-      else if (TP.phase === 'count') area(`${titleRow('Prepare-se!')}<div class="center" style="flex-direction:column;gap:16px">${av(TP.reader)}<div class="bigname">${esc(TP.reader)}</div><div class="big" data-end="${TP.cntEnd}">${secsLeft(TP.cntEnd)}</div><div class="hint">${esc(TP.txt.t)} · ${NIVEIS[TP.nivel]}</div></div>`);
+      const rd = TP.readers.map(n => `<span class="chip" style="font-size:30px">${av(n)}${esc(n)}</span>`).join('<span class="hint">&amp;</span>');
+      if (TP.phase === 'lobby') area(`${titleRow('Teleprompter')}<div class="center" style="flex-direction:column;gap:18px;text-align:center"><div class="bigname">${MODOS_TP[TP.modo]} · ${NIVEIS[TP.nivel]}</div>
+        <p class="hint"><b style="color:#fff">Notícia:</b> uma matéria inteira. <b style="color:#fff">Boletim:</b> plantão rápido, uns 25 segundos.<br><b style="color:#fff">Jornal completo:</b> abertura, notícia e encerramento, com o seu nome. <b style="color:#fff">Escalada em dupla:</b> duas pessoas alternam as manchetes.<br>Escolham no celular e toquem em "Eu vou ler!".</p></div>`);
+      else if (TP.phase === 'pair') area(`${titleRow('Escalada em dupla')}<div class="center" style="flex-direction:column;gap:18px;text-align:center">${rd}<div class="bigname">Esperando a dupla…</div><p class="hint">A outra pessoa toca em "Ler junto" no celular.</p></div>`);
+      else if (TP.phase === 'count') area(`${titleRow('Prepare-se!')}<div class="center" style="flex-direction:column;gap:16px"><div class="who" style="justify-content:center;align-items:center;gap:18px">${rd}</div><div class="big" data-end="${TP.cntEnd}">${secsLeft(TP.cntEnd)}</div><div class="hint">${esc(TP.titulo)} · ${MODOS_TP[TP.modo]}</div></div>`);
       else if (TP.phase === 'live') {
-        area(`<div class="tpwrap"><div class="tpbar"><span class="onair"><i></i>NO AR</span><span class="chip" style="font-size:20px">${av(TP.reader)}${esc(TP.reader)}</span><span>${esc(TP.txt.t)} · ${NIVEIS[TP.nivel]}</span><span class="tc" id="tpClock">00:00:00</span></div>
-          <div class="tpbox"><div class="tpline"></div><i class="tpcue l"></i><i class="tpcue r"></i><div class="tptext" id="tpText">${TP.words.map((w,i) => `<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div></div>
+        const html = TP.toks.map((t,i) => t.h === 1 ? `<span class="tph" data-i="${i}">${esc(t.w)}</span>` : t.h === 2 ? `<span class="tph who s${t.s}" data-i="${i}">${av(t.w)}${esc(t.w)}</span>` : `<span data-i="${i}"${t.s ? ' class="b"' : ''}>${esc(t.w)}</span>`).join(' ');
+        area(`<div class="tpwrap"><div class="tpbar"><span class="onair"><i></i>NO AR</span>${TP.readers.map(n => `<span class="chip" style="font-size:20px">${av(n)}${esc(n)}</span>`).join('')}<span>${esc(TP.titulo)} · ${MODOS_TP[TP.modo]}</span><span class="tc" id="tpClock">00:00:00</span></div>
+          <div class="tpbox"><div class="tpline"></div><i class="tpcue l"></i><i class="tpcue r"></i><div class="tptext" id="tpText">${html}</div></div>
           <div class="hint" id="tpHeardTv" style="font-size:16px;padding:0 18px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Arial,sans-serif">Ouvindo: …</div></div>`);
         tpLines(); tpPaint(0); if (!tpRaf) tpRaf = requestAnimationFrame(tpLoop);
       }
       else if (TP.phase === 'calc') area(`<div class="center"><div class="bigname">Fechou! Calculando a nota…</div></div>`);
-      else if (TP.phase === 'fail') area(`<div class="over" style="background:#2a0710"><div class="big" style="font-size:96px;color:#ff6b6b">${esc(TP.frase)}</div><div class="det">${esc(TP.reader)} perdeu o ritmo. Tente novamente!</div></div>`);
-      else if (TP.phase === 'fim' && TP.res) { const r = TP.res, nst = Math.round(r.score/20);
-        area(`<div class="over">${av(TP.reader)}<div class="det">${esc(TP.reader)} leu "${esc(TP.txt.t)}" · ${NIVEIS[TP.nivel]}</div><div class="big">${r.score}</div><div class="stars">${'★'.repeat(nst)}${'☆'.repeat(5-nst)}</div>
-          <div class="det">Precisão ${r.prec}% · Ritmo ${r.rit}%</div><div class="det">${r.score >= 85 ? 'Âncora do Jornal Nacional! 🎙' : r.score >= 65 ? 'Mandou bem no ar!' : r.score >= 40 ? 'Passou, mas a chefia viu…' : 'Volta pro estágio!'}</div></div>`); }
+      else if (TP.phase === 'fail') area(`<div class="over" style="background:#2a0710"><div class="big" style="font-size:96px;color:#ff6b6b">${esc(TP.frase)}</div><div class="det">${TP.readers.map(esc).join(' e ')} ${TP.readers.length > 1 ? 'perderam' : 'perdeu'} o ritmo. Tente novamente!</div></div>`);
+      else if (TP.phase === 'fim' && TP.res) {
+        const r = TP.res, best = r.dupla ?? r.scores[0].score, nst = Math.round(best/20);
+        const msg = best >= 85 ? 'Âncora do horário nobre! 🎙' : best >= 65 ? 'Mandou bem no ar!' : best >= 40 ? 'Passou, mas a chefia viu…' : 'Volta pro estágio!';
+        area(r.scores.length > 1
+          ? `<div class="over" style="gap:6px"><div class="det">${esc(TP.titulo)} · nota da dupla</div><div class="big" style="font-size:min(15vh,110px)">${r.dupla}</div><div class="stars" style="font-size:36px">${'★'.repeat(nst)}${'☆'.repeat(5-nst)}</div>
+             <div class="rest" style="opacity:1;animation:none">${r.scores.map((x,i) => `<div class="ri">${av(x.n)}<b>${esc(x.n)}</b><em>${x.score} pts</em><small class="mut">Precisão ${x.prec}% · Ritmo ${x.rit}%</small></div>`).join('')}</div><div class="det">${msg}</div></div>`
+          : `<div class="over">${av(r.scores[0].n)}<div class="det">${esc(r.scores[0].n)} · ${esc(TP.titulo)} · ${MODOS_TP[TP.modo]}</div><div class="big">${r.scores[0].score}</div><div class="stars">${'★'.repeat(nst)}${'☆'.repeat(5-nst)}</div>
+             <div class="det">Precisão ${r.scores[0].prec}% · Ritmo ${r.scores[0].rit}%</div><div class="det">${msg}</div></div>`);
+      }
     }
   };
   // rolagem contínua, linha a linha, como um teleprompter de verdade
   let tpRaf = null, TL = {first:[], top:[], lh:60};
   function tpLines(){
     const box = $('#tpText'); if (!box) return;
-    const sp = [...box.querySelectorAll('span')]; TL = {first:[], top:[], lh: sp[0] ? sp[0].offsetHeight : 60};
-    let lastTop = -1; sp.forEach((s,i) => { if (s.offsetTop !== lastTop) { lastTop = s.offsetTop; TL.first.push(i); TL.top.push(s.offsetTop); } });
-    TL.first.push(TP.words.length); TL.top.push(lastTop + (TL.top.length > 1 ? TL.top[1] - TL.top[0] : TL.lh));
+    const sp = [...box.querySelectorAll('[data-i]')]; TL = {first:[], top:[], lh: sp[0] ? sp[0].offsetHeight : 60};
+    let lastTop = -1; sp.forEach(el => { if (el.offsetTop !== lastTop) { lastTop = el.offsetTop; TL.first.push(+el.dataset.i); TL.top.push(el.offsetTop); } });
+    TL.first.push(TP.toks.length); TL.top.push(lastTop + (TL.top.length > 1 ? TL.top[1] - TL.top[0] : TL.lh));
   }
   const tpRO = new ResizeObserver(() => tpLines());
+  function tpTok(e){ const N = TP.RT.length, i = Math.floor(e); if (i >= N) return TP.toks.length; const a = TP.RT[i], b = i + 1 < N ? TP.RT[i+1] : TP.toks.length; return a + (e - i)*(b - a); }
   function tpLoop(){
     if (TP.phase !== 'live' || !$('#tpText')) { tpRaf = null; return; }
-    const exp = Math.min(TP.words.length, (Date.now() - TP.start)/1000 * WPS[TP.nivel]);
-    let L = 0; while (L < TL.first.length - 2 && TL.first[L+1] <= exp) L++;
-    const span = (TL.first[L+1] - TL.first[L]) || 1, frac = Math.min(1, Math.max(0, (exp - TL.first[L]) / span));
+    const x = tpTok(Math.min(TP.RT.length, (Date.now() - TP.start)/1000 * WPS[TP.nivel]));
+    let L = 0; while (L < TL.first.length - 2 && TL.first[L+1] <= x) L++;
+    const span = (TL.first[L+1] - TL.first[L]) || 1, frac = Math.min(1, Math.max(0, (x - TL.first[L]) / span));
     const y = TL.top[L] + frac * (TL.top[L+1] - TL.top[L]);
     const box = $('#tpText'), H = box.parentElement.clientHeight;
     box.style.transform = `translateY(${(H*0.30 - y - TL.lh/2).toFixed(1)}px)`;
     tpRaf = requestAnimationFrame(tpLoop);
   }
-  function tpPaint(exp){
+  function tpPaint(e){
     const box = $('#tpText'); if (!box) return;
     if (!box.dataset.ro) { box.dataset.ro = 1; tpRO.disconnect(); tpRO.observe(box.parentElement); }
-    const okSet = new Set(TP.ok);
-    box.querySelectorAll('span').forEach(s => s.classList.toggle('ok', okSet.has(+s.dataset.i)));
+    const okSet = new Set([...TP.okS[0], ...TP.okS[1]]);
+    box.querySelectorAll('[data-i]').forEach(el => el.classList.toggle('ok', okSet.has(+el.dataset.i)));
     const el = Math.max(0, (Date.now() - TP.start)/1000), c = $('#tpClock');
     if (c) c.textContent = [Math.floor(el/3600), Math.floor(el/60) % 60, Math.floor(el) % 60].map(x => String(x).padStart(2,'0')).join(':');
   }
@@ -1421,7 +1491,7 @@ function tv(){
 
   /* ---------- CAMPO MINADO (barcos escondidos) ---------- */
   const BARCOS = {1:'bote', 2:'lancha', 3:'navio'};
-  const CM = {phase:'lobby', W:9, H:9, ships:{}, errs:{}, spec:{}, skip:{}, hints:{}, shots:Array(81).fill(''), order:[], turn:0, out:[], pts:{}, turnEnd:0, last:-1, msg:'', round:0, endAt:0, pod:false, winner:null};
+  const CM = {phase:'lobby', W:16, H:10, ships:{}, errs:{}, spec:{}, skip:{}, hints:{}, shots:Array(160).fill(''), order:[], turn:0, out:[], pts:{}, turnEnd:0, last:-1, msg:'', round:0, endAt:0, pod:false, winner:null};
   const cmOwner = i => Object.keys(CM.ships).find(n => CM.ships[n].cells.includes(i));
   const cmCur = () => CM.order[CM.turn];
   const cmAdd = (n, p) => { CM.pts[n] = (CM.pts[n] || 0) + p; };
@@ -1467,7 +1537,7 @@ function tv(){
         Object.keys(CM.ships).forEach(x => { if (!ps.includes(x)) delete CM.ships[x]; });
         Object.assign(CM, {order:shuffle(ps), turn:0, out:[], pts:{}, shots:Array(CM.W*CM.H).fill(''), last:-1, msg:'', phase:'play', turnEnd:Date.now() + 30000, round:CM.round + 1, winner:null, spec:{}, skip:{}, hints:{}});
         const livres = shuffle(CM.shots.map((_,i) => i).filter(i => !cmOwner(i)));
-        ['t','t','r','r','m','m','d'].forEach((k,j) => { if (livres[j] != null) CM.spec[livres[j]] = k; });
+        ['t','t','t','r','r','r','m','m','m','m','d','d'].forEach((k,j) => { if (livres[j] != null) CM.spec[livres[j]] = k; });
         ps.forEach(x => CM.pts[x] = 0); sfx('bell'); sync();
       }
       else if (a === 'tiro' && CM.phase === 'play' && n === cmCur()) {
@@ -1509,8 +1579,7 @@ function tv(){
       if (CM.phase === 'fim' && CM.pod) { side(''); return areaK('cm-pod-' + CM.round, podiumHtml('Campo Minado', pl)); }
       const play = CM.phase === 'play', cells = GM.minado.pub().cells;
       const stt = play ? `Vez de ${esc(cmCur())}` : CM.winner ? `${esc(CM.winner)} sobreviveu e venceu!` : 'Fim de jogo';
-      area(`<div class="gtitle"><h2>Campo Minado</h2>${play ? `<span class="tmr" data-end="${CM.turnEnd}">${secsLeft(CM.turnEnd)}</span>` : ''}</div>
-        <div class="status">${stt}</div><div class="hint">${esc(CM.msg)}</div>
+      area(`<div class="gtitle" style="align-items:center"><div style="flex:none"><h2 style="font-size:30px">Campo Minado</h2><div class="status" style="font-size:22px">${stt}</div></div><div class="hint" style="flex:1;text-align:center;font-size:20px">${esc(CM.msg)}</div>${play ? `<span class="tmr" data-end="${CM.turnEnd}">${secsLeft(CM.turnEnd)}</span>` : ''}</div>
         <div class="center"><div class="ocg" style="grid-template-columns:repeat(${CM.W},minmax(0,1fr));grid-template-rows:repeat(${CM.H},minmax(0,1fr));aspect-ratio:${CM.W}/${CM.H}">${cells.map((c,i) => {
           let cls = 'oc'; if (c.s === 'w') cls += ' w'; if (c.s === 'h') cls += ' h'; if (ICO[c.s]) cls += ' sp'; if (c.k) cls += ' s'; if (!play && c.o && !c.s) cls += ' rv'; if (c.x) cls += ' ghost'; if (i === CM.last) cls += ' last';
           return `<div class="${cls}">${c.o ? av(c.o) : ''}${c.s === 'h' ? '<b class="x">✕</b>' : ''}${ICO[c.s] || ICO[c.x] || ''}</div>`; }).join('')}</div></div>`);
@@ -1650,7 +1719,11 @@ function phone(code){
     else if (!home && VIEWS[m] && st.g) {
       const v = VIEWS[m](st.g, st.priv, nome);
       const k = m + '|' + (v.key == null ? Math.random() : v.key);
-      if (k !== lastKey) { $('#gp').innerHTML = v.html; lastKey = k; v.bind && v.bind(); }
+      if (k !== lastKey) {
+        const ow = $('#gp .pcmw'), sc = ow ? [ow.scrollLeft, ow.scrollTop] : null;
+        $('#gp').innerHTML = v.html; lastKey = k; v.bind && v.bind();
+        const nw = $('#gp .pcmw'); if (nw && sc) { nw.scrollLeft = sc[0]; nw.scrollTop = sc[1]; }
+      }
       v.upd && v.upd();
     }
     if (m !== 'tele') rec.stop();
@@ -1736,18 +1809,23 @@ function phone(code){
     },
     tele(g, p, me){
       const sup = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-      const live = g.phase === 'count' || g.phase === 'live';
-      const after = () => { if (g.reader === me && live) rec.start(); else if (rec.on) rec.stop(g.phase === 'calc'); else if (g.phase === 'calc' && g.reader === me && !rec.sentVar) { rec.sentVar = true; txIn('var', -1); } };
-      if (g.phase === 'lobby') return {html:`<p class="msg">Nível:</p><div class="row">${Object.entries(NIVEIS).map(([k,t]) => `<button class="sec ${g.nivel === k ? 'sel' : ''}" data-a="nivel" data-v="${k}">${t}</button>`).join('')}</div>
-        ${sup ? '<button data-a="ready">🎙 Eu vou ler!</button>' : '<p class="msg" style="color:#ff8080">Este navegador não reconhece voz. Use o Chrome no Android para ler.</p>'}
-        <p class="msg">Fique perto da TV, segure o celular perto da boca e leia o texto que rola na tela.</p>`, upd: after};
-      if (live) return {key:'live' + g.phase + g.reader + g.titulo, html: g.reader === me
-          ? `<div class="pbig">${g.phase === 'count' ? 'Prepare-se…' : '🔴 Você está no ar!'}</div>${waitP('Leia o texto da TV em voz alta. Não pare!')}<p class="msg">O celular está ouvindo:</p><p class="msg" id="tpHeard" style="text-align:center;font-size:16px;color:#fff"></p><button class="sec" data-a="stop">Desistir</button>`
-          : `<div class="pbig">${chip(g.reader)}</div>${waitP('está no ar! Silêncio no estúdio 🤫')}`, upd: after};
+      const rd = g.readers || [], mine = rd.includes(me), live = g.phase === 'count' || g.phase === 'live';
+      const after = () => { if (mine && live) rec.start(); else if (rec.on) rec.stop(); };
+      const opts = `<p class="msg">Modo:</p><div class="row">${Object.entries(MODOS_TP).map(([k,t]) => `<button class="sec ${g.modo === k ? 'sel' : ''}" data-a="modo" data-v="${k}" style="flex:1 1 40%">${t}</button>`).join('')}</div>
+        <p class="msg">Nível (velocidade${g.modo === 'noticia' || g.modo === 'jornal' ? ' e notícia' : ''}):</p><div class="row">${Object.entries(NIVEIS).map(([k,t]) => `<button class="sec ${g.nivel === k ? 'sel' : ''}" data-a="nivel" data-v="${k}">${t}</button>`).join('')}</div>`;
+      const noSup = '<p class="msg" style="color:#ff8080">Este navegador não reconhece voz. Use o Chrome no Android para ler.</p>';
+      if (g.phase === 'lobby') return {html:`${opts}${sup ? `<button data-a="ready">🎙 ${g.modo === 'dupla' ? 'Eu vou ler (chamar dupla)' : 'Eu vou ler!'}</button>` : noSup}
+        <p class="msg">${g.modo === 'jornal' ? 'O seu nome entra no texto: "Eu sou ...". ' : ''}Fique perto da TV e segure o celular perto da boca.</p>`, upd: after};
+      if (g.phase === 'pair') return {html: rd[0] === me
+          ? `<div class="pbig">Esperando a dupla…</div>${waitP('A outra pessoa toca em "Ler junto" no celular dela.')}<button class="sec" data-a="again">Cancelar</button>`
+          : `<div class="pbig">${chip(rd[0])}</div>${waitP('quer fazer a escalada em dupla!')}${sup ? '<button data-a="ready">🎙 Ler junto</button>' : noSup}<button class="sec" data-a="again">Cancelar</button>`, upd: after};
+      if (live) return {key:'live' + g.phase + rd.join() + g.titulo, html: mine
+          ? `<div class="pbig">${g.phase === 'count' ? 'Prepare-se…' : '🔴 Você está no ar!'}</div>${waitP(rd.length > 1 ? 'Leia as falas com o seu nome e a sua cor. Não pare!' : 'Leia o texto da TV em voz alta. Não pare!')}<p class="msg">O celular está ouvindo:</p><p class="msg" id="tpHeard" style="text-align:center;font-size:16px;color:#fff"></p><button class="sec" data-a="stop">Desistir</button>`
+          : `<div class="pbig">${rd.map(chip).join(' ')}</div>${waitP('no ar! Silêncio no estúdio 🤫')}`, upd: after};
       if (g.phase === 'calc') return {key:'calc', html:`<div class="pbig">Fechou! Calculando…</div>`, upd: after};
-      if (g.phase === 'fail') return {html:`<div class="pbig" style="color:#ff8080">${esc(g.frase)}</div>${waitP(esc(g.reader) + ' perdeu o ritmo.')}<button data-a="again">Tentar de novo</button>`, upd: after};
-      const r = g.res || {};
-      return {html:`<div class="pbig">${esc(g.reader)}: ${r.score ?? 0} pontos</div><table class="tab"><tr><td>Precisão</td><td>${r.prec ?? 0}%</td></tr><tr><td>Ritmo</td><td>${r.rit ?? 0}%</td></tr></table><button data-a="again">Próxima leitura</button>`, upd: after};
+      if (g.phase === 'fail') return {html:`<div class="pbig" style="color:#ff8080">${esc(g.frase)}</div>${waitP(rd.map(esc).join(' e ') + ' perdeu o ritmo.')}<button data-a="again">Tentar de novo</button>`, upd: after};
+      const r = g.res || {scores:[]};
+      return {html:`${r.dupla != null ? `<div class="pbig">Dupla: ${r.dupla} pontos</div>` : ''}<table class="tab">${r.scores.map(x => `<tr><td>${chip(x.n)}<br><small class="msg">Precisão ${x.prec}% · Ritmo ${x.rit}%</small></td><td>${x.score}</td></tr>`).join('')}</table><button data-a="again">Próxima leitura</button>`, upd: after};
     },
     stop(g, p, me){
       if (g.phase === 'lobby') return {html:`<button data-a="start">🎲 Sortear letra</button><p class="msg">Todo mundo preenche as 6 categorias com palavras que começam com a letra sorteada. Quem terminar primeiro aperta STOP!</p>`};
@@ -1797,7 +1875,9 @@ function phone(code){
   };
   VIEWS.minado = (g, p, me) => {
     const ship = p && p.ship, own = new Set(ship ? ship.cells : []);
-    const grid = cell => `<div class="pcm" style="grid-template-columns:repeat(${g.W},1fr)">${g.cells.map(cell).join('')}</div>`;
+    const grid = cell => `<div class="row" style="align-items:center"><span class="msg" style="flex:1">Arraste o mar para os lados. Zoom:</span><button class="sec" data-z="-6" style="flex:none;padding:6px 14px">−</button><button class="sec" data-z="6" style="flex:none;padding:6px 14px">+</button></div>
+      <div class="pcmw"><div class="pcm" style="grid-template-columns:repeat(${g.W},${cmZoom}px);width:${g.W*(cmZoom+3)}px">${g.cells.map(cell).join('')}</div></div>`;
+    const bindZoom = () => document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { cmZoom = Math.min(52, Math.max(20, cmZoom + +b.dataset.z)); store.set('kc-zoom', cmZoom); lastKey = ''; render(); });
     if (g.phase === 'lobby') return {html:`<p class="msg">Escolha o barco e a direção, depois toque no mar onde quer esconder. Só você vê.</p>
         <div class="row">${[1,2,3].map(z => `<button class="sec ${cmSize === z ? 'sel' : ''}" data-cs="${z}">${['','🛶 Bote','🚤 Lancha','🚢 Navio'][z]}<br><small>${z} casa${z > 1 ? 's' : ''}</small></button>`).join('')}</div>
         <div class="row"><button class="sec ${cmDir === 'h' ? 'sel' : ''}" data-cd="h">↔ Deitado</button><button class="sec ${cmDir === 'v' ? 'sel' : ''}" data-cd="v">↕ Em pé</button></div>
@@ -1810,6 +1890,7 @@ function phone(code){
         document.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { cmSize = +b.dataset.cs; lastKey = ''; render(); });
         document.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => { cmDir = b.dataset.cd; lastKey = ''; render(); });
         document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => txIn('place', {size:cmSize, dir:cmDir, i:+b.dataset.pv}));
+        bindZoom();
       }};
     const play = g.phase === 'play', mine = play && g.cur === me, out = (g.out || []).includes(me), hints = new Set((p && p.hints) || []);
     const stt = !play ? (g.winner === me ? 'Você venceu! 🎉' : g.winner ? `${esc(g.winner)} venceu!` : 'Fim de jogo') : out ? 'Seu barco afundou 💥' : mine ? 'Sua vez! Jogue a bomba' : `Vez de ${esc(g.cur)}`;
@@ -1817,9 +1898,9 @@ function phone(code){
       ${grid((c,i) => { const cls = [c.s === 'w' ? 'w' : '', c.s === 'h' ? 'h' : '', ICO[c.s] ? 'sp' : '', c.k ? 's' : '', own.has(i) ? 'me' : '', hints.has(i) ? 'hint' : ''].join(' '); const can = mine && !c.s && !own.has(i);
         return `<button class="${cls}" ${can ? `data-a="tiro" data-v="${i}"` : 'disabled'}>${c.s === 'h' ? '✕' : ICO[c.s] || ICO[c.x] || ''}</button>`; })}
       <p class="msg">${esc(g.msg)}</p><p class="msg">Seu barco está em verde${hints.size ? '. Em amarelo: pista do radar, tem barco inimigo ali!' : ''}. Seus pontos: <b>${(g.pts || {})[me] || 0}</b></p>
-      ${!play ? '<button data-a="new">Nova partida</button>' : ''}`};
+      ${!play ? '<button data-a="new">Nova partida</button>' : ''}`, bind: bindZoom};
   };
-  let cmSize = 2, cmDir = 'h';
+  let cmSize = 2, cmDir = 'h', cmZoom = +(store.get('kc-zoom') || 30);
 
   function bindReveal(){ const b = $('#revBtn'); if (b) b.onclick = () => $('#secret').classList.toggle('hide'); }
 
