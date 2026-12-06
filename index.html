@@ -27,6 +27,13 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 .av img{width:100%;height:100%;object-fit:cover}
 .chip{display:inline-flex;align-items:center;gap:8px;font-weight:800}
 .chip .av{width:32px;height:32px;font-size:18px}
+#ambBase,#ambFx{position:fixed;inset:0;pointer-events:none;z-index:60}
+#ambBase{--a:transparent;box-shadow:inset 0 0 5vw 1.6vw var(--a);animation:ambPulse 4s ease-in-out infinite;transition:box-shadow 1.2s}
+#ambBase.rainbow{animation:ambRain 8s linear infinite}
+#ambFx{--f:transparent;box-shadow:inset 0 0 9vw 4vw var(--f);opacity:0;transition:opacity .6s ease-out}
+#ambFx.on{opacity:1;transition:none}
+@keyframes ambPulse{50%{opacity:.5}}
+@keyframes ambRain{0%,100%{box-shadow:inset 0 0 5vw 1.6vw #ff3d8b}25%{box-shadow:inset 0 0 5vw 1.6vw #3de0ff}50%{box-shadow:inset 0 0 5vw 1.6vw #ffd23f}75%{box-shadow:inset 0 0 5vw 1.6vw #a26bff}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sus,.conf{display:none!important}.win,.rest{opacity:1!important}}
 
 /* ================= TV ================= */
@@ -75,6 +82,14 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-18px)}}
 @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(115vh) rotate(540deg)}}
 /* campo minado */
+.ocg{height:min(100%,62vh);display:grid;gap:4px;padding:10px;border-radius:16px;background:#06264a}
+.oc{border-radius:6px;background:linear-gradient(#1e6fd6,#0d47a1);position:relative;display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden}
+.oc.w{background:#0a3363}.oc.w::after{content:'';width:42%;height:42%;border-radius:50%;border:3px solid #ffffff55}
+.oc.h{background:#c81e1e}.oc.s{background:#4b5563}.oc.rv{background:#2f855a}.oc.last{box-shadow:0 0 0 3px var(--yel)}
+.oc .av{width:64%;height:64%;font-size:2.4vh;border-width:2px}
+.oc .x{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:4vh;text-shadow:0 2px 6px #000;font-family:Arial,sans-serif}
+.oc.sp{background:#0a3363}.oc svg{width:72%;height:72%}.oc.ghost svg{opacity:.45}
+.leg{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin:0 2px}.leg svg{width:100%;height:100%}
 .cmg{height:min(100%,62vh);display:grid;gap:4px}
 .cc{border-radius:6px;background:linear-gradient(#7357dc,#4a2fa8);display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:3.4vh;position:relative;line-height:1}
 .cc.op{background:#ffffff12}.cc.boom{background:#e11d48}.cc.last{box-shadow:0 0 0 3px var(--yel)}
@@ -246,6 +261,10 @@ details summary{cursor:pointer;font-weight:800}
 .pcm{display:grid;gap:3px}
 .pcm button{aspect-ratio:1;padding:0;min-height:0;border-radius:5px;font-size:15px;background:linear-gradient(#7357dc,#4a2fa8);position:relative;display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif}
 .pcm button:disabled{opacity:1}.pcm button.op{background:#ffffff12}.pcm button.boom{background:#e11d48}
+.pcm button{background:linear-gradient(#1e6fd6,#0d47a1);color:#fff;font-family:Arial,sans-serif}
+.pcm button.w{background:#0a3363}.pcm button.h{background:#c81e1e}.pcm button.s{background:#4b5563}
+.pcm button svg{width:76%;height:76%}.pcm button.sp{background:#0a3363}.pcm button.hint{box-shadow:inset 0 0 0 3px #facc15;background:#854d0e}
+.pcm button.me{background:#22c55e;box-shadow:inset 0 0 0 2px #bbf7d0}.pcm button.me.h{background:#c81e1e;box-shadow:inset 0 0 0 3px #22c55e}
 .tab{width:100%;border-collapse:collapse;font-size:15px}
 .tab td{padding:6px 4px;border-bottom:1px solid var(--line)}
 .tab td:last-child{text-align:right;font-weight:800;color:var(--yel)}
@@ -258,10 +277,12 @@ details summary{cursor:pointer;font-weight:800}
   <header class="tvh">
     <div class="brand"><h1>Central de Jogos <span>do José</span></h1><p class="mut" id="tvSub">Escolha um jogo</p></div>
     <div class="plist" id="tvPlayers"></div>
+    <button class="sec" id="somBtn">🔊 Som</button>
     <button class="sec" id="homeBtn">⌂ Início</button>
     <div class="sala"><div id="qrS"></div><div><small>Sala</small><b id="codeSmall">····</b></div></div>
   </header>
 
+  <div id="ambBase"></div><div id="ambFx"></div>
   <section id="home">
     <div class="cards" id="cards"></div>
     <div class="panel join">
@@ -328,7 +349,7 @@ details summary{cursor:pointer;font-weight:800}
   </div>
 
   <div class="card" id="menuCard">
-    <h2>Escolha um jogo</h2>
+    <h2>Escolha um jogo</h2><div class="row"><button class="sec" id="somPh" style="padding:8px 12px">🔊 Som da TV</button><button class="sec" id="luzPh" style="padding:8px 12px">💡 Luzes</button></div>
     <p class="msg">O jogo abre na TV para todo mundo.</p>
     <div class="menu" id="menu"></div>
   </div>
@@ -410,6 +431,12 @@ const AVATARS = ['🎤','🎸','🎧','🦁','🐱','🐶','🐼','🦄','🐸',
 const okFoto = f => typeof f === 'string' && (AVATARS.includes(f) || (f.startsWith('data:image/jpeg;base64,') && f.length < 80000));
 const avBg = f => { const i = AVATARS.indexOf(f); return i < 0 ? '#5b5b7a' : `hsl(${i*30} 70% 45%)`; };
 const avHtml = f => { f = f || '🙂'; return f.startsWith('data:') ? `<img src="${esc(f)}" alt="">` : `<span class="ae" style="background:${avBg(f)}">${esc(f)}</span>`; };
+const ICO = {
+  t:'<svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="10" rx="2" fill="#a16207"/><path d="M3 11a9 6 0 0 1 18 0z" fill="#d6a10a"/><rect x="3" y="12" width="18" height="2" fill="#78350f"/><rect x="10" y="11" width="4" height="5" rx="1" fill="#fde047"/></svg>',
+  r:'<svg viewBox="0 0 24 24" fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="34 22"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="20 14"/><circle cx="12" cy="12" r="2"/></svg>',
+  m:'<svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="#111" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="6.5" fill="#111"/><circle cx="10" cy="10" r="1.7" fill="#fff"/></svg>',
+  d:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/><circle cx="12" cy="12" r="5" fill="none" stroke="#34d39966"/><path d="M12 12L19 6" stroke="#34d399" stroke-width="2"/><circle cx="15.5" cy="14.5" r="1.6" fill="#a7f3d0"/></svg>'
+};
 const md = i => `<span class="md m${i+1}">${i+1}</span>`;
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const shuffle = a => { a = [...a]; for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
@@ -426,7 +453,7 @@ const JOGOS = [
   {id:'impostor', nome:'Quem é o Impostor', ico:'🕵️', cor:'#c62f3a', desc:'Todos sabem a palavra, menos um'},
   {id:'lig4', nome:'Lig 4', ico:'🔴', cor:'#2f5be0', desc:'Quatro em linha vence'},
   {id:'mimica', nome:'Mímica', ico:'🙆', cor:'#139c85', desc:'Só quem faz vê a palavra'},
-  {id:'minado', nome:'Campo Minado', ico:'💣', cor:'#b45309', desc:'Abra casas na sua vez sem explodir'}
+  {id:'minado', nome:'Campo Minado', ico:'🚢', cor:'#0e7490', desc:'Esconda seu barco e afunde os outros'}
 ];
 const BF = 'font-family="Baloo 2,Arial,sans-serif" font-weight="900"';
 const ART = {
@@ -440,10 +467,10 @@ const ART = {
   impostor:`<svg viewBox="0 0 120 100"><g fill="#fff" opacity=".85"><circle cx="24" cy="40" r="12"/><path d="M6 88c0-19 8-29 18-29s18 10 18 29z"/><circle cx="96" cy="40" r="12"/><path d="M78 88c0-19 8-29 18-29s18 10 18 29z"/></g><circle cx="60" cy="32" r="16" fill="#1a0f3a"/><path d="M36 92c0-23 11-36 24-36s24 13 24 36z" fill="#1a0f3a"/><path d="M50 31h7M63 31h7" stroke="#ff4d4d" stroke-width="4" stroke-linecap="round"/><text x="60" y="84" text-anchor="middle" font-size="22" fill="#ff4d4d" ${BF}>?</text></svg>`,
   lig4:`<svg viewBox="0 0 120 100"><rect x="12" y="10" width="96" height="80" rx="10" fill="#1d4ed8" stroke="#fff" stroke-width="3"/>${[0,1,2].map(r => [0,1,2,3].map(c => `<circle cx="${30+c*20}" cy="${30+r*20}" r="8" fill="${['#0c0620','#0c0620','#ffd23f','#0c0620','#0c0620','#ff4d4d','#ffd23f','#0c0620','#ff4d4d','#ffd23f','#ff4d4d','#ff4d4d'][r*4+c]}"/>`).join('')).join('')}</svg>`,
   mimica:`<svg viewBox="0 0 120 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="22" r="10" fill="#fff"/><path d="M60 34v30M60 41l-20-17M60 41l20-17M60 64l-13 26M60 64l13 26" stroke="#fff" stroke-width="6"/><path d="M28 16l-9-5M26 29H14M92 16l9-5M94 29h12" stroke="#ffd23f" stroke-width="4"/></svg>`,
-  minado:`<svg viewBox="0 0 120 100">${[0,1,2].map(r => [0,1,2,3].map(c => { const i = r*4+c, x = 13+c*24, y = 13+r*25, op = [1,2,5,6,9,10].includes(i), num = {2:['1','#7dd3fc'],5:['2','#86efac'],10:['1','#7dd3fc'],6:['3','#fca5a5']}[i];
-    return `<rect x="${x}" y="${y}" width="22" height="22" rx="4" fill="${op ? '#ffffff33' : '#fff'}"/>` + (num ? `<text x="${x+11}" y="${y+18}" text-anchor="middle" font-size="17" fill="${num[1]}" ${BF}>${num[0]}</text>` : ''); }).join('')).join('')}
-    <circle cx="96" cy="49.5" r="7" fill="#111"/><path d="M96 39v21M85.5 49.5h21M88.5 42l15 15M103.5 42l-15 15" stroke="#111" stroke-width="2.5"/><circle cx="93.5" cy="47" r="2" fill="#fff"/>
-    <path d="M94 66v16" stroke="#333" stroke-width="2.5"/><path d="M94 66l12 4.5L94 75z" fill="#e63946"/><path d="M89 83h12" stroke="#333" stroke-width="3"/></svg>`
+  minado:`<svg viewBox="0 0 120 100">${[0,1,2].map(r => [0,1,2,3].map(c => `<rect x="${13+c*24}" y="${13+r*25}" width="22" height="22" rx="4" fill="${(r+c)%2 ? '#3b82f6' : '#60a5fa'}"/>`).join('')).join('')}
+    <path d="M34 50h48l-8 13H42z" fill="#f1f5f9"/><rect x="50" y="38" width="16" height="12" rx="2" fill="#cbd5e1"/><rect x="55" y="31" width="5" height="8" fill="#94a3b8"/>
+    <path d="M89 17l12 12M101 17L89 29" stroke="#ff3b3b" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="75" r="6" stroke="#fff" stroke-width="3" fill="none"/>
+    <circle cx="96" cy="77" r="9" fill="#111"/><path d="M99 68l4-5" stroke="#555" stroke-width="3"/><circle cx="104" cy="61" r="3" fill="#ffd23f"/></svg>`
 };
 const JG = Object.fromEntries(JOGOS.map(j => [j.id, j]));
 const BEST = {karaoke:1, tele:1};
@@ -558,6 +585,106 @@ function tv(){
   try { rank = JSON.parse(store.get('kc-rank2') || 'null') || {} } catch(e){}
   if (!rank.karaoke) { try { const old = JSON.parse(store.get('kc-rank') || 'null'); if (old) rank.karaoke = old; } catch(e){} }
   const saveRank = () => store.set('kc-rank2', JSON.stringify(rank));
+  /* ---------- som: músicas e efeitos sintetizados ---------- */
+  const SOM = (() => {
+    let ctx = null, master, mus, fx, nb, on = store.get('kc-som') !== '0', track = null, step = 0, nextT = 0;
+    const pat = s => [...s].map(c => c === 'x' ? 1 : 0), arp = s => [...s].map(c => c === '.' ? -1 : +c);
+    const TR = {
+      arcade:{bpm:150, prog:[[60,0],[57,1],[53,0],[55,0]], lead:'square', oct:12, arp:arp('0.2.1.3.2.0.3.1.'), bass:pat('x.x.x.x.x.x.x.x.'), k:pat('x...x...x...x...'), s:pat('....x.......x...'), h:pat('..x...x...x...x.')},
+      chill:{bpm:96, prog:[[53,0],[57,1],[50,1],[55,0]], lead:'triangle', oct:12, arp:arp('0...2...1..3....'), bass:pat('x.......x.......'), k:pat('x.......x.......'), h:pat('....x.......x...')},
+      tense:{bpm:128, prog:[[57,1],[57,1],[53,0],[52,0]], lead:'square', oct:12, arp:arp('0.0.2.0.3.0.2.0.'), bass:pat('x.x.x.x.x.x.x.x.'), k:pat('x...x...x...x...'), h:pat('x.x.x.x.x.x.x.x.')},
+      mystery:{bpm:84, prog:[[50,1],[46,0],[55,1],[45,0]], lead:'sine', oct:12, arp:arp('0...1...2...1...'), bass:pat('x...............'), h:pat('........x.......'), pad:1},
+      ocean:{bpm:70, prog:[[50,1],[48,0],[46,0],[48,0]], lead:'sine', oct:24, arp:arp('2.......1.......'), bass:pat('x...............'), pad:1, waves:1, ping:1}
+    };
+    const f = m => 440*Math.pow(2, (m-69)/12);
+    function init(){
+      if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = on ? 1 : 0; master.connect(ctx.destination);
+      mus = ctx.createGain(); mus.gain.value = .16; mus.connect(master); fx = ctx.createGain(); fx.gain.value = .55; fx.connect(master);
+      nb = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random()*2 - 1;
+    }
+    function tone(t, m, dur, type, vol, dest, to){
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f(m), t);
+      if (to != null) o.frequency.exponentialRampToValueAtTime(f(to), t + dur);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + .03);
+    }
+    function noise(t, dur, vol, dest, fl){
+      const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = nb; let node = src;
+      if (fl) { const b = ctx.createBiquadFilter(); b.type = fl.type; b.frequency.setValueAtTime(fl.f, t); if (fl.to) b.frequency.exponentialRampToValueAtTime(fl.to, t + dur); b.Q.value = fl.q || 1; src.connect(b); node = b; }
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); node.connect(g); g.connect(dest); src.start(t); src.stop(t + dur + .05);
+    }
+    const kick = t => tone(t, 45, .18, 'sine', .9, mus, 28);
+    function playStep(tr, st, t, spb){
+      const bar = Math.floor(st/16) % tr.prog.length, s16 = st % 16, [root, minor] = tr.prog[bar], ch = [root, root + (minor ? 3 : 4), root + 7, root + 12];
+      if (tr.bass[s16]) tone(t, root - 12, spb*2.5, 'triangle', .55, mus);
+      const a = tr.arp[s16]; if (a >= 0) tone(t, ch[a] + tr.oct, spb*1.6, tr.lead, .2, mus);
+      if (tr.k && tr.k[s16]) kick(t);
+      if (tr.s && tr.s[s16]) noise(t, .12, .3, mus, {type:'highpass', f:1500});
+      if (tr.h && tr.h[s16]) noise(t, .035, .14, mus, {type:'highpass', f:7000});
+      if (tr.pad && s16 === 0) ch.slice(0,3).forEach(m => tone(t, m, spb*16, 'triangle', .07, mus));
+      if (tr.waves && s16 === 0 && bar % 2 === 0) noise(t, 3.2, .16, mus, {type:'lowpass', f:300, to:900});
+      if (tr.ping && s16 === 8 && bar % 2 === 1) tone(t, 86, 1.4, 'sine', .22, mus);
+    }
+    setInterval(() => {
+      if (!ctx || !on || !track || ctx.state !== 'running') return;
+      const tr = TR[track], spb = 60/tr.bpm/4;
+      if (nextT < ctx.currentTime) nextT = ctx.currentTime + .05;
+      while (nextT < ctx.currentTime + .2) { playStep(tr, step, nextT, spb); nextT += spb; step++; }
+    }, 40);
+    const SFX = {
+      click: t => tone(t, 84, .07, 'square', .3, fx),
+      place: t => { tone(t, 72, .08, 'square', .3, fx); tone(t + .06, 79, .1, 'square', .3, fx); },
+      good: t => [72,76,79,84].forEach((m,i) => tone(t + i*.07, m, .2, 'square', .28, fx)),
+      bad: t => tone(t, 50, .45, 'sawtooth', .3, fx, 38),
+      tick: t => tone(t, 96, .05, 'square', .22, fx),
+      bell: t => { tone(t, 88, 1, 'sine', .4, fx); tone(t, 95, .8, 'sine', .18, fx); },
+      alarm: t => { for (let i = 0; i < 6; i++) tone(t + i*.15, i % 2 ? 76 : 83, .14, 'square', .3, fx); },
+      whoosh: t => noise(t, .45, .5, fx, {type:'bandpass', f:300, to:3000, q:2}),
+      wah: t => [55,54,53,51].forEach((m,i) => tone(t + i*.32, m, i === 3 ? .8 : .35, 'sawtooth', .22, fx)),
+      fanfare: t => { [[60,0],[64,.14],[67,.28],[72,.42],[67,.6],[72,.74]].forEach(([m,d]) => tone(t + d, m, .26, 'square', .28, fx)); tone(t + .9, 76, .9, 'square', .3, fx); tone(t + .9, 72, .9, 'triangle', .3, fx); },
+      drum: t => { for (let i = 0; i < 30; i++) noise(t + i*.1, .09, .2 + i*.012, fx, {type:'bandpass', f:220, q:1.2}); },
+      splash: t => { noise(t, .7, .7, fx, {type:'bandpass', f:2000, to:400, q:.7}); noise(t + .08, .5, .3, fx, {type:'highpass', f:3500}); },
+      boom: t => { noise(t, 1.3, 1, fx, {type:'lowpass', f:1400, to:70}); tone(t, 40, .7, 'sine', 1, fx, 24); },
+      bigboom: t => { SFX.boom(t); SFX.boom(t + .3); tone(t + .1, 34, 1.4, 'sawtooth', .35, fx, 20); },
+      treasure: t => [84,88,91,96,100,103].forEach((m,i) => tone(t + i*.08, m, .35, 'triangle', .35, fx)),
+      whirl: t => { tone(t, 76, 1.2, 'sine', .35, fx, 45); noise(t, 1.2, .25, fx, {type:'bandpass', f:600, to:150, q:3}); },
+      radar: t => [0,.35,.7].forEach(d => tone(t + d, 93, .3, 'sine', .3, fx))
+    };
+    return {
+      unlock(){ init(); if (ctx && ctx.state === 'suspended') ctx.resume(); },
+      ready: () => !!ctx && ctx.state === 'running',
+      get on(){ return on; },
+      toggle(){ on = !on; store.set('kc-som', on ? '1' : '0'); if (ctx) master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, .05); },
+      music(name){ if (name === track) return; track = name || null; step = 0; if (ctx) nextT = ctx.currentTime + .1; },
+      duck(sec){ if (!ctx) return; mus.gain.setTargetAtTime(.03, ctx.currentTime, .2); mus.gain.setTargetAtTime(.16, ctx.currentTime + sec, .5); },
+      sfx(n){ if (!ctx || !on || ctx.state !== 'running' || !SFX[n]) return; try { SFX[n](ctx.currentTime + .01); } catch(e){} }
+    };
+  })();
+  /* ---------- luzes: as bordas da tela guiam o Ambilight (modo "Seguir vídeo") ---------- */
+  const AMB = (() => {
+    let on = store.get('kc-luz') !== '0', cur;
+    const FX = {boom:['#ff3b00',900], bigboom:['#ff2200',1500,3], splash:['#3da9ff',700], treasure:['#ffd23f',1200,2], radar:['#34d399',1000,2], whirl:['#22d3ee',1200],
+      good:['#22c55e',700], bad:['#ef4444',700], fanfare:['#ffd23f',2400,4], alarm:['#ff1f1f',1200,4], bell:['#ffffff',500], wah:['#b91c1c',1300], place:['#ffffff',300], whoosh:['#a78bfa',500]};
+    return {
+      get on(){ return on; },
+      toggle(){ on = !on; store.set('kc-luz', on ? '1' : '0'); const c = cur; cur = undefined; this.base(c); },
+      base(c){
+        if (c === cur) return; cur = c; const el = $('#ambBase');
+        el.classList.toggle('rainbow', on && c === 'rainbow');
+        el.style.setProperty('--a', on && c && c !== 'rainbow' ? c : 'transparent');
+        el.style.display = on && c ? '' : 'none';
+      },
+      fx(n){
+        const d = FX[n]; if (!on || !d) return;
+        const [c, ms, times = 1] = d, el = $('#ambFx'); el.style.setProperty('--f', c);
+        let k = 0; const blink = () => { el.classList.add('on'); setTimeout(() => el.classList.remove('on'), Math.min(260, ms/times/2)); if (++k < times) setTimeout(blink, ms/times); };
+        blink();
+      }
+    };
+  })();
+  const sfx = n => { SOM.sfx(n); AMB.fx(n); };
+  const MUS = {home:'arcade', velha:'chill', lig4:'chill', forca:'chill', quiz:'tense', stop:'tense', desenho:'tense', mimica:'tense', impostor:'mystery', minado:'ocean'};
   let senha = store.get('kc-senha') || '', tentativas = 0, bloqueio = 0;
   const hsh = x => { let h = 5381; for (const ch of 'kc:' + String(x)) h = ((h*33) ^ ch.charCodeAt(0)) >>> 0; return 'h' + h.toString(36); };
   const pessoas = () => [...new Set([...P(), ...Object.keys(perfis), ...Object.values(rank).flatMap(r => Object.keys(r || {}))])].filter(n => n && n !== 'CPU').sort((a,b) => a.localeCompare(b));
@@ -610,7 +737,7 @@ function tv(){
 
   function snap(c){
     const g = GM[mode];
-    const o = {t:'state', mode, me:c.nome || '', players:P(), admin:{hasPass: !!senha, people: pessoas()}, rank: mode === 'home' ? [] : rankList(mode),
+    const o = {t:'state', mode, me:c.nome || '', som:SOM.on, luz:AMB.on, players:P(), admin:{hasPass: !!senha, people: pessoas()}, rank: mode === 'home' ? [] : rankList(mode),
       g: g && g.pub ? g.pub() : null, priv: g && g.priv && c.nome ? g.priv(c.nome) : null};
     if (c.pv !== pv) { o.perfis = perfis; c.pv = pv; }
     return o;
@@ -626,6 +753,8 @@ function tv(){
       pv++; store.set('kc-perfis', JSON.stringify(perfis)); sync();
     }
     else if (d.t === 'mode' && (d.m === 'home' || JG[d.m])) setMode(d.m);
+    else if (d.t === 'som') { SOM.toggle(); sync(); }
+    else if (d.t === 'luz') { AMB.toggle(); sync(); }
     else if (d.t === 'resetRank' && (JG[d.g] || d.g === 'all')) {
       if (!confere(c, d.senha)) return;
       if (d.g === 'all') rank = {}; else rank[d.g] = {};
@@ -663,7 +792,9 @@ function tv(){
   $('#cards').innerHTML = JOGOS.map(j => `<button class="gcard" data-m="${j.id}" style="--c:${j.cor}"><span class="art">${ART[j.id] || ''}</span><h3>${esc(j.nome)}</h3><small>${esc(j.desc)}</small></button>`).join('');
   $('#cards').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { started = true; setMode(b.dataset.m); } };
   $('#homeBtn').onclick = () => setMode('home');
-  document.addEventListener('click', () => { started = true; }, true);
+  document.addEventListener('click', () => { started = true; SOM.unlock(); setTimeout(render, 100); }, true);
+  document.addEventListener('keydown', () => SOM.unlock(), true);
+  $('#somBtn').onclick = () => { SOM.unlock(); SOM.toggle(); sync(); };
 
   function render(){
     const home = mode === 'home';
@@ -671,6 +802,9 @@ function tv(){
     $('#game').classList.toggle('hide', home);
     $('#homeBtn').classList.toggle('hide', home);
     $('#tvSub').textContent = home ? 'Escolha um jogo aqui ou no celular' : JG[mode].nome.replace('\u00AD','');
+    SOM.music(MUS[mode]);
+    AMB.base(mode === 'home' ? 'rainbow' : mode === 'karaoke' ? (K.cur ? null : JG.karaoke.cor) : (mode === 'tele' && TP.phase === 'live') ? '#e11d48' : JG[mode].cor);
+    $('#somBtn').textContent = !SOM.on ? '🔇 Sem som' : SOM.ready() ? '🔊 Som' : '🔈 Ativar som';
     $('#tvPlayers').innerHTML = P().map(n => `<span title="${esc(n)}">${av(n)}</span>`).join('');
     if (home) return;
     $('#kStage').classList.toggle('hide', mode !== 'karaoke');
@@ -683,7 +817,8 @@ function tv(){
   }
   const area = html => { $('#gArea').innerHTML = html; };
   const side = html => { $('#gSide').innerHTML = html ? `<div class="panel">${html}</div>` : ''; };
-  const areaK = (k, html) => { if ($('#gArea').dataset.k === k) return; $('#gArea').dataset.k = k; area(html); };
+  const areaK = (k, html) => { if ($('#gArea').dataset.k === k) return; $('#gArea').dataset.k = k; area(html);
+    if (html.includes('class="pod"')) { SOM.duck(9); sfx('drum'); setTimeout(() => sfx('fanfare'), 3300); } };
   const CROWN = '<svg viewBox="0 0 100 50"><path d="M8 46l6-34 20 18 16-28 16 28 20-18 6 34z" fill="#ffd23f" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="8" r="4" fill="#ff3d8b"/></svg>';
   function podiumHtml(titulo, list){
     if (!list.length) return `<div class="pod"><div class="bigname">Ninguém pontuou nesta rodada</div></div>`;
@@ -808,6 +943,7 @@ function tv(){
   function vPlace(i){
     V.b[i] = {s:V.turn, n:V[V.turn]};
     const syms = V.b.map(c => c && c.s), w = win3(syms);
+    sfx(w ? 'fanfare' : syms.every(Boolean) ? 'whoosh' : 'place');
     if (w) { V.win = V.turn; V.line = w; addPts('velha', V[V.turn], 3); addRound('velha', [V.X, V.O]); }
     else if (syms.every(Boolean)) { V.win = 'E'; addPts('velha', V.X, 1); addPts('velha', V.O, 1); addRound('velha', [V.X, V.O]); }
     else { V.turn = V.turn === 'X' ? 'O' : 'X'; vCpu(); }
@@ -850,6 +986,7 @@ function tv(){
     const syms = L4.b.map(c => c && c.s), i = l4Drop(syms, col, L4.turn); if (i < 0) return;
     L4.b[i] = {s:L4.turn, n:L4[L4.turn]}; L4.last = i;
     const w = l4Win(L4.b.map(c => c && c.s));
+    sfx(w ? 'fanfare' : L4.b.every(Boolean) ? 'whoosh' : 'place');
     if (w) { L4.win = L4.turn; L4.line = w; addPts('lig4', L4[L4.turn], 3); addRound('lig4', [L4.R, L4.A]); }
     else if (L4.b.every(Boolean)) { L4.win = 'E'; addPts('lig4', L4.R, 1); addPts('lig4', L4.A, 1); addRound('lig4', [L4.R, L4.A]); }
     else { L4.turn = L4.turn === 'R' ? 'A' : 'R'; l4Cpu(); }
@@ -886,10 +1023,11 @@ function tv(){
 
   /* ---------- QUIZ ---------- */
   const QZ = {phase:'lobby', tema:'Misturado', qs:[], i:0, end:0, revEnd:0, ans:{}, pts:{}, gain:{}};
-  function qzStart(){ QZ.ans = {}; QZ.gain = {}; QZ.end = Date.now() + 15000; QZ.phase = 'q'; sync(); }
+  function qzStart(){ sfx('bell'); QZ.ans = {}; QZ.gain = {}; QZ.end = Date.now() + 15000; QZ.phase = 'q'; sync(); }
   function qzReveal(){
     const q = QZ.qs[QZ.i]; QZ.gain = {};
     for (const [n, a] of Object.entries(QZ.ans)) if (a.i === q.c) { const g = Math.round(500 + 500*Math.max(0, QZ.end - a.t)/15000); QZ.gain[n] = g; QZ.pts[n] = (QZ.pts[n] || 0) + g; }
+    sfx(Object.keys(QZ.gain).length ? 'good' : 'bad');
     QZ.phase = 'rev'; QZ.revEnd = Date.now() + 5000; sync();
   }
   function qzNext(){
@@ -916,7 +1054,7 @@ function tv(){
       }
       else if (a === 'ans' && QZ.phase === 'q' && !QZ.ans[n]) {
         const i = +v; if (!(i >= 0 && i < 4)) return;
-        QZ.ans[n] = {i, t:Date.now()};
+        QZ.ans[n] = {i, t:Date.now()}; sfx('click');
         const ps = P(); if (ps.length && ps.every(p => QZ.ans[p])) qzReveal(); else sync();
       }
       else if (a === 'restart') { QZ.phase = 'lobby'; sync(); }
@@ -942,7 +1080,7 @@ function tv(){
   const fcLetters = () => [...new Set(norm(FC.word).replace(/ /g,'').split(''))];
   const fcMask = () => [...FC.word].map(ch => { const nn = norm(ch); if (!nn) return ch === ' ' ? ' ' : ch; return (FC.got.includes(nn) || FC.phase === 'fim') ? ch.toUpperCase() : '_'; });
   function fcStart(){ FC.got = []; FC.wrong = []; FC.chutes = []; FC.errs = 0; FC.win = null; FC.last = ''; FC.phase = 'play'; FC.round++; }
-  function fcEnd(win){ FC.phase = 'fim'; FC.win = win; if (win === 'forca' && FC.setter) addPts('forca', FC.setter, 20); addRound('forca', P()); }
+  function fcEnd(win){ setTimeout(() => sfx(win === 'galera' ? 'fanfare' : 'wah'), 300); FC.phase = 'fim'; FC.win = win; if (win === 'forca' && FC.setter) addPts('forca', FC.setter, 20); addRound('forca', P()); }
   GM.forca = {
     pub: () => ({phase:FC.phase, mask:fcMask(), cat:FC.cat, setter:FC.setter, got:FC.got, wrong:FC.wrong, errs:FC.errs, win:FC.win, last:FC.last, round:FC.round, word: FC.phase === 'fim' ? FC.word : null}),
     act(a, v, n){
@@ -959,9 +1097,9 @@ function tv(){
         const L = norm(v).charAt(0); if (!/[a-z]/.test(L) || FC.got.includes(L) || FC.wrong.includes(L)) return;
         const word = norm(FC.word).replace(/ /g,'');
         if (word.includes(L)) {
-          FC.got.push(L); const cnt = word.split(L).length - 1; addPts('forca', n, 5*cnt); FC.last = `${n} acertou a letra ${L.toUpperCase()}`;
+          FC.got.push(L); const cnt = word.split(L).length - 1; addPts('forca', n, 5*cnt); FC.last = `${n} acertou a letra ${L.toUpperCase()}`; sfx('good');
           if (fcLetters().every(x => FC.got.includes(x))) fcEnd('galera');
-        } else { FC.wrong.push(L); FC.errs++; FC.last = `${n} errou: ${L.toUpperCase()}`; if (FC.errs >= 6) fcEnd('forca'); }
+        } else { sfx('bad'); FC.wrong.push(L); FC.errs++; FC.last = `${n} errou: ${L.toUpperCase()}`; if (FC.errs >= 6) fcEnd('forca'); }
       }
       else if (a === 'chute' && FC.phase === 'play' && n !== FC.setter) {
         const t = String(v || '').trim().slice(0,30); if (!t) return;
@@ -1112,11 +1250,11 @@ function tv(){
       if (a === 'start' && (ST.phase === 'lobby' || ST.phase === 'res')) {
         if (!D.stop.length) return;
         ST.letra = pick([...LETRAS]); ST.cats = shuffle(D.stop).slice(0, 6); ST.ans = {}; ST.stopBy = null; ST.res = null;
-        ST.end = Date.now() + 120000; ST.phase = 'play'; ST.round++; sync();
+        ST.end = Date.now() + 120000; ST.phase = 'play'; ST.round++; sfx('bell'); sync();
       }
       else if ((a === 'resp' || a === 'stop') && Array.isArray(v) && (ST.phase === 'play' || ST.phase === 'stopping')) {
         ST.ans[n] = v.slice(0, 6).map(s => String(s ?? '').slice(0, 40));
-        if (a === 'stop' && ST.phase === 'play' && stFilled(n) === ST.cats.length) { ST.stopBy = n; ST.phase = 'stopping'; ST.end = Date.now() + 3000; sync(); }
+        if (a === 'stop' && ST.phase === 'play' && stFilled(n) === ST.cats.length) { sfx('alarm'); ST.stopBy = n; ST.phase = 'stopping'; ST.end = Date.now() + 3000; sync(); }
         else render();
       }
       else if (a === 'new' && ST.phase === 'res') { ST.phase = 'lobby'; sync(); }
@@ -1142,7 +1280,7 @@ function tv(){
   /* ---------- DESENHA E ADIVINHA ---------- */
   const DZ = {phase:'lobby', drawer:null, word:'', cat:'', end:0, revEnd:0, strokes:[], guesses:[], winner:null, rot:0, round:0, msg:''};
   const dzNext = () => { const ps = P(); return ps.length ? ps[DZ.rot % ps.length] : null; };
-  function dzEnd(winner){ DZ.winner = winner; DZ.phase = 'rev'; DZ.revEnd = Date.now() + 6000; addRound('desenho', P()); sync(); }
+  function dzEnd(winner){ sfx(winner ? 'fanfare' : 'wah'); DZ.winner = winner; DZ.phase = 'rev'; DZ.revEnd = Date.now() + 6000; addRound('desenho', P()); sync(); }
   function dzCanvas(){ return $('#dzCanvas'); }
   function dzRedraw(){
     const cv = dzCanvas(); if (!cv) return;
@@ -1183,7 +1321,7 @@ function tv(){
       else if (a === 'clear' && n === DZ.drawer) { DZ.strokes = []; dzRedraw(); }
       else if (a === 'chute' && DZ.phase === 'draw' && n !== DZ.drawer) {
         const t = String(v || '').trim().slice(0, 30); if (!t) return;
-        const ok = norm(t) === norm(DZ.word);
+        const ok = norm(t) === norm(DZ.word); if (!ok) sfx('click');
         DZ.guesses.push({n, t, ok}); if (DZ.guesses.length > 40) DZ.guesses.shift();
         if (ok) { const bonus = Math.ceil(secsLeft(DZ.end) / 16); addPts('desenho', n, 5 + bonus); addPts('desenho', DZ.drawer, 5); dzEnd(n); }
         else render();
@@ -1216,6 +1354,7 @@ function tv(){
     const caught = max > 0 && tops.length === 1 && tops[0] === IM.imp;
     if (caught) IM.ps.filter(p => p !== IM.imp).forEach(p => addPts('impostor', p, 3)); else addPts('impostor', IM.imp, 5);
     addRound('impostor', IM.ps);
+    sfx(caught ? 'fanfare' : 'wah');
     IM.res = {caught, tally, tops}; IM.phase = 'res'; sync();
   }
   GM.impostor = {
@@ -1230,7 +1369,7 @@ function tv(){
       }
       else if (a === 'votar' && IM.phase === 'talk') { IM.phase = 'vote'; sync(); }
       else if (a === 'voto' && IM.phase === 'vote' && IM.ps.includes(n) && IM.ps.includes(v) && v !== n) {
-        IM.votes[n] = v; if (IM.ps.every(p => IM.votes[p])) imReveal(); else sync();
+        IM.votes[n] = v; sfx('click'); if (IM.ps.every(p => IM.votes[p])) imReveal(); else sync();
       }
       else if (a === 'revelar' && IM.phase === 'vote') imReveal();
       else if (a === 'new' && IM.phase === 'res') { IM.phase = 'lobby'; sync(); }
@@ -1264,12 +1403,12 @@ function tv(){
         Object.assign(MM, {feitos:[], msg:'', end:Date.now() + 60000, phase:'act', round:MM.round + 1}); mmNova(); sync();
       }
       else if (a === 'acertou' && MM.phase === 'act' && n === MM.actor && v !== n && P().includes(v)) {
-        addPts('mimica', v, 2); addPts('mimica', n, 2); MM.feitos.push({w:MM.word, by:v}); mmNova(); sync();
+        sfx('good'); addPts('mimica', v, 2); addPts('mimica', n, 2); MM.feitos.push({w:MM.word, by:v}); mmNova(); sync();
       }
-      else if (a === 'pular' && MM.phase === 'act' && n === MM.actor) { MM.feitos.push({w:MM.word, by:null}); mmNova(); sync(); }
+      else if (a === 'pular' && MM.phase === 'act' && n === MM.actor) { sfx('whoosh'); MM.feitos.push({w:MM.word, by:null}); mmNova(); sync(); }
       else if (a === 'new' && MM.phase === 'fim') { MM.phase = 'lobby'; sync(); }
     },
-    tick(now){ if (MM.phase === 'act' && now > MM.end) { MM.phase = 'fim'; addRound('mimica', P()); sync(); } },
+    tick(now){ if (MM.phase === 'act' && now > MM.end) { sfx('alarm'); MM.phase = 'fim'; addRound('mimica', P()); sync(); } },
     render(){
       side(MM.phase === 'act' && MM.feitos.length ? `<h2>Nesta rodada</h2><ul class="q">${MM.feitos.map(f => `<li><div><div class="t">${f.by ? '✔' : '⏭'} ${esc(f.w)}</div><small>${f.by ? esc(f.by) : 'pulou'}</small></div></li>`).join('')}</ul>` : '');
       if (MM.phase === 'lobby') return area(`${titleRow('Mímica')}<div class="center" style="flex-direction:column;gap:16px;text-align:center"><div class="hint">Próximo a fazer mímica</div>${mmNext() ? `<div class="chip" style="font-size:36px">${av(mmNext())}${esc(mmNext())}</div>` : '<div class="hint">Conectem os celulares</div>'}<p class="hint">Só quem faz a mímica vê a palavra. São 60 segundos para acertar o máximo possível.<br>Cada acerto vale 2 pontos para quem adivinhou e 2 para quem fez.</p><p class="hint" style="color:var(--yel)">${esc(MM.msg)}</p></div>`);
@@ -1280,86 +1419,115 @@ function tv(){
     }
   };
 
-  /* ---------- CAMPO MINADO ---------- */
-  const NCM = {facil:{W:8,H:8,M:10}, medio:{W:10,H:10,M:18}, dificil:{W:12,H:12,M:30}};
-  const CM = {phase:'lobby', nivel:'facil', W:8, H:8, M:10, cells:[], gen:false, order:[], turn:0, out:[], pts:{}, turnEnd:0, last:-1, result:null, round:0, msg:'', endAt:0, pod:false};
-  const cmNb = i => { const x = i % CM.W, y = Math.floor(i / CM.W), r = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x+dx, ny = y+dy; if (nx >= 0 && nx < CM.W && ny >= 0 && ny < CM.H) r.push(ny*CM.W + nx); } return r; };
-  function cmGen(first){
-    const ban = new Set([first, ...cmNb(first)]);
-    shuffle(CM.cells.map((_,i) => i).filter(i => !ban.has(i))).slice(0, CM.M).forEach(i => CM.cells[i].m = true);
-    CM.cells.forEach((c,i) => { c.n = cmNb(i).filter(j => CM.cells[j].m).length; }); CM.gen = true;
-  }
-  function cmFlood(i){ let cnt = 0; const st = [i]; while (st.length) { const j = st.pop(), c = CM.cells[j]; if (c.open || c.m) continue; c.open = true; c.flag = null; cnt++; if (c.n === 0) cmNb(j).forEach(k => { if (!CM.cells[k].open) st.push(k); }); } return cnt; }
+  /* ---------- CAMPO MINADO (barcos escondidos) ---------- */
+  const BARCOS = {1:'bote', 2:'lancha', 3:'navio'};
+  const CM = {phase:'lobby', W:9, H:9, ships:{}, errs:{}, spec:{}, skip:{}, hints:{}, shots:Array(81).fill(''), order:[], turn:0, out:[], pts:{}, turnEnd:0, last:-1, msg:'', round:0, endAt:0, pod:false, winner:null};
+  const cmOwner = i => Object.keys(CM.ships).find(n => CM.ships[n].cells.includes(i));
   const cmCur = () => CM.order[CM.turn];
   const cmAdd = (n, p) => { CM.pts[n] = (CM.pts[n] || 0) + p; };
-  function cmEnd(res){
-    if (CM.phase !== 'play') return;
-    CM.phase = 'fim'; CM.result = res; CM.endAt = Date.now(); CM.pod = false;
-    CM.cells.forEach(c => { if (c.flag && !c.open) cmAdd(c.flag, c.m ? 3 : -3); });
-    if (res === 'win') CM.order.filter(n => !CM.out.includes(n)).forEach(n => cmAdd(n, 10));
-    Object.entries(CM.pts).forEach(([n,p]) => addPts('minado', n, p)); addRound('minado', CM.order);
+  function cmPlace(n, v){
+    const size = [1,2,3].includes(+v.size) ? +v.size : 1, dir = v.dir === 'v' ? 'v' : 'h', i = +v.i;
+    if (!(i >= 0 && i < CM.W*CM.H)) return;
+    const x = i % CM.W, y = Math.floor(i / CM.W), cells = [];
+    for (let k = 0; k < size; k++) {
+      const cx = dir === 'h' ? x + k : x, cy = dir === 'v' ? y + k : y;
+      if (cx >= CM.W || cy >= CM.H) { CM.errs[n] = 'Não cabe aí. Escolha outra casa ou mude a direção.'; return; }
+      cells.push(cy*CM.W + cx);
+    }
+    if (cells.some(c => { const o = cmOwner(c); return o && o !== n; })) { CM.errs[n] = 'Já tem um barco escondido aí! Escolha outro lugar.'; return; }
+    CM.ships[n] = {size, cells, hits:[], sunk:false}; CM.errs[n] = '';
   }
   function cmNext(){
-    const L = CM.order.length;
-    for (let k = 1; k <= L; k++) { const t = (CM.turn + k) % L; if (!CM.out.includes(CM.order[t])) { CM.turn = t; CM.turnEnd = Date.now() + 30000; return; } }
-    cmEnd('lose');
+    const L = CM.order.length, on = P();
+    for (let k = 1; k <= L*2; k++) {
+      const t = (CM.turn + k) % L, nm = CM.order[t];
+      if (CM.out.includes(nm) || !on.includes(nm)) continue;
+      if (CM.skip[nm] > 0) { CM.skip[nm]--; CM.msg += ` ${nm} pula a vez (redemoinho).`; continue; }
+      CM.turn = t; break;
+    }
+    CM.turnEnd = Date.now() + 30000;
+  }
+  function cmCheckEnd(){
+    const alive = CM.order.filter(n => !CM.out.includes(n));
+    if (alive.length > 1) return false;
+    CM.phase = 'fim'; CM.winner = alive[0] || null; if (CM.winner) cmAdd(CM.winner, 20);
+    CM.endAt = Date.now(); CM.pod = false;
+    Object.entries(CM.pts).forEach(([n,p]) => addPts('minado', n, p)); addRound('minado', CM.order);
+    return true;
   }
   GM.minado = {
-    pub: () => ({phase:CM.phase, nivel:CM.nivel, W:CM.W, H:CM.H, cur:cmCur(), order:CM.order, out:CM.out, pts:CM.pts, left:secsLeft(CM.turnEnd), result:CM.result, round:CM.round, msg:CM.msg, mines:CM.M,
-      flags:CM.cells.filter(c => c.flag && !c.open).length,
-      cells:CM.cells.map(c => c.open ? (c.m ? 'B' : c.n) : c.flag ? 'F' : (CM.phase === 'fim' && c.m ? 'M' : ''))}),
+    pub: () => ({phase:CM.phase, W:CM.W, H:CM.H, placed:Object.keys(CM.ships), cur:cmCur(), order:CM.order, out:CM.out, pts:CM.pts, left:secsLeft(CM.turnEnd), msg:CM.msg, round:CM.round, winner:CM.winner,
+      cells: CM.shots.map((sh, i) => { const o = cmOwner(i), b = o && CM.ships[o], rev = !!o && CM.phase !== 'lobby' && (sh === 'h' || b.sunk || CM.phase === 'fim'); return {s:sh, o: rev ? o : '', k: rev && b.sunk ? 1 : 0, x: CM.phase === 'fim' && !sh ? (CM.spec[i] || '') : ''}; })}),
+    priv: n => ({ship: CM.ships[n] ? {size:CM.ships[n].size, cells:CM.ships[n].cells} : null, err: CM.errs[n] || '', hints:(CM.hints[n] || []).filter(c => !CM.shots[c])}),
     act(a, v, n){
-      if (a === 'nivel' && CM.phase !== 'play' && NCM[v]) { CM.nivel = v; sync(); }
-      else if (a === 'start' && CM.phase !== 'play') {
-        const ps = P(); if (!ps.length) { CM.msg = 'Conectem os celulares.'; sync(); return; }
-        const c = NCM[CM.nivel];
-        Object.assign(CM, {W:c.W, H:c.H, M:c.M, cells:Array.from({length:c.W*c.H}, () => ({m:false, n:0, open:false, flag:null})), gen:false, order:shuffle(ps), turn:0, out:[], pts:{}, last:-1, result:null, msg:'', phase:'play', turnEnd:Date.now() + 30000, round:CM.round + 1});
-        ps.forEach(x => CM.pts[x] = 0); sync();
+      if (a === 'place' && CM.phase === 'lobby' && v && typeof v === 'object') { cmPlace(n, v); sync(); }
+      else if (a === 'start' && CM.phase === 'lobby') {
+        const on = P(), ps = Object.keys(CM.ships).filter(x => on.includes(x));
+        if (ps.length < 2) { CM.msg = 'Precisa de pelo menos 2 barcos escondidos.'; sync(); return; }
+        Object.keys(CM.ships).forEach(x => { if (!ps.includes(x)) delete CM.ships[x]; });
+        Object.assign(CM, {order:shuffle(ps), turn:0, out:[], pts:{}, shots:Array(CM.W*CM.H).fill(''), last:-1, msg:'', phase:'play', turnEnd:Date.now() + 30000, round:CM.round + 1, winner:null, spec:{}, skip:{}, hints:{}});
+        const livres = shuffle(CM.shots.map((_,i) => i).filter(i => !cmOwner(i)));
+        ['t','t','r','r','m','m','d'].forEach((k,j) => { if (livres[j] != null) CM.spec[livres[j]] = k; });
+        ps.forEach(x => CM.pts[x] = 0); sfx('bell'); sync();
       }
-      else if (a === 'abrir' && CM.phase === 'play' && n === cmCur()) {
-        const i = +v, c = CM.cells[i]; if (!c || c.open || c.flag) return;
-        if (!CM.gen) cmGen(i);
-        CM.last = i;
-        if (c.m) {
-          c.open = true; cmAdd(n, -10); CM.out.push(n); CM.msg = `BOOM! ${n} pisou numa mina e perdeu 10 pontos`;
-          if (CM.order.every(x => CM.out.includes(x))) cmEnd('lose'); else cmNext();
-        } else {
-          const k = cmFlood(i); cmAdd(n, k); CM.msg = `${n} abriu ${k} ${k > 1 ? 'casas' : 'casa'} (+${k})`;
-          if (CM.cells.every(x => x.m || x.open)) cmEnd('win'); else cmNext();
+      else if (a === 'tiro' && CM.phase === 'play' && n === cmCur()) {
+        const i = +v; if (!(i >= 0 && i < CM.shots.length) || CM.shots[i] || CM.ships[n].cells.includes(i)) return;
+        CM.last = i; const o = cmOwner(i);
+        const sp = !o && CM.spec[i];
+        if (sp === 't') { CM.shots[i] = 't'; cmAdd(n, 15); sfx('treasure'); CM.msg = `${n} achou um navio naufragado com tesouro! +15 pontos.`; cmNext(); }
+        else if (sp === 'r') { CM.shots[i] = 'r'; CM.skip[n] = (CM.skip[n] || 0) + 1; sfx('whirl'); CM.msg = `${n} caiu num redemoinho e vai perder a próxima vez!`; cmNext(); }
+        else if (sp === 'm') { CM.shots[i] = 'm'; cmAdd(n, -10); sfx('boom'); CM.msg = `${n} acertou uma mina marítima! −10 pontos.`; cmNext(); }
+        else if (sp === 'd') {
+          CM.shots[i] = 'd'; sfx('radar');
+          const alvos = CM.order.filter(x => x !== n && !CM.out.includes(x)).flatMap(x => CM.ships[x].cells.filter(c => !CM.shots[c]));
+          const alvo = alvos.length ? pick(alvos) : null; if (alvo != null) CM.hints[n] = [...(CM.hints[n] || []), alvo];
+          CM.msg = `${n} achou um radar! Ganhou uma pista secreta no celular e joga de novo.`; CM.turnEnd = Date.now() + 30000;
+        }
+        else if (!o) { CM.shots[i] = 'w'; sfx('splash'); CM.msg = `${n} jogou a bomba na água.`; cmNext(); }
+        else {
+          CM.shots[i] = 'h'; const b = CM.ships[o]; b.hits.push(i); cmAdd(n, 5);
+          if (b.hits.length >= b.size) { sfx('bigboom'); b.sunk = true; CM.out.push(o); cmAdd(n, 10); CM.msg = `${n} afundou o ${BARCOS[b.size]} de ${o}! ${o} está fora.`; if (!cmCheckEnd()) CM.turnEnd = Date.now() + 30000; }
+          else { sfx('boom'); CM.msg = `${n} acertou o ${BARCOS[b.size]} de ${o}! Joga de novo.`; CM.turnEnd = Date.now() + 30000; }
         }
         sync();
       }
-      else if (a === 'flag' && CM.phase === 'play' && n === cmCur()) { const c = CM.cells[+v]; if (!c || c.open) return; c.flag = c.flag ? null : n; sync(); }
-      else if (a === 'new' && CM.phase === 'fim') { CM.phase = 'lobby'; sync(); }
+      else if (a === 'new' && CM.phase === 'fim') { Object.assign(CM, {phase:'lobby', ships:{}, errs:{}, shots:Array(CM.W*CM.H).fill(''), msg:'', order:[], out:[]}); sync(); }
     },
     tick(now){
-      if (CM.phase === 'play' && now > CM.turnEnd) { CM.msg = `${cmCur()} demorou e perdeu a vez`; cmNext(); sync(); }
+      if (CM.phase === 'play' && (now > CM.turnEnd || !P().includes(cmCur()))) { CM.msg = `${cmCur()} demorou e perdeu a vez.`; cmNext(); sync(); }
       else if (CM.phase === 'fim' && !CM.pod && now > CM.endAt + 4500) { CM.pod = true; render(); }
     },
     render(){
-      if (CM.phase === 'lobby') { side(''); return area(`${titleRow('Campo Minado')}<div class="center" style="flex-direction:column;gap:16px;text-align:center"><div class="bigname">Nível: ${NIVEIS[CM.nivel]}</div><p class="hint">Cada um joga na sua vez, pelo celular. Abrir casas vale 1 ponto por casa aberta.<br>Pisou numa mina: perde 10 pontos e sai da rodada. Bandeira certa no fim: +3, errada: −3.<br>Se limparem o campo, quem sobrou ganha +10. São 30 segundos por vez.</p><p class="hint" style="color:var(--yel)">${esc(CM.msg)}</p></div>`); }
+      if (CM.phase === 'lobby') {
+        side('');
+        return area(`${titleRow('Campo Minado')}<div class="center" style="flex-direction:column;gap:18px;text-align:center">
+          <p class="hint">Cada um esconde um barco no mar pelo celular: <b style="color:#fff">bote</b> (1 casa), <b style="color:#fff">lancha</b> (2) ou <b style="color:#fff">navio</b> (3).<br>Na sua vez, escolha uma casa para jogar a bomba. Acertou um barco: joga de novo.<br>Barco afundado: o dono sai do jogo. O último barco de pé vence!</p>
+          <div class="who" style="justify-content:center">${P().map(nm => `<span class="chip" style="font-size:22px;opacity:${CM.ships[nm] ? 1 : .45}">${av(nm)}${esc(nm)} ${CM.ships[nm] ? '✔' : '…'}</span>`).join('')}</div>
+          <p class="hint" style="font-size:18px">Pontos: acertar +5, afundar +10, sobreviver até o fim +20.<br>Surpresas no mar: <span class="leg">${ICO.t}</span> naufrágio com tesouro +15 · <span class="leg">${ICO.r}</span> redemoinho, perde a próxima vez · <span class="leg">${ICO.m}</span> mina −10 · <span class="leg">${ICO.d}</span> radar, ganha uma pista e joga de novo</p><p class="hint" style="color:var(--yel)">${esc(CM.msg)}</p></div>`);
+      }
       const pl = Object.entries(CM.pts).sort((a,b) => b[1] - a[1]);
-      if (CM.phase === 'fim' && CM.pod) { side(''); return areaK('cm-pod-' + CM.round, podiumHtml('Campo Minado · ' + NIVEIS[CM.nivel], pl)); }
-      const play = CM.phase === 'play';
-      const stt = play ? `Vez de ${esc(cmCur())}` : CM.result === 'win' ? 'Campo limpo! Quem sobrou ganha +10' : 'BOOM! Acabou para todo mundo';
-      const cells = CM.cells.map((c,i) => {
-        const last = i === CM.last ? ' last' : '';
-        if (c.open) return c.m ? `<div class="cc boom${last}"><i class="mine"></i></div>` : `<div class="cc op n${c.n}${last}">${c.n || ''}</div>`;
-        if (c.flag) return `<div class="cc"><i class="flag"></i></div>`;
-        if (!play && c.m) return `<div class="cc op"><i class="mine"></i></div>`;
-        return '<div class="cc"></div>';
-      }).join('');
+      if (CM.phase === 'fim' && CM.pod) { side(''); return areaK('cm-pod-' + CM.round, podiumHtml('Campo Minado', pl)); }
+      const play = CM.phase === 'play', cells = GM.minado.pub().cells;
+      const stt = play ? `Vez de ${esc(cmCur())}` : CM.winner ? `${esc(CM.winner)} sobreviveu e venceu!` : 'Fim de jogo';
       area(`<div class="gtitle"><h2>Campo Minado</h2>${play ? `<span class="tmr" data-end="${CM.turnEnd}">${secsLeft(CM.turnEnd)}</span>` : ''}</div>
         <div class="status">${stt}</div><div class="hint">${esc(CM.msg)}</div>
-        <div class="center"><div class="cmg" style="grid-template-columns:repeat(${CM.W},1fr);aspect-ratio:${CM.W}/${CM.H}">${cells}</div></div>`);
-      side(`<h2>Jogadores</h2><p class="mut" style="margin:0 0 8px">Minas: ${CM.M} · Bandeiras: ${CM.cells.filter(c => c.flag && !c.open).length}</p><ul class="q">${CM.order.map(n => `<li style="${CM.out.includes(n) ? 'opacity:.4' : ''}${play && n === cmCur() ? ';background:#ffd23f22;border-radius:12px' : ''}">${av(n)}<div><div class="t">${esc(n)}</div><small>${CM.out.includes(n) ? 'explodiu' : play && n === cmCur() ? 'jogando agora' : ''}</small></div><span class="pts">${CM.pts[n] || 0}</span></li>`).join('')}</ul>`);
+        <div class="center"><div class="ocg" style="grid-template-columns:repeat(${CM.W},minmax(0,1fr));grid-template-rows:repeat(${CM.H},minmax(0,1fr));aspect-ratio:${CM.W}/${CM.H}">${cells.map((c,i) => {
+          let cls = 'oc'; if (c.s === 'w') cls += ' w'; if (c.s === 'h') cls += ' h'; if (ICO[c.s]) cls += ' sp'; if (c.k) cls += ' s'; if (!play && c.o && !c.s) cls += ' rv'; if (c.x) cls += ' ghost'; if (i === CM.last) cls += ' last';
+          return `<div class="${cls}">${c.o ? av(c.o) : ''}${c.s === 'h' ? '<b class="x">✕</b>' : ''}${ICO[c.s] || ICO[c.x] || ''}</div>`; }).join('')}</div></div>`);
+      side(`<h2>Barcos</h2><p class="mut" style="margin:0 0 8px;font-size:14px"><span class="leg">${ICO.t}</span>+15 <span class="leg">${ICO.r}</span>perde a vez <span class="leg">${ICO.m}</span>−10 <span class="leg">${ICO.d}</span>pista</p><ul class="q">${CM.order.map(nm => { const b = CM.ships[nm], dead = CM.out.includes(nm), cur = play && nm === cmCur();
+        return `<li style="${dead ? 'opacity:.4' : ''}${cur ? ';background:#ffd23f22;border-radius:12px' : ''}">${av(nm)}<div><div class="t">${esc(nm)}</div><small>${dead ? `afundou (${BARCOS[b.size]})` : cur ? 'jogando agora' : `${b.hits.length ? b.hits.length + ' acerto(s) sofrido(s)' : 'intacto'}`}</small></div><span class="pts">${CM.pts[nm] || 0}</span></li>`; }).join('')}</ul>`);
     }
   };
 
   /* ---------- tela inicial ---------- */
   GM.home = {act(){}, render(){}};
 
-  setInterval(() => { const g = GM[mode]; if (g && g.tick) g.tick(Date.now()); }, 200);
+  let lastTick = -1;
+  setInterval(() => {
+    const g = GM[mode]; if (g && g.tick) g.tick(Date.now());
+    const t = mode !== 'home' && $('#gArea .tmr[data-end]');
+    if (t) { const sl = secsLeft(+t.dataset.end); if (sl !== lastTick) { lastTick = sl; if (sl > 0 && sl <= 5) sfx('tick'); } }
+  }, 200);
   render();
   setTimeout(() => { const b = $('#cards button'); if (b) b.focus(); }, 300);
 }
@@ -1376,6 +1544,10 @@ function phone(code){
   const av = n => `<span class="av">${avHtml(fotoDe(n))}</span>`;
   const chip = n => `<span class="chip">${av(n)}${esc(n)}</span>`;
   $('#meSala').textContent = 'Sala ' + code;
+  // mantém a tela acesa enquanto a página estiver aberta (o celular para de ouvir quando apaga)
+  let wakeLock = null;
+  async function keepAwake(){ try { if (document.visibilityState === 'visible' && (!wakeLock || wakeLock.released)) wakeLock = await navigator.wakeLock.request('screen'); } catch(e){} }
+  document.addEventListener('click', keepAwake, true); document.addEventListener('visibilitychange', keepAwake); keepAwake();
 
   /* ---------- perfil ---------- */
   function showMe(){ $('#meAv').innerHTML = avHtml(foto); $('#meName').textContent = nome || 'Sem nome'; }
@@ -1430,6 +1602,8 @@ function phone(code){
   $('#menu').innerHTML = JOGOS.map(j => `<button data-m="${j.id}" style="--c:${j.cor}"><span>${j.ico}</span>${esc(j.nome)}</button>`).join('');
   $('#menu').onclick = e => { const b = e.target.closest('[data-m]'); if (b) tx({t:'mode', m:b.dataset.m}); };
   $('#backBtn').onclick = () => tx({t:'mode', m:'home'});
+  $('#somPh').onclick = () => tx({t:'som'});
+  $('#luzPh').onclick = () => tx({t:'luz'});
   $('#rkForm').onsubmit = e => { e.preventDefault(); const v = $('#rkPass').value; if (!v) return; tx({t:'resetRank', g:st.mode, senha:v}); $('#rkPass').value = ''; };
   let admHas = null;
   function admRender(){
@@ -1465,6 +1639,8 @@ function phone(code){
     const m = st.mode, home = m === 'home';
     $('#menuCard').classList.toggle('hide', !home);
     $('#admCard').classList.toggle('hide', !home); admRender();
+    $('#somPh').textContent = st.som === false ? '🔇 Som da TV: desligado' : '🔊 Som da TV: ligado';
+    $('#luzPh').textContent = st.luz === false ? '💡 Luzes: desligadas' : '💡 Luzes: ligadas';
     $('#gHead').classList.toggle('hide', home);
     $('#kPhone').classList.toggle('hide', m !== 'karaoke');
     $('#gp').classList.toggle('hide', home || m === 'karaoke');
@@ -1485,6 +1661,8 @@ function phone(code){
   }
   // ações genéricas dos jogos
   $('#gp').addEventListener('click', e => {
+    const eye = e.target.closest('[data-eye]');
+    if (eye) { const i = document.getElementById(eye.dataset.eye); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; eye.textContent = show ? '🙈 Ocultar' : '👁 Ver'; return; }
     const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     txIn(b.dataset.a, b.dataset.v);
   });
@@ -1545,7 +1723,7 @@ function phone(code){
         return {key:'lobby' + g.phase + g.round, html:`${g.phase === 'fim' ? `<div class="pbig" style="color:${g.win === 'galera' ? '#7dffa8' : '#ff8080'}">${g.win === 'galera' ? 'Acertaram! 🎉' : 'Enforcado!'}</div><p class="msg" style="text-align:center">A palavra era <b>${esc((g.word || '').toUpperCase())}</b></p>` : ''}
           <button data-a="sortear">🎲 Palavra sorteada</button>
           <form data-a="secreta" style="display:flex;flex-direction:column;gap:10px"><p class="msg">Ou digite uma palavra secreta para os outros adivinharem:</p>
-            <input name="w" type="password" placeholder="Palavra secreta" maxlength="24" autocomplete="off"><input name="dica" placeholder="Dica (ex.: fruta)" maxlength="40" autocomplete="off">
+            <div class="row" style="flex-wrap:nowrap"><input name="w" id="fWord" type="password" placeholder="Palavra secreta" maxlength="24" autocomplete="off"><button type="button" class="sec" data-eye="fWord" style="flex:none">👁 Ver</button></div><input name="dica" placeholder="Dica (ex.: fruta)" maxlength="40" autocomplete="off">
             <button class="sec">Usar minha palavra</button></form>`};
       }
       if (g.setter === me) return {key:'setter' + g.round, html:`<div class="pbig">A palavra é sua!</div>${waitP('Assista na TV. Se ninguém acertar, você ganha 20 pontos.')}<div class="pmask" id="fMask"></div>`, upd(){ $('#fMask').textContent = g.mask.join(' '); }};
@@ -1618,26 +1796,31 @@ function phone(code){
     }
   };
   VIEWS.minado = (g, p, me) => {
-    if (g.phase === 'lobby') return {html:`<p class="msg">Nível:</p><div class="row">${Object.entries(NIVEIS).map(([k,t]) => `<button class="sec ${g.nivel === k ? 'sel' : ''}" data-a="nivel" data-v="${k}">${t}</button>`).join('')}</div>
-      <button data-a="start">▶ Começar partida</button>${g.msg ? `<p class="msg" style="color:var(--yel)">${esc(g.msg)}</p>` : ''}
-      <p class="msg">Cada um joga na sua vez. Casa aberta: +1. Mina: −10 e você sai da rodada. Bandeira certa no fim: +3, errada: −3. Campo limpo: +10 para quem sobrou.</p>`};
-    const play = g.phase === 'play', mine = play && g.cur === me, out = (g.out || []).includes(me);
-    const stt = !play ? (g.result === 'win' ? 'Campo limpo! 🎉' : 'BOOM! Fim de jogo 💥') : out ? 'Você explodiu! 💥' : mine ? 'Sua vez!' : `Vez de ${esc(g.cur)}`;
-    const cell = (v, i) => {
-      if (v === 'B') return `<button class="boom" disabled><i class="mine"></i></button>`;
-      if (v === 'M') return `<button class="op" disabled><i class="mine"></i></button>`;
-      if (typeof v === 'number') return `<button class="op n${v}" disabled>${v || ''}</button>`;
-      const can = mine && (v !== 'F' || cmMode === 'flag');
-      return `<button data-a="${cmMode === 'flag' ? 'flag' : 'abrir'}" data-v="${i}" ${can ? '' : 'disabled'}>${v === 'F' ? '<i class="flag"></i>' : ''}</button>`;
-    };
-    return {html:`<div class="ghead"><div class="pbig" style="text-align:left">${stt}</div>${play ? tmr(g.left) : ''}</div>
-      ${play ? `<div class="row"><button class="sec ${cmMode === 'abrir' ? 'sel' : ''}" data-cm="abrir">⛏ Abrir</button><button class="sec ${cmMode === 'flag' ? 'sel' : ''}" data-cm="flag">🚩 Bandeira</button></div>` : ''}
-      <div class="pcm" style="grid-template-columns:repeat(${g.W},1fr)">${g.cells.map(cell).join('')}</div>
-      <p class="msg">${esc(g.msg)} · Seus pontos: <b>${(g.pts || {})[me] || 0}</b></p>
-      ${!play ? '<button data-a="new">Nova partida</button>' : ''}`,
-      bind(){ document.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { cmMode = b.dataset.cm; lastKey = ''; render(); }); }};
+    const ship = p && p.ship, own = new Set(ship ? ship.cells : []);
+    const grid = cell => `<div class="pcm" style="grid-template-columns:repeat(${g.W},1fr)">${g.cells.map(cell).join('')}</div>`;
+    if (g.phase === 'lobby') return {html:`<p class="msg">Escolha o barco e a direção, depois toque no mar onde quer esconder. Só você vê.</p>
+        <div class="row">${[1,2,3].map(z => `<button class="sec ${cmSize === z ? 'sel' : ''}" data-cs="${z}">${['','🛶 Bote','🚤 Lancha','🚢 Navio'][z]}<br><small>${z} casa${z > 1 ? 's' : ''}</small></button>`).join('')}</div>
+        <div class="row"><button class="sec ${cmDir === 'h' ? 'sel' : ''}" data-cd="h">↔ Deitado</button><button class="sec ${cmDir === 'v' ? 'sel' : ''}" data-cd="v">↕ Em pé</button></div>
+        ${grid((c,i) => `<button data-pv="${i}" class="${own.has(i) ? 'me' : ''}"></button>`)}
+        <p class="msg" style="${p && p.err ? 'color:#ff8080' : ''}">${p && p.err ? esc(p.err) : ship ? `${['','Seu bote','Sua lancha','Seu navio'][ship.size]} está escondido${ship.size === 2 ? 'a' : ''}. Dá para mudar até começar.` : 'Você ainda não escondeu seu barco.'}</p>
+        <p class="msg">Barcos escondidos: ${(g.placed || []).map(esc).join(', ') || 'nenhum'}</p>
+        <p class="msg">No mar também tem surpresas: tesouro (+15), redemoinho (perde a vez), mina (−10) e radar (pista + joga de novo).</p>
+        <button data-a="start">▶ Começar (mín. 2 barcos)</button>${g.msg ? `<p class="msg" style="color:var(--yel)">${esc(g.msg)}</p>` : ''}`,
+      bind(){
+        document.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { cmSize = +b.dataset.cs; lastKey = ''; render(); });
+        document.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => { cmDir = b.dataset.cd; lastKey = ''; render(); });
+        document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => txIn('place', {size:cmSize, dir:cmDir, i:+b.dataset.pv}));
+      }};
+    const play = g.phase === 'play', mine = play && g.cur === me, out = (g.out || []).includes(me), hints = new Set((p && p.hints) || []);
+    const stt = !play ? (g.winner === me ? 'Você venceu! 🎉' : g.winner ? `${esc(g.winner)} venceu!` : 'Fim de jogo') : out ? 'Seu barco afundou 💥' : mine ? 'Sua vez! Jogue a bomba' : `Vez de ${esc(g.cur)}`;
+    return {html:`<div class="ghead"><div class="pbig" style="text-align:left;font-size:28px">${stt}</div>${play ? tmr(g.left) : ''}</div>
+      ${grid((c,i) => { const cls = [c.s === 'w' ? 'w' : '', c.s === 'h' ? 'h' : '', ICO[c.s] ? 'sp' : '', c.k ? 's' : '', own.has(i) ? 'me' : '', hints.has(i) ? 'hint' : ''].join(' '); const can = mine && !c.s && !own.has(i);
+        return `<button class="${cls}" ${can ? `data-a="tiro" data-v="${i}"` : 'disabled'}>${c.s === 'h' ? '✕' : ICO[c.s] || ICO[c.x] || ''}</button>`; })}
+      <p class="msg">${esc(g.msg)}</p><p class="msg">Seu barco está em verde${hints.size ? '. Em amarelo: pista do radar, tem barco inimigo ali!' : ''}. Seus pontos: <b>${(g.pts || {})[me] || 0}</b></p>
+      ${!play ? '<button data-a="new">Nova partida</button>' : ''}`};
   };
-  let cmMode = 'abrir';
+  let cmSize = 2, cmDir = 'h';
+
   function bindReveal(){ const b = $('#revBtn'); if (b) b.onclick = () => $('#secret').classList.toggle('hide'); }
 
   // desenho no celular
