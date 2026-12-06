@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karaokê em Casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a2a;--card:#ffffff14;--line:#ffffff26;--ink:#fff;--mut:#c4bbe6;--pink:#ff3d8b;--yel:#ffd23f;--cyan:#3de0ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 15% -10%,#4b1f8f,var(--bg) 55%) fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 18px;min-height:44px;background:var(--pink);color:#fff;cursor:pointer}
+button.sec{background:#ffffff22}
+button:disabled{opacity:.45}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#0005;color:#fff;width:100%}
+.hide{display:none!important}
+.mut{color:var(--mut)}
+.meter{height:12px;border-radius:9px;background:#ffffff1c;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yel),var(--pink));transition:width .3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- TV ---------- */
+#tv{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:20px}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 60px #0008}
+#player{position:absolute;inset:0;width:100%;height:100%}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px;background:radial-gradient(circle at 50% 30%,#3a1675,#120a2a 70%)}
+.cover h1{font-size:64px;color:var(--yel)}
+.cover p{font-size:24px;margin:0;max-width:760px}
+#qr{background:#fff;padding:14px;border-radius:18px}
+#qr img,#qr canvas{display:block}
+.code{font-family:"Baloo 2";font-size:56px;letter-spacing:.12em;color:var(--cyan)}
+.livebar{position:absolute;left:0;right:0;bottom:0;padding:14px 22px;background:linear-gradient(transparent,#000c);display:flex;align-items:center;gap:18px;font-size:20px;font-weight:800;pointer-events:none}
+.livebar .meter{flex:1;height:16px}
+#scoreBox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#120a2aee;text-align:center}
+#scoreBox .big{font-family:"Baloo 2";font-size:160px;font-weight:800;color:var(--yel);line-height:1}
+#scoreBox .stars{font-size:54px;letter-spacing:8px;color:var(--yel)}
+#scoreBox .det{font-size:24px;color:var(--mut)}
+.side{display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel h2{font-size:26px;margin-bottom:8px}
+.q{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.q li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center}
+.q b{font-family:"Baloo 2";font-size:24px;color:var(--pink)}
+.q .t{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q small{color:var(--mut);display:block}
+.tvbtns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- Celular ---------- */
+#ph{max-width:620px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h1{font-size:30px;color:var(--yel)}
+.pill{font-size:13px;font-weight:800;padding:6px 12px;border-radius:99px;background:#ffffff22;white-space:nowrap}
+.pill.ok{background:#1fbf75}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card h2{font-size:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.now{font-weight:800}
+#micBtn.on{background:#1fbf75}
+.res{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.res li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center}
+.res img{width:96px;height:54px;object-fit:cover;border-radius:10px;background:#0006}
+.res .t{font-size:14px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.res button{padding:10px 14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font-family:"Baloo 2";font-size:30px;color:var(--yel)}
+.stats span{font-size:13px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:800}
+.msg{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<!-- ================= TELA DA TV ================= -->
+<main id="tv" class="hide">
+  <section class="stage">
+    <div id="player"></div>
+    <div class="livebar hide" id="live"><span id="liveName"></span><div class="meter"><i id="liveMeter"></i></div><span id="liveNum">0</span></div>
+    <div class="cover" id="cover">
+      <h1>Karaokê em Casa</h1>
+      <div id="qr"></div>
+      <p>Aponte a câmera do celular para o código ou abra<br><b id="urlTxt"></b></p>
+      <div class="code" id="codeBig">····</div>
+      <button id="startBtn">▶ Começar</button>
+      <p class="mut" id="tvStatus" style="font-size:18px">Conectando…</p>
+    </div>
+    <div id="scoreBox" class="hide">
+      <div class="det" id="scName"></div>
+      <div class="big" id="scNum">0</div>
+      <div class="stars" id="scStars"></div>
+      <div class="det" id="scDet"></div>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="panel">
+      <h2>Cantando agora</h2>
+      <div id="nowTv" class="mut">Ninguém ainda</div>
+    </div>
+    <div class="panel" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+      <h2>Próximas</h2>
+      <ul class="q" id="queueTv"></ul>
+      <p class="mut" id="emptyTv">A fila está vazia. Adicione músicas pelo celular.</p>
+    </div>
+    <div class="panel">
+      <p class="mut" style="margin:0 0 10px">Sala <b id="codeSmall" style="color:var(--cyan)"></b></p>
+      <div class="tvbtns">
+        <button class="sec" id="fsBtn">Tela cheia</button>
+        <button class="sec" id="skipTv">Pular</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ================= CELULAR ================= -->
+<main id="ph" class="hide">
+  <div class="top"><h1>🎤 Karaokê</h1><span class="pill" id="conn">Conectando…</span></div>
+
+  <div class="card" id="setup">
+    <h2>Antes de começar</h2>
+    <label>Seu nome<input id="nome" placeholder="Ex.: José" autocomplete="name"></label>
+    <details id="keyBox">
+      <summary>Chave da API do YouTube</summary>
+      <p class="msg">Cole aqui a chave que você criou no Google Cloud. Ela fica salva só neste celular.</p>
+      <input id="apiKey" placeholder="AIza..." autocomplete="off">
+    </details>
+    <button id="saveSetup">Salvar</button>
+  </div>
+
+  <div class="card">
+    <h2>Tocando</h2>
+    <div class="now" id="nowPh">Nada tocando</div>
+    <div class="row">
+      <button class="sec" id="pauseBtn">⏯ Pausar</button>
+      <button class="sec" id="skipBtn">⏭ Pular</button>
+    </div>
+    <button id="micBtn">🎙 Ligar microfone para pontuar</button>
+    <div id="micArea" class="hide">
+      <div class="meter"><i id="volMeter"></i></div>
+      <div class="stats" style="margin-top:10px">
+        <div><b id="sPts">0</b><span>pontos</span></div>
+        <div><b id="sVoz">0%</b><span>presença</span></div>
+        <div><b id="sAf">0%</b><span>afinação</span></div>
+      </div>
+      <p class="msg">Segure o celular perto da boca e longe da caixa de som da TV.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Buscar música</h2>
+    <form id="searchForm" class="row">
+      <input id="q" placeholder="Música ou artista" enterkeyhint="search">
+      <button style="flex:none">Buscar</button>
+    </form>
+    <p class="msg" id="searchMsg"></p>
+    <ul class="res" id="results"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Fila</h2>
+    <ul class="res" id="queuePh"></ul>
+    <p class="msg" id="emptyPh">Fila vazia.</p>
+  </div>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return localStorage.getItem(k) } catch(e){ return null } },
+  set(k,v){ try { localStorage.setItem(k,v) } catch(e){} }
+};
+const PREF = 'karaokecasa-jr-';
+const sala = new URLSearchParams(location.search).get('sala');
+const baseUrl = location.origin + location.pathname;
+
+if (sala) phone(sala.replace(/\D/g,'')); else tv();
+
+/* =========================== TV =========================== */
+function tv(){
+  $('#tv').classList.remove('hide');
+  let code = store.get('kc-sala') || String(Math.floor(1000 + Math.random()*9000));
+  let peer, player, started = false, cur = null, queue = [], score = null, ending = false;
+  const conns = new Set();
+
+  function openPeer(){
+    peer = new Peer(PREF + code);
+    peer.on('open', () => {
+      store.set('kc-sala', code);
+      const url = baseUrl + '?sala=' + code;
+      $('#codeBig').textContent = code;
+      $('#codeSmall').textContent = code;
+      $('#urlTxt').textContent = url.replace(/^https?:\/\//,'');
+      $('#qr').innerHTML = '';
+      new QRCode($('#qr'), {text:url, width:200, height:200});
+      $('#tvStatus').textContent = 'Pronto! Conecte os celulares.';
+    });
+    peer.on('connection', c => {
+      c.on('open', () => { conns.add(c); send(c) });
+      c.on('data', d => handle(d));
+      c.on('close', () => conns.delete(c));
+    });
+    peer.on('error', e => {
+      if (e.type === 'unavailable-id') { code = String(Math.floor(1000 + Math.random()*9000)); peer.destroy(); openPeer(); }
+      else $('#tvStatus').textContent = 'Problema de conexão, tentando de novo…';
+    });
+    peer.on('disconnected', () => setTimeout(() => { try { peer.reconnect() } catch(e){} }, 2000));
+  }
+  openPeer();
+
+  const state = () => ({t:'state', cur, queue, paused: player && player.getPlayerState && player.getPlayerState() === 2});
+  function send(c){ try { c.open && c.send(state()) } catch(e){} }
+  function broadcast(){ conns.forEach(send); render(); }
+
+  function render(){
+    $('#nowTv').innerHTML = cur ? `<b>${esc(cur.cantor)}</b><br><span class="mut">${esc(cur.title)}</span>` : 'Ninguém ainda';
+    $('#queueTv').innerHTML = queue.map((s,i) => `<li><b>${i+1}</b><div><div class="t">${esc(s.title)}</div><small>${esc(s.cantor)}</small></div></li>`).join('');
+    $('#emptyTv').classList.toggle('hide', queue.length > 0);
+    $('#cover').classList.toggle('hide', !!cur && started);
+    $('#live').classList.toggle('hide', !cur);
+    if (cur) $('#liveName').textContent = cur.cantor;
+  }
+
+  function handle(d){
+    if (!d || typeof d !== 'object') return;
+    if (d.t === 'add' && d.song && /^[\w-]{6,20}$/.test(d.song.id)) {
+      queue.push({uid: Date.now() + '' + Math.random().toString(36).slice(2,6), id:d.song.id, title:String(d.song.title).slice(0,140), thumb:String(d.song.thumb||''), cantor:String(d.cantor||'Alguém').slice(0,30)});
+      if (!cur && started) next(); else broadcast();
+    }
+    else if (d.t === 'remove') { queue = queue.filter(s => s.uid !== d.uid); broadcast(); }
+    else if (d.t === 'skip') finish();
+    else if (d.t === 'pause' && player) { player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); }
+    else if (d.t === 'score' && cur && d.uid === cur.uid) {
+      score = {v: +d.v || 0, voz: +d.voz || 0, afin: +d.afin || 0};
+      $('#liveMeter').style.width = score.v + '%';
+      $('#liveNum').textContent = score.v;
+    }
+  }
+
+  function next(){
+    ending = false;
+    $('#scoreBox').classList.add('hide');
+    score = null;
+    $('#liveMeter').style.width = '0%'; $('#liveNum').textContent = '0';
+    cur = queue.shift() || null;
+    if (cur && player) player.loadVideoById(cur.id);
+    else if (player && player.stopVideo) player.stopVideo();
+    broadcast();
+  }
+
+  function finish(){
+    if (!cur || ending) return;
+    ending = true;
+    if (player && player.pauseVideo) player.pauseVideo();
+    if (score && score.v > 0) {
+      const s = score.v, n = Math.round(s/20);
+      $('#scName').textContent = cur.cantor + ' cantou ' + cur.title.slice(0,60);
+      $('#scNum').textContent = s;
+      $('#scStars').textContent = '★'.repeat(n) + '☆'.repeat(5-n);
+      $('#scDet').textContent = `Presença ${score.voz}% · Afinação ${score.afin}% · ` + (s>=85?'Arrasou! 🔥': s>=65?'Mandou bem!': s>=40?'Bom ensaio!':'Bora de novo!');
+      $('#scoreBox').classList.remove('hide');
+      setTimeout(next, 8000);
+    } else next();
+  }
+
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player('player', {
+      width:'100%', height:'100%',
+      playerVars:{autoplay:1, rel:0, playsinline:1, modestbranding:1},
+      events:{
+        onStateChange: e => { if (e.data === 0) finish(); else if (e.data === 1 || e.data === 2) conns.forEach(send); },
+        onError: () => { cur = null; next(); }
+      }
+    });
+  };
+  const yt = document.createElement('script'); yt.src = 'https://www.youtube.com/iframe_api'; document.body.appendChild(yt);
+
+  $('#startBtn').onclick = () => { started = true; $('#startBtn').classList.add('hide'); if (!cur && queue.length) next(); else render(); };
+  $('#skipTv').onclick = finish;
+  $('#fsBtn').onclick = () => { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen || (()=>{})).call(el) };
+  $('#startBtn').focus();
+  render();
+}
+
+/* ========================= CELULAR ========================= */
+function phone(code){
+  $('#ph').classList.remove('hide');
+  let conn = null, st = {cur:null, queue:[]}, nome = store.get('kc-nome') || '', key = store.get('kc-key') || '';
+  $('#nome').value = nome; $('#apiKey').value = key;
+  if (nome && key) $('#setup').classList.add('hide');
+  if (!key) $('#keyBox').open = true;
+
+  $('#saveSetup').onclick = () => {
+    nome = $('#nome').value.trim(); key = $('#apiKey').value.trim();
+    store.set('kc-nome', nome); store.set('kc-key', key);
+    if (nome && key) $('#setup').classList.add('hide');
+    else $('#searchMsg').textContent = 'Preencha seu nome e a chave para buscar.';
+  };
+
+  const peer = new Peer();
+  const setConn = (txt, ok) => { $('#conn').textContent = txt; $('#conn').classList.toggle('ok', !!ok); };
+  function connect(){
+    conn = peer.connect(PREF + code, {reliable:true});
+    conn.on('open', () => setConn('Sala ' + code, true));
+    conn.on('data', d => { if (d && d.t === 'state') { st = d; render(); } });
+    conn.on('close', () => { setConn('Reconectando…'); setTimeout(connect, 3000); });
+  }
+  peer.on('open', connect);
+  peer.on('error', e => { setConn(e.type === 'peer-unavailable' ? 'TV não encontrada' : 'Sem conexão'); if (e.type === 'peer-unavailable') setTimeout(connect, 4000); });
+  const tx = m => { if (conn && conn.open) conn.send(m); else setConn('TV desconectada'); };
+
+  function render(){
+    $('#nowPh').textContent = st.cur ? `${st.cur.cantor} — ${st.cur.title}` : 'Nada tocando';
+    $('#queuePh').innerHTML = st.queue.map(s => `<li><img src="${esc(s.thumb)}" alt=""><div><div class="t">${esc(s.title)}</div><span class="msg">${esc(s.cantor)}</span></div><button class="sec" data-rm="${esc(s.uid)}">Tirar</button></li>`).join('');
+    $('#emptyPh').classList.toggle('hide', st.queue.length > 0);
+    const uid = st.cur ? st.cur.uid : null;
+    if (uid !== mic.uid) mic.reset(uid);
+  }
+  $('#queuePh').onclick = e => { const b = e.target.closest('[data-rm]'); if (b) tx({t:'remove', uid:b.dataset.rm}); };
+  $('#pauseBtn').onclick = () => tx({t:'pause'});
+  $('#skipBtn').onclick = () => tx({t:'skip'});
+
+  // ---- busca no YouTube ----
+  const decode = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; };
+  let found = [];
+  $('#searchForm').onsubmit = async e => {
+    e.preventDefault();
+    const q = $('#q').value.trim();
+    if (!q) return;
+    if (!key) { $('#setup').classList.remove('hide'); $('#keyBox').open = true; $('#searchMsg').textContent = 'Falta a chave da API.'; return; }
+    $('#searchMsg').textContent = 'Buscando…'; $('#results').innerHTML = '';
+    const url = 'https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=15&q=' + encodeURIComponent(q + ' karaokê') + '&key=' + encodeURIComponent(key);
+    try {
+      const r = await fetch(url); const j = await r.json();
+      if (j.error) throw new Error(j.error.message);
+      found = (j.items || []).map(it => ({id: it.id.videoId, title: decode(it.snippet.title), thumb: it.snippet.thumbnails?.medium?.url || ''}));
+      $('#searchMsg').textContent = found.length ? '' : 'Nada encontrado. Tente outro nome.';
+      $('#results').innerHTML = found.map((s,i) => `<li><img src="${esc(s.thumb)}" alt=""><div class="t">${esc(s.title)}</div><button data-add="${i}">+ Fila</button></li>`).join('');
+    } catch(err) { $('#searchMsg').textContent = 'Erro na busca: ' + err.message; }
+  };
+  $('#results').onclick = e => {
+    const b = e.target.closest('[data-add]'); if (!b) return;
+    tx({t:'add', song: found[+b.dataset.add], cantor: nome || 'Alguém'});
+    b.textContent = '✓'; b.disabled = true;
+  };
+
+  // ---- microfone e pontuação ----
+  const mic = {
+    on:false, uid:null, ticks:0, voiced:0, afSum:0, afN:0, ctx:null, an:null, buf:null, timer:null, lock:null,
+    reset(uid){ this.uid = uid; this.ticks = this.voiced = this.afSum = this.afN = 0; show(0,0,0); },
+    async start(){
+      try {
+        const s = await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false, noiseSuppression:false}});
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        this.an = this.ctx.createAnalyser(); this.an.fftSize = 2048;
+        this.ctx.createMediaStreamSource(s).connect(this.an);
+        this.buf = new Float32Array(this.an.fftSize); this.stream = s;
+        this.on = true; this.timer = setInterval(() => this.tick(), 100);
+        try { this.lock = await navigator.wakeLock.request('screen') } catch(e){}
+        $('#micBtn').textContent = '🎙 Microfone ligado (toque para desligar)'; $('#micBtn').classList.add('on'); $('#micArea').classList.remove('hide');
+      } catch(e) { $('#micBtn').textContent = '⚠ Sem acesso ao microfone. Libere nas configurações.'; }
+    },
+    stop(){
+      clearInterval(this.timer); this.on = false;
+      try { this.stream.getTracks().forEach(t => t.stop()); this.ctx.close(); this.lock && this.lock.release(); } catch(e){}
+      $('#micBtn').textContent = '🎙 Ligar microfone para pontuar'; $('#micBtn').classList.remove('on'); $('#micArea').classList.add('hide');
+    },
+    tick(){
+      this.an.getFloatTimeDomainData(this.buf);
+      const {rms, f} = pitch(this.buf, this.ctx.sampleRate);
+      $('#volMeter').style.width = Math.min(100, rms*400) + '%';
+      if (!this.uid || st.paused) return;
+      this.ticks++;
+      if (rms > 0.03) this.voiced++;
+      if (f) {
+        const cents = 1200 * Math.log2(f/440), dev = Math.abs(cents - Math.round(cents/100)*100);
+        this.afSum += Math.max(0, 1 - dev/35); this.afN++;
+      }
+      if (this.ticks % 5 === 0) {
+        const voz = Math.min(1, this.voiced / this.ticks / 0.55);
+        const af = this.afN ? Math.min(1, Math.max(0, (this.afSum/this.afN - 0.3) / 0.45)) : 0;
+        const v = Math.round(100 * (0.4*voz + 0.6*af));
+        show(v, Math.round(voz*100), Math.round(af*100));
+        tx({t:'score', uid:this.uid, v, voz:Math.round(voz*100), afin:Math.round(af*100)});
+      }
+    }
+  };
+  function show(v, voz, af){ $('#sPts').textContent = v; $('#sVoz').textContent = voz + '%'; $('#sAf').textContent = af + '%'; }
+  $('#micBtn').onclick = () => mic.on ? mic.stop() : mic.start();
+
+  // autocorrelação: acha a frequência da voz (80–1000 Hz)
+  function pitch(b, sr){
+    const n = b.length; let rms = 0;
+    for (let i = 0; i < n; i++) rms += b[i]*b[i];
+    rms = Math.sqrt(rms/n);
+    if (rms < 0.03) return {rms, f:0};
+    const minL = Math.floor(sr/1000), maxL = Math.floor(sr/80), c = new Float32Array(maxL+2);
+    let best = 0, bl = -1;
+    for (let l = minL; l <= maxL+1; l++) {
+      let s = 0; for (let i = 0; i < n-l; i++) s += b[i]*b[i+l];
+      c[l] = s/(n-l);
+      if (l <= maxL && c[l] > best) { best = c[l]; bl = l; }
+    }
+    if (bl < 0 || best/(rms*rms) < 0.6) return {rms, f:0};
+    const a = c[bl-1] || 0, z = c[bl+1] || 0, den = a - 2*best + z;
+    const lag = den ? bl + 0.5*(a - z)/den : bl;
+    return {rms, f: sr/lag};
+  }
+  render();
+}
+}
+</script>
+</body>
+</html>
