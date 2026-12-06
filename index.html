@@ -27,7 +27,7 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 .av img{width:100%;height:100%;object-fit:cover}
 .chip{display:inline-flex;align-items:center;gap:8px;font-weight:800}
 .chip .av{width:32px;height:32px;font-size:18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sus,.conf{display:none!important}.win,.rest{opacity:1!important}}
 
 /* ================= TV ================= */
 #tv{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px;padding:16px 20px 20px}
@@ -43,18 +43,52 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 .sala b{font-family:"Baloo 2",system-ui,sans-serif;font-size:28px;color:var(--cyan);letter-spacing:.08em}
 #qrS{background:#fff;padding:4px;border-radius:8px}
 #qrS img,#qrS canvas,#qr img,#qr canvas{display:block}
-#home{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;min-height:0}
-.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
-.gcard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;text-align:left;border-radius:22px;padding:18px;background:linear-gradient(160deg,var(--c),#1a0f3a 140%);box-shadow:0 10px 30px #0006;position:relative;overflow:hidden}
-.gcard .ico{font-size:58px;line-height:1;position:absolute;top:14px;right:14px;filter:drop-shadow(0 4px 8px #0006)}
-.gcard h3{font-size:clamp(18px,1.9vw,28px);hyphens:manual;padding-right:4px}
-.gcard small{font-weight:700;opacity:.9;font-size:15px;line-height:1.3}
+.ae{display:grid;place-items:center;width:100%;height:100%}
+.md{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:15px;background:#ffffff22;color:#fff}
+.md.m1{background:#ffd23f;color:#3a2a00}.md.m2{background:#d5dde8;color:#222}.md.m3{background:#d08a4b;color:#2a1500}
+#home{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;min-height:0}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px}
+.gcard{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;border-radius:22px;padding:12px 14px 14px;background:linear-gradient(165deg,var(--c),#1a0f3a 150%);box-shadow:0 10px 30px #0006;position:relative;overflow:hidden;min-height:0}
+.gcard .art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 0}
+.gcard .art svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px #0006)}
+.gcard h3{font-size:clamp(16px,1.55vw,26px);hyphens:manual}
+.gcard small{font-weight:700;opacity:.9;font-size:clamp(11px,.95vw,15px);line-height:1.25}
+/* pódio */
+.pod{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 30%,#5b2bb5,#120a2a 72%);overflow:hidden;z-index:6;padding:20px}
+.sus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:radial-gradient(circle at 50% 40%,#2a1060,#0c0620 75%);z-index:4;animation:podOut .5s 3s forwards}
+.sus h2{font-size:72px;color:#fff;animation:pulse .7s ease-in-out infinite alternate}
+.drum{display:flex;gap:18px}.drum i{width:24px;height:24px;border-radius:50%;background:var(--yel);animation:bob .45s ease-in-out infinite alternate}
+.drum i:nth-child(2){animation-delay:.15s}.drum i:nth-child(3){animation-delay:.3s}
+.win{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:podIn .9s cubic-bezier(.2,1.4,.4,1) 3.3s forwards;z-index:2}
+.win svg{margin-bottom:-22px;z-index:1;width:120px;height:60px}
+.win .av{width:min(27vh,230px);height:min(27vh,230px);font-size:min(16vh,130px);border:6px solid var(--yel);box-shadow:0 0 70px #ffd23f99}
+.win .nm{font-family:"Baloo 2",system-ui,sans-serif;font-size:clamp(40px,7vh,64px);line-height:1;font-weight:800}
+.win .pt{font-family:"Baloo 2",system-ui,sans-serif;font-size:38px;color:var(--yel);line-height:1}
+.rest{display:flex;gap:34px;flex-wrap:wrap;justify-content:center;opacity:0;animation:podIn .6s ease 4.3s forwards;z-index:2}
+.ri{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:22px}
+.ri .av{width:min(12vh,96px);height:min(12vh,96px);font-size:min(7vh,56px)}
+.ri em{font-style:normal;color:var(--yel);font-weight:800}
+.conf i{position:absolute;top:-24px;width:12px;height:18px;border-radius:3px;opacity:0;animation:fall linear infinite;z-index:1}
+@keyframes podOut{to{opacity:0;visibility:hidden}}
+@keyframes podIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(115vh) rotate(540deg)}}
+/* campo minado */
+.cmg{height:min(100%,62vh);display:grid;gap:4px}
+.cc{border-radius:6px;background:linear-gradient(#7357dc,#4a2fa8);display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:3.4vh;position:relative;line-height:1}
+.cc.op{background:#ffffff12}.cc.boom{background:#e11d48}.cc.last{box-shadow:0 0 0 3px var(--yel)}
+.n1{color:#60a5fa}.n2{color:#4ade80}.n3{color:#f87171}.n4{color:#c084fc}.n5{color:#fb923c}.n6{color:#2dd4bf}.n7{color:#fff}.n8{color:#bbb}
+.mine{width:56%;height:56%;border-radius:50%;background:#111;box-shadow:0 0 0 2px #fff8}
+.flag{position:absolute;left:32%;top:18%;width:12%;height:64%;background:#e5e5e5;border-radius:2px}
+.flag::after{content:'';position:absolute;left:100%;top:0;width:260%;height:50%;background:#ef4444;clip-path:polygon(0 0,100% 50%,0 100%)}
 .gcard:focus-visible{outline:5px solid #fff}
 .join{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
 .join p{margin:0;font-size:18px}
 #qr{background:#fff;padding:12px;border-radius:16px}
 .code{font-family:"Baloo 2",system-ui,sans-serif;font-size:48px;letter-spacing:.12em;color:var(--cyan);line-height:1}
 #game{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;min-height:0}
+#game.full{grid-template-columns:minmax(0,1fr)}#game.full>.side{display:none}
 .stage{position:relative;border-radius:22px;overflow:hidden;background:#0c0620;box-shadow:0 20px 60px #0008;min-height:0}
 #kStage,#gArea{position:absolute;inset:0}
 #gArea{padding:26px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
@@ -119,11 +153,19 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 .mask span.sp{border:0;min-width:24px}
 .wrong{font-size:30px;letter-spacing:6px;color:var(--red);font-weight:800;text-align:center}
 /* teleprompter */
-.tpbox{flex:1;position:relative;overflow:hidden;border-radius:18px;background:#000;min-height:0}
-.tpline{position:absolute;left:0;right:0;top:28%;height:3px;background:#ff3d8b88;z-index:2}
-.tptext{position:absolute;left:6%;right:6%;top:0;font-size:46px;line-height:1.55;font-weight:700;color:#fff;transition:transform .35s linear}
-.tptext span.ok{color:#7dffa8}
-.tptext span.cur{background:#ffd23f;color:#000;border-radius:6px}
+.tpwrap{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;z-index:5}
+.tpbar{display:flex;align-items:center;gap:18px;padding:10px 18px;background:#0b0b0b;border-bottom:1px solid #222;font-family:Arial,Helvetica,sans-serif;color:#bbb;font-size:18px}
+.tpbar .tc{margin-left:auto;font-family:"Courier New",monospace;font-size:22px;color:#e5e5e5;letter-spacing:.06em}
+.tpbar .chip{color:#fff}
+.tpbox{flex:1;position:relative;overflow:hidden;background:#000;min-height:0;margin:14px;border-radius:10px;box-shadow:inset 0 0 0 2px #1d1d1d,0 0 0 8px #0a0a0a,0 0 0 9px #2a2a2a}
+.tpbox::before{content:'';position:absolute;inset:0;background:linear-gradient(118deg,#ffffff12 0%,transparent 26%,transparent 72%,#ffffff09 100%);z-index:3;pointer-events:none}
+.tpbox::after{content:'';position:absolute;inset:0;background:linear-gradient(#000 0%,#0000 16%,#0000 62%,#000 100%);z-index:2;pointer-events:none}
+.tpcue{position:absolute;top:30%;transform:translateY(-50%);width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;z-index:4}
+.tpcue.l{left:12px;border-left:30px solid #ffd23f}.tpcue.r{right:12px;border-right:30px solid #ffd23f}
+.tpline{position:absolute;left:52px;right:52px;top:30%;height:2px;background:#ffd23f33;z-index:1}
+.tptext{position:absolute;left:8%;right:8%;top:0;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;font-weight:700;font-size:clamp(40px,6.4vh,68px);line-height:1.42;color:#fff;letter-spacing:.005em;will-change:transform}
+.tptext span{transition:color .4s}
+.tptext span.ok{color:#8b949e}
 .onair{display:inline-flex;align-items:center;gap:8px;background:#e11d48;color:#fff;font-weight:800;padding:6px 14px;border-radius:10px;font-size:20px}
 .onair i{width:12px;height:12px;border-radius:50%;background:#fff;animation:pisca 1s infinite}
 @keyframes pisca{50%{opacity:.2}}
@@ -201,6 +243,9 @@ details summary{cursor:pointer;font-weight:800}
 .colors button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:3px solid #fff3}
 .colors button.sel{border-color:#fff;outline:0}
 .lst{margin:0;padding-left:18px}
+.pcm{display:grid;gap:3px}
+.pcm button{aspect-ratio:1;padding:0;min-height:0;border-radius:5px;font-size:15px;background:linear-gradient(#7357dc,#4a2fa8);position:relative;display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif}
+.pcm button:disabled{opacity:1}.pcm button.op{background:#ffffff12}.pcm button.boom{background:#e11d48}
 .tab{width:100%;border-collapse:collapse;font-size:15px}
 .tab td{padding:6px 4px;border-bottom:1px solid var(--line)}
 .tab td:last-child{text-align:right;font-weight:800;color:var(--yel)}
@@ -363,7 +408,9 @@ const D = window.DADOS || {palavras:{}, desenhaveis:[], mimicaveis:[], stop:[], 
 const PREF = 'karaokecasa-jr-';
 const AVATARS = ['🎤','🎸','🎧','🦁','🐱','🐶','🐼','🦄','🐸','👑','🌟','🔥'];
 const okFoto = f => typeof f === 'string' && (AVATARS.includes(f) || (f.startsWith('data:image/jpeg;base64,') && f.length < 80000));
-const avHtml = f => !f ? '🙂' : f.startsWith('data:') ? `<img src="${esc(f)}" alt="">` : esc(f);
+const avBg = f => { const i = AVATARS.indexOf(f); return i < 0 ? '#5b5b7a' : `hsl(${i*30} 70% 45%)`; };
+const avHtml = f => { f = f || '🙂'; return f.startsWith('data:') ? `<img src="${esc(f)}" alt="">` : `<span class="ae" style="background:${avBg(f)}">${esc(f)}</span>`; };
+const md = i => `<span class="md m${i+1}">${i+1}</span>`;
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const shuffle = a => { a = [...a]; for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -378,8 +425,26 @@ const JOGOS = [
   {id:'desenho', nome:'Desenha e Adivinha', ico:'🎨', cor:'#e0457b', desc:'Desenhe no celular, chutem a palavra'},
   {id:'impostor', nome:'Quem é o Impostor', ico:'🕵️', cor:'#c62f3a', desc:'Todos sabem a palavra, menos um'},
   {id:'lig4', nome:'Lig 4', ico:'🔴', cor:'#2f5be0', desc:'Quatro em linha vence'},
-  {id:'mimica', nome:'Mímica', ico:'🙆', cor:'#139c85', desc:'Só quem faz vê a palavra'}
+  {id:'mimica', nome:'Mímica', ico:'🙆', cor:'#139c85', desc:'Só quem faz vê a palavra'},
+  {id:'minado', nome:'Campo Minado', ico:'💣', cor:'#b45309', desc:'Abra casas na sua vez sem explodir'}
 ];
+const BF = 'font-family="Baloo 2,Arial,sans-serif" font-weight="900"';
+const ART = {
+  karaoke:`<svg viewBox="0 0 120 100"><g transform="rotate(-28 58 52)"><rect x="51" y="42" width="14" height="50" rx="7" fill="#2b1250"/><rect x="48" y="38" width="20" height="9" rx="3" fill="#cfcfe0"/><circle cx="58" cy="24" r="19" fill="#ececf7"/><path d="M42 17h32M40 25h36M43 33h30M50 7v34M58 5v38M66 7v34" stroke="#9b9bbd" stroke-width="1.6"/></g><path d="M90 16v24a6 6 0 1 1-4-5.7V18l16-5v21a6 6 0 1 1-4-5.7V19z" fill="#fff"/><path d="M18 56v16a5 5 0 1 1-3.5-4.8V56z" fill="#ffd23f"/></svg>`,
+  velha:`<svg viewBox="0 0 120 100"><path d="M47 10v80M73 10v80M20 37h80M20 63h80" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M26 16l14 14M40 16L26 30M80 68l14 14M94 68L80 82" stroke="#ff3d8b" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="50" r="8" stroke="#ffd23f" stroke-width="5" fill="none"/><circle cx="87" cy="23" r="8" stroke="#ffd23f" stroke-width="5" fill="none"/></svg>`,
+  quiz:`<svg viewBox="0 0 120 100"><path d="M20 12h80a10 10 0 0 1 10 10v42a10 10 0 0 1-10 10H56L38 90V74H20a10 10 0 0 1-10-10V22a10 10 0 0 1 10-10z" fill="#fff"/><text x="60" y="64" text-anchor="middle" font-size="54" fill="#d99a00" ${BF}>?</text><circle cx="104" cy="86" r="7" fill="#e63946"/><circle cx="90" cy="94" r="4" fill="#2a9d3a"/></svg>`,
+  forca:`<svg viewBox="0 0 120 100" fill="none" stroke-linecap="round"><path d="M14 90h40M28 90V10h42v12" stroke="#fff" stroke-width="5"/><g stroke="#ffd23f" stroke-width="4"><circle cx="70" cy="31" r="9"/><path d="M70 40v24M70 47l-11 9M70 47l11 9M70 64l-9 15M70 64l9 15"/></g><path d="M84 90h8M97 90h8M110 90h6" stroke="#fff" stroke-width="4"/></svg>`,
+  tele:`<svg viewBox="0 0 120 100"><path d="M50 72l-9 18h38l-9-18" fill="#fff" opacity=".8"/><rect x="10" y="10" width="100" height="64" rx="8" fill="#0c0620" stroke="#fff" stroke-width="4"/><path d="M22 30h58M22 43h72M22 56h46" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><path d="M22 43h32" stroke="#7dffa8" stroke-width="5" stroke-linecap="round"/><rect x="76" y="16" width="28" height="11" rx="3" fill="#e11d48"/><circle cx="81" cy="21.5" r="2.2" fill="#fff"/></svg>`,
+  stop:`<svg viewBox="0 0 120 100"><path d="M44 6h32l22 22v34L76 86H44L22 62V28z" fill="#fff"/><path d="M46 11h28l19 19v30L74 81H46L27 60V30z" fill="#e63946"/><text x="60" y="55" text-anchor="middle" font-size="22" fill="#fff" ${BF}>STOP</text></svg>`,
+  desenho:`<svg viewBox="0 0 120 100"><rect x="8" y="10" width="78" height="64" rx="6" fill="#fff"/><path d="M18 58c8-22 16-22 22-7s14 10 18-10 12-12 18 4" stroke="#e0457b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="32" cy="26" r="7" fill="#ffd23f"/><g transform="rotate(38 96 56)"><rect x="90" y="18" width="12" height="56" rx="2" fill="#ffb703"/><path d="M90 74h12l-6 14z" fill="#f5d0a9"/><path d="M94 82h4l-2 6z" fill="#222"/><rect x="90" y="12" width="12" height="9" rx="2" fill="#ff8fab"/></g></svg>`,
+  impostor:`<svg viewBox="0 0 120 100"><g fill="#fff" opacity=".85"><circle cx="24" cy="40" r="12"/><path d="M6 88c0-19 8-29 18-29s18 10 18 29z"/><circle cx="96" cy="40" r="12"/><path d="M78 88c0-19 8-29 18-29s18 10 18 29z"/></g><circle cx="60" cy="32" r="16" fill="#1a0f3a"/><path d="M36 92c0-23 11-36 24-36s24 13 24 36z" fill="#1a0f3a"/><path d="M50 31h7M63 31h7" stroke="#ff4d4d" stroke-width="4" stroke-linecap="round"/><text x="60" y="84" text-anchor="middle" font-size="22" fill="#ff4d4d" ${BF}>?</text></svg>`,
+  lig4:`<svg viewBox="0 0 120 100"><rect x="12" y="10" width="96" height="80" rx="10" fill="#1d4ed8" stroke="#fff" stroke-width="3"/>${[0,1,2].map(r => [0,1,2,3].map(c => `<circle cx="${30+c*20}" cy="${30+r*20}" r="8" fill="${['#0c0620','#0c0620','#ffd23f','#0c0620','#0c0620','#ff4d4d','#ffd23f','#0c0620','#ff4d4d','#ffd23f','#ff4d4d','#ff4d4d'][r*4+c]}"/>`).join('')).join('')}</svg>`,
+  mimica:`<svg viewBox="0 0 120 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="22" r="10" fill="#fff"/><path d="M60 34v30M60 41l-20-17M60 41l20-17M60 64l-13 26M60 64l13 26" stroke="#fff" stroke-width="6"/><path d="M28 16l-9-5M26 29H14M92 16l9-5M94 29h12" stroke="#ffd23f" stroke-width="4"/></svg>`,
+  minado:`<svg viewBox="0 0 120 100">${[0,1,2].map(r => [0,1,2,3].map(c => { const i = r*4+c, x = 13+c*24, y = 13+r*25, op = [1,2,5,6,9,10].includes(i), num = {2:['1','#7dd3fc'],5:['2','#86efac'],10:['1','#7dd3fc'],6:['3','#fca5a5']}[i];
+    return `<rect x="${x}" y="${y}" width="22" height="22" rx="4" fill="${op ? '#ffffff33' : '#fff'}"/>` + (num ? `<text x="${x+11}" y="${y+18}" text-anchor="middle" font-size="17" fill="${num[1]}" ${BF}>${num[0]}</text>` : ''); }).join('')).join('')}
+    <circle cx="96" cy="49.5" r="7" fill="#111"/><path d="M96 39v21M85.5 49.5h21M88.5 42l15 15M103.5 42l-15 15" stroke="#111" stroke-width="2.5"/><circle cx="93.5" cy="47" r="2" fill="#fff"/>
+    <path d="M94 66v16" stroke="#333" stroke-width="2.5"/><path d="M94 66l12 4.5L94 75z" fill="#e63946"/><path d="M89 83h12" stroke="#333" stroke-width="3"/></svg>`
+};
 const JG = Object.fromEntries(JOGOS.map(j => [j.id, j]));
 const BEST = {karaoke:1, tele:1};
 const NIVEIS = {facil:'Fácil', medio:'Médio', dificil:'Difícil'};
@@ -595,7 +660,7 @@ function tv(){
   }
 
   /* ---------- desenho da tela ---------- */
-  $('#cards').innerHTML = JOGOS.map(j => `<button class="gcard" data-m="${j.id}" style="--c:${j.cor}"><span class="ico">${j.ico}</span><h3>${esc(j.nome)}</h3><small>${esc(j.desc)}</small></button>`).join('');
+  $('#cards').innerHTML = JOGOS.map(j => `<button class="gcard" data-m="${j.id}" style="--c:${j.cor}"><span class="art">${ART[j.id] || ''}</span><h3>${esc(j.nome)}</h3><small>${esc(j.desc)}</small></button>`).join('');
   $('#cards').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { started = true; setMode(b.dataset.m); } };
   $('#homeBtn').onclick = () => setMode('home');
   document.addEventListener('click', () => { started = true; }, true);
@@ -605,18 +670,30 @@ function tv(){
     $('#home').classList.toggle('hide', !home);
     $('#game').classList.toggle('hide', home);
     $('#homeBtn').classList.toggle('hide', home);
-    $('#tvSub').textContent = home ? 'Escolha um jogo aqui ou no celular' : `${JG[mode].ico} ${JG[mode].nome}`;
+    $('#tvSub').textContent = home ? 'Escolha um jogo aqui ou no celular' : JG[mode].nome.replace('\u00AD','');
     $('#tvPlayers').innerHTML = P().map(n => `<span title="${esc(n)}">${av(n)}</span>`).join('');
     if (home) return;
     $('#kStage').classList.toggle('hide', mode !== 'karaoke');
     $('#gArea').classList.toggle('hide', mode === 'karaoke');
     GM[mode].render();
-    const r = rankList(mode), medal = ['🥇','🥈','🥉'];
-    $('#rankTv').innerHTML = r.map((x,i) => `<li><span class="n">${medal[i] || i+1}</span>${av(x.nome)}<div><div class="t">${esc(x.nome)}</div><small>${esc(x.sub)}</small></div><span class="pts">${x.main}</span></li>`).join('');
+    $('#game').classList.toggle('full', (!!$('#gArea .pod') && mode !== 'karaoke') || (mode === 'tele' && TP.phase === 'live'));
+    const r = rankList(mode);
+    $('#rankTv').innerHTML = r.map((x,i) => `<li>${md(i)}${av(x.nome)}<div><div class="t">${esc(x.nome)}</div><small>${esc(x.sub)}</small></div><span class="pts">${x.main}</span></li>`).join('');
     $('#emptyRank').classList.toggle('hide', r.length > 0);
   }
   const area = html => { $('#gArea').innerHTML = html; };
   const side = html => { $('#gSide').innerHTML = html ? `<div class="panel">${html}</div>` : ''; };
+  const areaK = (k, html) => { if ($('#gArea').dataset.k === k) return; $('#gArea').dataset.k = k; area(html); };
+  const CROWN = '<svg viewBox="0 0 100 50"><path d="M8 46l6-34 20 18 16-28 16 28 20-18 6 34z" fill="#ffd23f" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="8" r="4" fill="#ff3d8b"/></svg>';
+  function podiumHtml(titulo, list){
+    if (!list.length) return `<div class="pod"><div class="bigname">Ninguém pontuou nesta rodada</div></div>`;
+    const [w, ...rest] = list, cores = ['#ffd23f','#ff3d8b','#3de0ff','#7dffa8','#a26bff'];
+    const conf = Array.from({length:40}, (_,i) => `<i style="left:${(Math.random()*100).toFixed(1)}%;background:${cores[i%5]};animation-delay:${(3.2 + Math.random()*2.5).toFixed(2)}s;animation-duration:${(2.6 + Math.random()*2).toFixed(2)}s"></i>`).join('');
+    return `<div class="pod"><div class="conf">${conf}</div>
+      <div class="sus"><div class="hint">${esc(titulo)}</div><h2>E o vencedor é…</h2><div class="drum"><i></i><i></i><i></i></div></div>
+      <div class="win">${CROWN}<span class="av">${avHtml(foto(w[0]))}</span><div class="nm">${esc(w[0])}</div><div class="pt">${w[1]} pontos</div></div>
+      ${rest.length ? `<div class="rest">${rest.slice(0,6).map(([n,pt],i) => `<div class="ri">${md(i+1)}<span class="av">${avHtml(foto(n))}</span><b>${esc(n)}</b><em>${pt} pts</em></div>`).join('')}</div>` : ''}</div>`;
+  }
   const titleRow = (txt, end) => `<div class="gtitle"><h2>${txt}</h2>${end ? `<span class="tmr" data-end="${end}">${secsLeft(end)}</span>` : ''}</div>`;
 
   /* ======================= JOGOS ======================= */
@@ -835,7 +912,7 @@ function tv(){
         const pool = D.quiz.filter(q => QZ.tema === 'Misturado' || q[0] === QZ.tema);
         QZ.qs = shuffle(pool).slice(0, 10).map(q => { const o = shuffle(q.slice(2, 6)); return {tema:q[0], p:q[1], o, c:o.indexOf(q[2])}; });
         if (!QZ.qs.length) return;
-        QZ.i = 0; QZ.pts = {}; qzStart();
+        QZ.i = 0; QZ.pts = {}; QZ.round = (QZ.round || 0) + 1; qzStart();
       }
       else if (a === 'ans' && QZ.phase === 'q' && !QZ.ans[n]) {
         const i = +v; if (!(i >= 0 && i < 4)) return;
@@ -848,10 +925,8 @@ function tv(){
     render(){
       const q = QZ.qs[QZ.i];
       if (QZ.phase === 'lobby') area(`${titleRow('Quiz')}<div class="center" style="flex-direction:column;gap:20px;text-align:center"><div class="bigname">Tema: ${esc(QZ.tema)}</div><p class="hint">10 perguntas, 15 segundos cada. Quanto mais rápido acertar, mais pontos.<br>Escolham o tema e comecem pelo celular.</p></div>`);
-      else if (QZ.phase === 'end') {
-        const pl = qzPlacar();
-        area(`${titleRow('Fim da rodada!')}<div class="center"><ul class="q" style="font-size:26px;width:min(600px,100%)">${pl.map(([n,p],i) => `<li><span class="n">${['🥇','🥈','🥉'][i] || i+1}</span>${av(n)}<div><div class="t">${esc(n)}</div></div><span class="pts">${p}</span></li>`).join('') || '<li class="mut">Ninguém pontuou.</li>'}</ul></div>`);
-      } else {
+      else if (QZ.phase === 'end') areaK('qz-end-' + QZ.round, podiumHtml('Quiz · ' + QZ.tema, qzPlacar()));
+      else {
         const rev = QZ.phase === 'rev';
         area(`<div class="gtitle"><span class="hint">Pergunta ${QZ.i+1} de ${QZ.qs.length} · ${esc(q.tema)}</span>${rev ? '' : `<span class="tmr" data-end="${QZ.end}">${secsLeft(QZ.end)}</span>`}</div>
           <div class="center"><div class="qq">${esc(q.p)}</div></div>
@@ -915,19 +990,28 @@ function tv(){
   const WPS = {facil:2.0, medio:2.33, dificil:2.67};
   const TP = {phase:'lobby', nivel:'facil', reader:null, txt:null, words:[], nw:[], total:1, start:0, cntEnd:0, endAt:0, pos:-1, hits:0, ok:[], lagSum:0, lagN:0, varv:null, frase:'', res:null, used:{}, id:0};
   function tpAlign(text){
-    const r = norm(text).split(' ').filter(Boolean); let pos = -1, hits = 0; const ok = [];
-    for (const w of r) {
-      let tries = 0;
-      for (let j = pos+1; j < TP.nw.length && tries < 7; j++) { if (!TP.nw[j]) continue; tries++; if (simW(TP.nw[j], w)) { pos = j; hits++; ok.push(j); break; } }
+    const r = norm(text).split(' ').filter(Boolean), nw = TP.nw; let pos = -1, hits = 0; const ok = [];
+    if (r.length > (TP.heardN || 0)) { TP.heardN = r.length; TP.heardAt = Date.now(); }
+    const nextW = j => { for (let k = j+1; k < nw.length; k++) if (nw[k]) return k; return -1; };
+    for (let x = 0; x < r.length; x++) {
+      const w = r[x];
+      for (let j = pos+1, seen = 0; j < nw.length && seen < 40; j++) {
+        if (!nw[j]) continue; seen++;
+        if (!simW(nw[j], w)) continue;
+        // saltos grandes só valem se a palavra seguinte também bater (evita pular para um "de" qualquer)
+        const k = nextW(j);
+        if (seen > 4 && w.length < 6 && !(x+1 < r.length && k >= 0 && simW(nw[k], r[x+1]))) continue;
+        pos = j; hits++; ok.push(j); break;
+      }
     }
-    TP.pos = pos; TP.hits = hits; TP.ok = ok;
+    if (pos >= TP.pos || hits >= TP.hits) { TP.pos = pos; TP.hits = hits; TP.ok = ok; }
+    const h = $('#tpHeardTv'); if (h) h.textContent = 'Ouvindo: ' + r.slice(-10).join(' ');
   }
   function tpFail(){ TP.phase = 'fail'; TP.frase = pick(FRASES_TP); sync(); }
   function tpCalc(){
     const prec = Math.min(1, TP.hits / TP.total), rit = TP.lagN ? Math.max(0, 1 - (TP.lagSum/TP.lagN)/4) : 0;
-    const measured = typeof TP.varv === 'number' && TP.varv >= 0, vv = measured ? TP.varv : 0.5;
-    const score = Math.round(100*(0.5*prec + 0.3*rit + 0.2*vv));
-    TP.res = {score, prec:Math.round(prec*100), rit:Math.round(rit*100), vv:Math.round(vv*100), measured};
+    const score = Math.round(100*(0.6*prec + 0.4*rit));
+    TP.res = {score, prec:Math.round(prec*100), rit:Math.round(rit*100)};
     addBest('tele', TP.reader, score); TP.phase = 'fim'; sync();
   }
   GM.tele = {
@@ -940,11 +1024,11 @@ function tv(){
         const idx = pick(list.map((_,i) => i).filter(i => !used.includes(i))); used.push(idx); TP.used[TP.nivel] = used;
         TP.txt = list[idx]; TP.words = TP.txt.x.split(/\s+/); TP.nw = TP.words.map(w => norm(w).replace(/ /g,''));
         TP.total = TP.nw.filter(Boolean).length || 1;
-        Object.assign(TP, {reader:n, pos:-1, hits:0, ok:[], lagSum:0, lagN:0, varv:null, res:null, phase:'count', cntEnd:Date.now() + 4000, id:TP.id + 1});
+        Object.assign(TP, {reader:n, pos:-1, hits:0, ok:[], heardN:0, heardAt:0, lagSum:0, lagN:0, varv:null, res:null, phase:'count', cntEnd:Date.now() + 4000, id:TP.id + 1});
         sync();
       }
       else if (a === 'tr' && n === TP.reader && ['count','live','calc'].includes(TP.phase)) tpAlign(String(v || '').slice(0, 6000));
-      else if (a === 'var' && n === TP.reader) { const x = +v; TP.varv = isFinite(x) ? x : -1; if (TP.phase === 'calc') tpCalc(); }
+      else if (a === 'var') {}
       else if (a === 'again' && !['count','live','calc'].includes(TP.phase)) { TP.phase = 'lobby'; TP.reader = null; sync(); }
       else if (a === 'stop' && n === TP.reader && TP.phase === 'live') tpFail();
     },
@@ -953,38 +1037,60 @@ function tv(){
       if (TP.phase === 'live') {
         const el = (now - TP.start)/1000, wps = WPS[TP.nivel], exp = el*wps;
         if (exp >= TP.words.length + wps*1.5) { TP.phase = 'calc'; TP.endAt = now; sync(); return; }
-        const lag = (Math.min(exp, TP.words.length) - (TP.pos + 1))/wps - 1.5;
+        const lag = (Math.min(exp, TP.words.length) - (TP.pos + 1))/wps - 2;
         if (el > 3) { TP.lagSum += Math.min(4, Math.max(0, lag)); TP.lagN++; }
-        if (el > 6 && lag > 4 && exp < TP.words.length) { tpFail(); return; }
+        // cai se ficou mais de 4 s atrás E o celular parou de ouvir fala; ou se ficou muito atrás
+        if (el > 8 && exp < TP.words.length && ((lag > 4 && now - (TP.heardAt || TP.start) > 3000) || lag > 8)) { tpFail(); return; }
         tpPaint(exp);
       }
-      if (TP.phase === 'calc' && now > TP.endAt + 3500) tpCalc();
+      if (TP.phase === 'calc' && now > TP.endAt + 2500) tpCalc();
     },
     render(){
       const k = 'tele-' + TP.phase + '-' + TP.id;
-      side(`<h2>Como funciona</h2><p class="mut" style="margin:0">O texto rola sozinho. Leia em voz alta com o celular perto da boca. Se ficar uns 4 segundos para trás, o TP cai!<br><br>Nota: 50% precisão, 30% ritmo, 20% variação da voz.</p>`);
+      side(`<h2>Como funciona</h2><p class="mut" style="margin:0">O texto rola sozinho. Leia em voz alta com o celular perto da boca. Se ficar uns 4 segundos para trás, o TP cai!<br><br>Nota: 60% precisão, 40% ritmo.<br>Embaixo do texto aparece o que o celular está ouvindo.</p>`);
       if ($('#gArea').dataset.k === k && TP.phase === 'live') return;
       $('#gArea').dataset.k = k;
       if (TP.phase === 'lobby') area(`${titleRow('Teleprompter')}<div class="center" style="flex-direction:column;gap:18px;text-align:center"><div class="bigname">Nível: ${NIVEIS[TP.nivel]}</div><p class="hint">Quem vai ler toca em "Eu vou ler!" no celular.<br>Fácil: notícias simples. Médio: números, siglas e nomes estrangeiros. Difícil: termos técnicos e trava-línguas.</p></div>`);
       else if (TP.phase === 'count') area(`${titleRow('Prepare-se!')}<div class="center" style="flex-direction:column;gap:16px">${av(TP.reader)}<div class="bigname">${esc(TP.reader)}</div><div class="big" data-end="${TP.cntEnd}">${secsLeft(TP.cntEnd)}</div><div class="hint">${esc(TP.txt.t)} · ${NIVEIS[TP.nivel]}</div></div>`);
       else if (TP.phase === 'live') {
-        area(`<div class="gtitle"><span class="onair"><i></i>NO AR</span><span class="chip" style="font-size:22px">${av(TP.reader)}${esc(TP.reader)}</span></div>
-          <div class="tpbox"><div class="tpline"></div><div class="tptext" id="tpText">${TP.words.map((w,i) => `<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div></div>`);
-        tpPaint(0);
+        area(`<div class="tpwrap"><div class="tpbar"><span class="onair"><i></i>NO AR</span><span class="chip" style="font-size:20px">${av(TP.reader)}${esc(TP.reader)}</span><span>${esc(TP.txt.t)} · ${NIVEIS[TP.nivel]}</span><span class="tc" id="tpClock">00:00:00</span></div>
+          <div class="tpbox"><div class="tpline"></div><i class="tpcue l"></i><i class="tpcue r"></i><div class="tptext" id="tpText">${TP.words.map((w,i) => `<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div></div>
+          <div class="hint" id="tpHeardTv" style="font-size:16px;padding:0 18px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Arial,sans-serif">Ouvindo: …</div></div>`);
+        tpLines(); tpPaint(0); if (!tpRaf) tpRaf = requestAnimationFrame(tpLoop);
       }
       else if (TP.phase === 'calc') area(`<div class="center"><div class="bigname">Fechou! Calculando a nota…</div></div>`);
       else if (TP.phase === 'fail') area(`<div class="over" style="background:#2a0710"><div class="big" style="font-size:96px;color:#ff6b6b">${esc(TP.frase)}</div><div class="det">${esc(TP.reader)} perdeu o ritmo. Tente novamente!</div></div>`);
       else if (TP.phase === 'fim' && TP.res) { const r = TP.res, nst = Math.round(r.score/20);
         area(`<div class="over">${av(TP.reader)}<div class="det">${esc(TP.reader)} leu "${esc(TP.txt.t)}" · ${NIVEIS[TP.nivel]}</div><div class="big">${r.score}</div><div class="stars">${'★'.repeat(nst)}${'☆'.repeat(5-nst)}</div>
-          <div class="det">Precisão ${r.prec}% · Ritmo ${r.rit}% · Variação ${r.measured ? r.vv + '%' : 'não medida'}</div><div class="det">${r.score >= 85 ? 'Âncora do Jornal Nacional! 🎙' : r.score >= 65 ? 'Mandou bem no ar!' : r.score >= 40 ? 'Passou, mas a chefia viu…' : 'Volta pro estágio!'}</div></div>`); }
+          <div class="det">Precisão ${r.prec}% · Ritmo ${r.rit}%</div><div class="det">${r.score >= 85 ? 'Âncora do Jornal Nacional! 🎙' : r.score >= 65 ? 'Mandou bem no ar!' : r.score >= 40 ? 'Passou, mas a chefia viu…' : 'Volta pro estágio!'}</div></div>`); }
     }
   };
+  // rolagem contínua, linha a linha, como um teleprompter de verdade
+  let tpRaf = null, TL = {first:[], top:[], lh:60};
+  function tpLines(){
+    const box = $('#tpText'); if (!box) return;
+    const sp = [...box.querySelectorAll('span')]; TL = {first:[], top:[], lh: sp[0] ? sp[0].offsetHeight : 60};
+    let lastTop = -1; sp.forEach((s,i) => { if (s.offsetTop !== lastTop) { lastTop = s.offsetTop; TL.first.push(i); TL.top.push(s.offsetTop); } });
+    TL.first.push(TP.words.length); TL.top.push(lastTop + (TL.top.length > 1 ? TL.top[1] - TL.top[0] : TL.lh));
+  }
+  const tpRO = new ResizeObserver(() => tpLines());
+  function tpLoop(){
+    if (TP.phase !== 'live' || !$('#tpText')) { tpRaf = null; return; }
+    const exp = Math.min(TP.words.length, (Date.now() - TP.start)/1000 * WPS[TP.nivel]);
+    let L = 0; while (L < TL.first.length - 2 && TL.first[L+1] <= exp) L++;
+    const span = (TL.first[L+1] - TL.first[L]) || 1, frac = Math.min(1, Math.max(0, (exp - TL.first[L]) / span));
+    const y = TL.top[L] + frac * (TL.top[L+1] - TL.top[L]);
+    const box = $('#tpText'), H = box.parentElement.clientHeight;
+    box.style.transform = `translateY(${(H*0.30 - y - TL.lh/2).toFixed(1)}px)`;
+    tpRaf = requestAnimationFrame(tpLoop);
+  }
   function tpPaint(exp){
     const box = $('#tpText'); if (!box) return;
-    const okSet = new Set(TP.ok), ci = Math.min(TP.words.length - 1, Math.floor(exp));
-    box.querySelectorAll('span').forEach(s => { const i = +s.dataset.i; s.classList.toggle('ok', okSet.has(i)); s.classList.toggle('cur', i === ci); });
-    const cur = box.querySelector(`span[data-i="${Math.max(0, ci)}"]`);
-    if (cur) { const target = box.parentElement.clientHeight * 0.28; box.style.transform = `translateY(${Math.round(target - cur.offsetTop - cur.offsetHeight/2)}px)`; }
+    if (!box.dataset.ro) { box.dataset.ro = 1; tpRO.disconnect(); tpRO.observe(box.parentElement); }
+    const okSet = new Set(TP.ok);
+    box.querySelectorAll('span').forEach(s => s.classList.toggle('ok', okSet.has(+s.dataset.i)));
+    const el = Math.max(0, (Date.now() - TP.start)/1000), c = $('#tpClock');
+    if (c) c.textContent = [Math.floor(el/3600), Math.floor(el/60) % 60, Math.floor(el) % 60].map(x => String(x).padStart(2,'0')).join(':');
   }
 
   /* ---------- STOP ---------- */
@@ -997,7 +1103,7 @@ function tv(){
       return {cat, vals: vals.map(({nm, t, p}) => ({nm, t, p}))};
     });
     names.forEach(nm => addPts('stop', nm, tot[nm] || 0)); addRound('stop', names);
-    ST.res = {rows, tot, names}; ST.phase = 'res'; sync();
+    ST.res = {rows, tot, names}; ST.phase = 'res'; ST.resAt = Date.now(); ST.showTable = false; sync();
   }
   const stFilled = n => (ST.ans[n] || []).filter(x => String(x).trim()).length;
   GM.stop = {
@@ -1015,9 +1121,10 @@ function tv(){
       }
       else if (a === 'new' && ST.phase === 'res') { ST.phase = 'lobby'; sync(); }
     },
-    tick(now){ if ((ST.phase === 'play' || ST.phase === 'stopping') && now > ST.end) stScore(); },
+    tick(now){ if ((ST.phase === 'play' || ST.phase === 'stopping') && now > ST.end) stScore(); else if (ST.phase === 'res' && !ST.showTable && now > ST.resAt + 9500) { ST.showTable = true; render(); } },
     render(){
       if (ST.phase === 'lobby') { area(`${titleRow('Stop')}<div class="center" style="flex-direction:column;gap:16px;text-align:center"><div class="bigname">Adedonha!</div><p class="hint">A TV sorteia uma letra e 6 categorias. Preencham no celular.<br>Quem completar tudo primeiro aperta STOP!<br>Resposta única vale 10, repetida vale 5.</p></div>`); side(''); return; }
+      if (ST.phase === 'res' && !ST.showTable) { areaK('st-pod-' + ST.round, podiumHtml('Stop · letra ' + ST.letra, Object.entries(ST.res.tot).sort((a,b) => b[1] - a[1]))); side(''); return; }
       if (ST.phase === 'res') {
         const r = ST.res;
         area(`${titleRow('Resultado · letra ' + esc(ST.letra))}<div style="overflow:auto;flex:1"><table class="rtab"><thead><tr><th>Categoria</th>${r.names.map(nm => `<th>${chip(nm)}</th>`).join('')}</tr></thead>
@@ -1170,6 +1277,82 @@ function tv(){
         return area(`<div class="over">${av(MM.actor)}<div class="det">${esc(MM.actor)} fez</div><div class="big">${ac}</div><div class="det">${ac === 1 ? 'acerto' : 'acertos'} em 60 segundos</div><div class="det">${MM.feitos.map(f => esc(f.w)).join(' · ')}</div></div>`); }
       area(`<div class="gtitle"><span class="chip" style="font-size:26px">${av(MM.actor)}${esc(MM.actor)} está fazendo mímica</span><span class="tmr" data-end="${MM.end}">${secsLeft(MM.end)}</span></div>
         <div class="center" style="flex-direction:column;gap:14px"><div class="hint">Categoria</div><div class="big" style="font-size:110px">${esc(MM.cat)}</div><div class="status">${MM.feitos.filter(f => f.by).length} acertos até agora</div></div>`);
+    }
+  };
+
+  /* ---------- CAMPO MINADO ---------- */
+  const NCM = {facil:{W:8,H:8,M:10}, medio:{W:10,H:10,M:18}, dificil:{W:12,H:12,M:30}};
+  const CM = {phase:'lobby', nivel:'facil', W:8, H:8, M:10, cells:[], gen:false, order:[], turn:0, out:[], pts:{}, turnEnd:0, last:-1, result:null, round:0, msg:'', endAt:0, pod:false};
+  const cmNb = i => { const x = i % CM.W, y = Math.floor(i / CM.W), r = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x+dx, ny = y+dy; if (nx >= 0 && nx < CM.W && ny >= 0 && ny < CM.H) r.push(ny*CM.W + nx); } return r; };
+  function cmGen(first){
+    const ban = new Set([first, ...cmNb(first)]);
+    shuffle(CM.cells.map((_,i) => i).filter(i => !ban.has(i))).slice(0, CM.M).forEach(i => CM.cells[i].m = true);
+    CM.cells.forEach((c,i) => { c.n = cmNb(i).filter(j => CM.cells[j].m).length; }); CM.gen = true;
+  }
+  function cmFlood(i){ let cnt = 0; const st = [i]; while (st.length) { const j = st.pop(), c = CM.cells[j]; if (c.open || c.m) continue; c.open = true; c.flag = null; cnt++; if (c.n === 0) cmNb(j).forEach(k => { if (!CM.cells[k].open) st.push(k); }); } return cnt; }
+  const cmCur = () => CM.order[CM.turn];
+  const cmAdd = (n, p) => { CM.pts[n] = (CM.pts[n] || 0) + p; };
+  function cmEnd(res){
+    if (CM.phase !== 'play') return;
+    CM.phase = 'fim'; CM.result = res; CM.endAt = Date.now(); CM.pod = false;
+    CM.cells.forEach(c => { if (c.flag && !c.open) cmAdd(c.flag, c.m ? 3 : -3); });
+    if (res === 'win') CM.order.filter(n => !CM.out.includes(n)).forEach(n => cmAdd(n, 10));
+    Object.entries(CM.pts).forEach(([n,p]) => addPts('minado', n, p)); addRound('minado', CM.order);
+  }
+  function cmNext(){
+    const L = CM.order.length;
+    for (let k = 1; k <= L; k++) { const t = (CM.turn + k) % L; if (!CM.out.includes(CM.order[t])) { CM.turn = t; CM.turnEnd = Date.now() + 30000; return; } }
+    cmEnd('lose');
+  }
+  GM.minado = {
+    pub: () => ({phase:CM.phase, nivel:CM.nivel, W:CM.W, H:CM.H, cur:cmCur(), order:CM.order, out:CM.out, pts:CM.pts, left:secsLeft(CM.turnEnd), result:CM.result, round:CM.round, msg:CM.msg, mines:CM.M,
+      flags:CM.cells.filter(c => c.flag && !c.open).length,
+      cells:CM.cells.map(c => c.open ? (c.m ? 'B' : c.n) : c.flag ? 'F' : (CM.phase === 'fim' && c.m ? 'M' : ''))}),
+    act(a, v, n){
+      if (a === 'nivel' && CM.phase !== 'play' && NCM[v]) { CM.nivel = v; sync(); }
+      else if (a === 'start' && CM.phase !== 'play') {
+        const ps = P(); if (!ps.length) { CM.msg = 'Conectem os celulares.'; sync(); return; }
+        const c = NCM[CM.nivel];
+        Object.assign(CM, {W:c.W, H:c.H, M:c.M, cells:Array.from({length:c.W*c.H}, () => ({m:false, n:0, open:false, flag:null})), gen:false, order:shuffle(ps), turn:0, out:[], pts:{}, last:-1, result:null, msg:'', phase:'play', turnEnd:Date.now() + 30000, round:CM.round + 1});
+        ps.forEach(x => CM.pts[x] = 0); sync();
+      }
+      else if (a === 'abrir' && CM.phase === 'play' && n === cmCur()) {
+        const i = +v, c = CM.cells[i]; if (!c || c.open || c.flag) return;
+        if (!CM.gen) cmGen(i);
+        CM.last = i;
+        if (c.m) {
+          c.open = true; cmAdd(n, -10); CM.out.push(n); CM.msg = `BOOM! ${n} pisou numa mina e perdeu 10 pontos`;
+          if (CM.order.every(x => CM.out.includes(x))) cmEnd('lose'); else cmNext();
+        } else {
+          const k = cmFlood(i); cmAdd(n, k); CM.msg = `${n} abriu ${k} ${k > 1 ? 'casas' : 'casa'} (+${k})`;
+          if (CM.cells.every(x => x.m || x.open)) cmEnd('win'); else cmNext();
+        }
+        sync();
+      }
+      else if (a === 'flag' && CM.phase === 'play' && n === cmCur()) { const c = CM.cells[+v]; if (!c || c.open) return; c.flag = c.flag ? null : n; sync(); }
+      else if (a === 'new' && CM.phase === 'fim') { CM.phase = 'lobby'; sync(); }
+    },
+    tick(now){
+      if (CM.phase === 'play' && now > CM.turnEnd) { CM.msg = `${cmCur()} demorou e perdeu a vez`; cmNext(); sync(); }
+      else if (CM.phase === 'fim' && !CM.pod && now > CM.endAt + 4500) { CM.pod = true; render(); }
+    },
+    render(){
+      if (CM.phase === 'lobby') { side(''); return area(`${titleRow('Campo Minado')}<div class="center" style="flex-direction:column;gap:16px;text-align:center"><div class="bigname">Nível: ${NIVEIS[CM.nivel]}</div><p class="hint">Cada um joga na sua vez, pelo celular. Abrir casas vale 1 ponto por casa aberta.<br>Pisou numa mina: perde 10 pontos e sai da rodada. Bandeira certa no fim: +3, errada: −3.<br>Se limparem o campo, quem sobrou ganha +10. São 30 segundos por vez.</p><p class="hint" style="color:var(--yel)">${esc(CM.msg)}</p></div>`); }
+      const pl = Object.entries(CM.pts).sort((a,b) => b[1] - a[1]);
+      if (CM.phase === 'fim' && CM.pod) { side(''); return areaK('cm-pod-' + CM.round, podiumHtml('Campo Minado · ' + NIVEIS[CM.nivel], pl)); }
+      const play = CM.phase === 'play';
+      const stt = play ? `Vez de ${esc(cmCur())}` : CM.result === 'win' ? 'Campo limpo! Quem sobrou ganha +10' : 'BOOM! Acabou para todo mundo';
+      const cells = CM.cells.map((c,i) => {
+        const last = i === CM.last ? ' last' : '';
+        if (c.open) return c.m ? `<div class="cc boom${last}"><i class="mine"></i></div>` : `<div class="cc op n${c.n}${last}">${c.n || ''}</div>`;
+        if (c.flag) return `<div class="cc"><i class="flag"></i></div>`;
+        if (!play && c.m) return `<div class="cc op"><i class="mine"></i></div>`;
+        return '<div class="cc"></div>';
+      }).join('');
+      area(`<div class="gtitle"><h2>Campo Minado</h2>${play ? `<span class="tmr" data-end="${CM.turnEnd}">${secsLeft(CM.turnEnd)}</span>` : ''}</div>
+        <div class="status">${stt}</div><div class="hint">${esc(CM.msg)}</div>
+        <div class="center"><div class="cmg" style="grid-template-columns:repeat(${CM.W},1fr);aspect-ratio:${CM.W}/${CM.H}">${cells}</div></div>`);
+      side(`<h2>Jogadores</h2><p class="mut" style="margin:0 0 8px">Minas: ${CM.M} · Bandeiras: ${CM.cells.filter(c => c.flag && !c.open).length}</p><ul class="q">${CM.order.map(n => `<li style="${CM.out.includes(n) ? 'opacity:.4' : ''}${play && n === cmCur() ? ';background:#ffd23f22;border-radius:12px' : ''}">${av(n)}<div><div class="t">${esc(n)}</div><small>${CM.out.includes(n) ? 'explodiu' : play && n === cmCur() ? 'jogando agora' : ''}</small></div><span class="pts">${CM.pts[n] || 0}</span></li>`).join('')}</ul>`);
     }
   };
 
@@ -1381,12 +1564,12 @@ function phone(code){
         ${sup ? '<button data-a="ready">🎙 Eu vou ler!</button>' : '<p class="msg" style="color:#ff8080">Este navegador não reconhece voz. Use o Chrome no Android para ler.</p>'}
         <p class="msg">Fique perto da TV, segure o celular perto da boca e leia o texto que rola na tela.</p>`, upd: after};
       if (live) return {key:'live' + g.phase + g.reader + g.titulo, html: g.reader === me
-          ? `<div class="pbig">${g.phase === 'count' ? 'Prepare-se…' : '🔴 Você está no ar!'}</div>${waitP('Leia o texto da TV em voz alta. Não pare!')}<div class="meter"><i id="tpVol"></i></div><p class="msg" id="tpHeard" style="text-align:center"></p><button class="sec" data-a="stop">Desistir</button>`
+          ? `<div class="pbig">${g.phase === 'count' ? 'Prepare-se…' : '🔴 Você está no ar!'}</div>${waitP('Leia o texto da TV em voz alta. Não pare!')}<p class="msg">O celular está ouvindo:</p><p class="msg" id="tpHeard" style="text-align:center;font-size:16px;color:#fff"></p><button class="sec" data-a="stop">Desistir</button>`
           : `<div class="pbig">${chip(g.reader)}</div>${waitP('está no ar! Silêncio no estúdio 🤫')}`, upd: after};
       if (g.phase === 'calc') return {key:'calc', html:`<div class="pbig">Fechou! Calculando…</div>`, upd: after};
       if (g.phase === 'fail') return {html:`<div class="pbig" style="color:#ff8080">${esc(g.frase)}</div>${waitP(esc(g.reader) + ' perdeu o ritmo.')}<button data-a="again">Tentar de novo</button>`, upd: after};
       const r = g.res || {};
-      return {html:`<div class="pbig">${esc(g.reader)}: ${r.score ?? 0} pontos</div><table class="tab"><tr><td>Precisão</td><td>${r.prec ?? 0}%</td></tr><tr><td>Ritmo</td><td>${r.rit ?? 0}%</td></tr><tr><td>Variação da voz</td><td>${r.measured ? r.vv + '%' : 'não medida'}</td></tr></table><button data-a="again">Próxima leitura</button>`, upd: after};
+      return {html:`<div class="pbig">${esc(g.reader)}: ${r.score ?? 0} pontos</div><table class="tab"><tr><td>Precisão</td><td>${r.prec ?? 0}%</td></tr><tr><td>Ritmo</td><td>${r.rit ?? 0}%</td></tr></table><button data-a="again">Próxima leitura</button>`, upd: after};
     },
     stop(g, p, me){
       if (g.phase === 'lobby') return {html:`<button data-a="start">🎲 Sortear letra</button><p class="msg">Todo mundo preenche as 6 categorias com palavras que começam com a letra sorteada. Quem terminar primeiro aperta STOP!</p>`};
@@ -1434,6 +1617,27 @@ function phone(code){
       return {key:'watch' + g.round, html:`<div class="pbig">${chip(g.actor)}</div>${waitP('está fazendo mímica. Grite o seu palpite!')}<p class="msg" style="text-align:center">Categoria: <b id="mmCat">${esc(g.cat)}</b></p>${tmr(g.left)}`, upd(){ const c = $('#mmCat'); if (c) c.textContent = g.cat; }};
     }
   };
+  VIEWS.minado = (g, p, me) => {
+    if (g.phase === 'lobby') return {html:`<p class="msg">Nível:</p><div class="row">${Object.entries(NIVEIS).map(([k,t]) => `<button class="sec ${g.nivel === k ? 'sel' : ''}" data-a="nivel" data-v="${k}">${t}</button>`).join('')}</div>
+      <button data-a="start">▶ Começar partida</button>${g.msg ? `<p class="msg" style="color:var(--yel)">${esc(g.msg)}</p>` : ''}
+      <p class="msg">Cada um joga na sua vez. Casa aberta: +1. Mina: −10 e você sai da rodada. Bandeira certa no fim: +3, errada: −3. Campo limpo: +10 para quem sobrou.</p>`};
+    const play = g.phase === 'play', mine = play && g.cur === me, out = (g.out || []).includes(me);
+    const stt = !play ? (g.result === 'win' ? 'Campo limpo! 🎉' : 'BOOM! Fim de jogo 💥') : out ? 'Você explodiu! 💥' : mine ? 'Sua vez!' : `Vez de ${esc(g.cur)}`;
+    const cell = (v, i) => {
+      if (v === 'B') return `<button class="boom" disabled><i class="mine"></i></button>`;
+      if (v === 'M') return `<button class="op" disabled><i class="mine"></i></button>`;
+      if (typeof v === 'number') return `<button class="op n${v}" disabled>${v || ''}</button>`;
+      const can = mine && (v !== 'F' || cmMode === 'flag');
+      return `<button data-a="${cmMode === 'flag' ? 'flag' : 'abrir'}" data-v="${i}" ${can ? '' : 'disabled'}>${v === 'F' ? '<i class="flag"></i>' : ''}</button>`;
+    };
+    return {html:`<div class="ghead"><div class="pbig" style="text-align:left">${stt}</div>${play ? tmr(g.left) : ''}</div>
+      ${play ? `<div class="row"><button class="sec ${cmMode === 'abrir' ? 'sel' : ''}" data-cm="abrir">⛏ Abrir</button><button class="sec ${cmMode === 'flag' ? 'sel' : ''}" data-cm="flag">🚩 Bandeira</button></div>` : ''}
+      <div class="pcm" style="grid-template-columns:repeat(${g.W},1fr)">${g.cells.map(cell).join('')}</div>
+      <p class="msg">${esc(g.msg)} · Seus pontos: <b>${(g.pts || {})[me] || 0}</b></p>
+      ${!play ? '<button data-a="new">Nova partida</button>' : ''}`,
+      bind(){ document.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { cmMode = b.dataset.cm; lastKey = ''; render(); }); }};
+  };
+  let cmMode = 'abrir';
   function bindReveal(){ const b = $('#revBtn'); if (b) b.onclick = () => $('#secret').classList.toggle('hide'); }
 
   // desenho no celular
@@ -1457,24 +1661,44 @@ function phone(code){
   }
 
   /* ---------- teleprompter: reconhecimento de voz + variação ---------- */
+  const ANDROID = /Android/i.test(navigator.userAgent);
   const rec = {
-    on:false, r:null, finals:'', interim:'', semis:[], ctx:null, an:null, stream:null, buf:null, iv:null, sentAt:0, sentVar:false, wantOn:false,
+    on:false, r:null, finals:'', interim:'', semis:null, ctx:null, an:null, stream:null, buf:null, iv:null, sentAt:0, sendT:null, sentVar:false, wantOn:false,
+    send(){
+      const all = (this.finals + ' ' + this.interim).replace(/\s+/g,' ').trim();
+      const h = $('#tpHeard'); if (h) h.textContent = all.split(' ').slice(-8).join(' ');
+      clearTimeout(this.sendT);
+      const go = () => { this.sentAt = Date.now(); txIn('tr', all); };
+      if (Date.now() - this.sentAt > 250) go(); else this.sendT = setTimeout(go, 250);
+    },
+    session(){
+      // monta o texto da sessão atual sem repetir trechos (o Android às vezes repete o que já foi dito)
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const r = new SR(); this.r = r; r.lang = 'pt-BR'; r.interimResults = true; r.maxAlternatives = 1;
+      r.continuous = !ANDROID;
+      let base = this.finals;
+      r.onresult = e => {
+        let txt = '';
+        for (let i = 0; i < e.results.length; i++) {
+          const t = e.results[i][0].transcript.trim(); if (!t) continue;
+          if (txt && norm(t).startsWith(norm(txt))) txt = t; else if (!norm(txt).endsWith(norm(t))) txt += ' ' + t;
+        }
+        this.interim = txt;
+        this.send();
+      };
+      r.onend = () => {
+        if (this.interim) { this.finals += ' ' + this.interim; this.interim = ''; }
+        if (this.wantOn) setTimeout(() => { if (this.wantOn) { try { this.session(); } catch(e){} } }, 60);
+      };
+      r.onerror = () => {};
+      try { r.start(); } catch(e){}
+    },
     async start(){
       if (this.on) return;
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
-      this.on = true; this.wantOn = true; this.finals = ''; this.interim = ''; this.semis = []; this.sentVar = false;
-      const r = new SR(); this.r = r; r.lang = 'pt-BR'; r.continuous = true; r.interimResults = true;
-      r.onresult = e => {
-        let inter = '';
-        for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) this.finals += ' ' + t; else inter += ' ' + t; }
-        this.interim = inter;
-        const all = (this.finals + ' ' + this.interim).trim();
-        const h = $('#tpHeard'); if (h) h.textContent = all.split(' ').slice(-8).join(' ');
-        if (Date.now() - this.sentAt > 300) { this.sentAt = Date.now(); txIn('tr', all); }
-      };
-      r.onerror = e => { if (e.error === 'audio-capture' && this.stream) { this.stopAudio(); this.semis = null; } };
-      r.onend = () => { if (this.wantOn) { this.finals += ' ' + this.interim; this.interim = ''; try { r.start(); } catch(e){} } };
-      try { r.start(); } catch(e){}
+      this.on = true; this.wantOn = true; this.finals = ''; this.interim = ''; this.sentVar = false;
+      this.session();
+      return;
       // mede a variação da voz em paralelo (se o celular deixar)
       try {
         this.stream = await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false, noiseSuppression:false}});
@@ -1494,7 +1718,8 @@ function phone(code){
       if (!this.on) return;
       this.on = false; this.wantOn = false;
       try { this.r && this.r.stop(); } catch(e){}
-      const all = (this.finals + ' ' + this.interim).trim(); if (all) txIn('tr', all);
+      clearTimeout(this.sendT);
+      const all = (this.finals + ' ' + this.interim).replace(/\s+/g,' ').trim(); if (all) txIn('tr', all);
       let v = -1;
       if (this.semis && this.semis.length > 20) {
         const s = this.semis, m = s.reduce((a,b) => a+b, 0)/s.length, sd = Math.sqrt(s.reduce((a,b) => a + (b-m)**2, 0)/s.length);
