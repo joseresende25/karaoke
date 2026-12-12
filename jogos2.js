@@ -108,7 +108,8 @@ const css = `
 .prgrid{display:grid;gap:1.2vh;height:100%;max-width:100%}
 .pc{perspective:900px;min-width:0;min-height:0;aspect-ratio:1}
 .pc.gone{opacity:0;transition:opacity .6s .8s}
-.prroda{position:relative;height:100%;aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(circle,#134e4a 0 30%,#0f3b3a 31% 60%,#0b2e2d 61% 92%,transparent 93%);box-shadow:inset 0 0 0 6px #5eead455,0 0 60px #14b8a633}
+.twc2{width:1.1em;height:1.1em;vertical-align:-.2em}
+.prroda{position:relative;height:100%;aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(circle,#0b1f2a 0 30%,#122c36 31% 60%,#0b1f2a 61% 92%,transparent 93%);box-shadow:inset 0 0 0 6px #5eead455,0 0 60px #14b8a633}
 .prroda>.pc{position:absolute;transform:translate(-50%,-50%)}
 .prroda .eixo{position:absolute;left:50%;top:50%;width:8%;height:8%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fde68a,#b45309);box-shadow:0 0 20px #fde68a88}
 .prroda.rolling{animation:prRoll 3s cubic-bezier(.12,.55,.2,1)}
@@ -119,7 +120,7 @@ const css = `
 .pc .in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
 .pc.up .in{transform:rotateY(180deg)}
 .pc .bk,.pc .fr{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pc .bk{background:repeating-linear-gradient(45deg,#0f766e 0 8px,#115e59 8px 16px);border:3px solid #5eead4;box-shadow:0 4px 12px #0006}
+.pc .bk{background:repeating-linear-gradient(45deg,var(--bk1,#0f766e) 0 8px,var(--bk2,#115e59) 8px 16px);border:3px solid #ffffffaa;box-shadow:0 4px 12px #0006}
 .pc .bk span{font-family:"Baloo 2",system-ui,sans-serif;font-size:2.2vh;color:#ccfbf1;background:#0008;border-radius:50%;width:52%;height:52%;display:grid;place-items:center}
 .pc .fr{transform:rotateY(180deg);background:#fffbeb;color:#1f2937;border:3px solid #fde68a;flex-direction:column}
 .pc.ok .fr{border-color:#22c55e;box-shadow:0 0 18px #22c55eaa;background:#f0fdf4}
@@ -136,12 +137,15 @@ const css = `
 .prbag{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:#7c3aed;color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-size:44px;padding:14px 30px;border-radius:20px;box-shadow:0 10px 40px #0008;animation:prBag 3s ease forwards;pointer-events:none;white-space:nowrap}
 @keyframes prBag{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-10deg)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(3deg)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
 .prdemo{display:flex;gap:16px;height:130px}.prdemo .pc{width:130px;height:130px}
-.prph{display:grid;gap:6px}
-.pcb{aspect-ratio:1;min-height:0;padding:2px;font-size:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(45deg,#0f766e 0 6px,#115e59 6px 12px);color:#ccfbf1;font-weight:900}
+.prph{position:relative;width:100%;aspect-ratio:1;margin:4px 0;border-radius:50%;background:radial-gradient(circle,#134e4a 0 30%,#0f3b3a 31% 60%,#0b2e2d 61% 92%,transparent 93%);box-shadow:inset 0 0 0 4px #5eead455}
+.prph .eixo{position:absolute;left:50%;top:50%;width:8%;height:8%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fde68a,#b45309)}
+.prph.rolling{animation:prRoll 3s cubic-bezier(.12,.55,.2,1)}
+.prph>.pcb{position:absolute;transform:translate(-50%,-50%);margin:0}
+.pcb{aspect-ratio:1;min-height:0;min-width:0;padding:1px;font-size:13px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(45deg,var(--bk1,#0f766e) 0 6px,var(--bk2,#115e59) 6px 12px);color:#fff;text-shadow:0 1px 3px #000;font-weight:900}
 .pcb.up{background:#fffbeb;color:#111;outline:3px solid var(--yel)}.pcb.ok{background:#dcfce7;color:#111;opacity:.75}
 .pcb.swp{animation:prSwp 1s ease-in-out 2}.pcb.gone{visibility:hidden}.pcb.spin{animation:prSpin 1.2s}
 #prPow{background:linear-gradient(135deg,#7c3aed,#c026d3);font-size:19px;min-height:60px}
-.pcb .pe{font-size:24px}.pcb .pt{font-size:9px;padding:0 3px;line-height:1.05;font-weight:800;word-break:break-word;border-bottom:3px solid var(--c)}
+.pcb .pe{font-size:min(6vw,26px)}.pcb .pt{font-size:min(2.2vw,9px);padding:0 2px;line-height:1.05;font-weight:800;word-break:break-word;border-bottom:3px solid var(--c)}
 .pcb:disabled{opacity:1}
 .play[data-g=movimento]{background:radial-gradient(circle at 50% 120%,#be185d88,transparent 60%),repeating-linear-gradient(0deg,#ffffff06 0 2px,transparent 2px 40px),repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 40px),#1a0b24}
 .mvico{width:min(22vh,200px);height:min(18vh,165px)}.mvico svg{width:100%;height:100%}
@@ -1112,6 +1116,7 @@ const PR_CAT = {
 };
 const PR_GRID = {8:[6,3], 10:[7,3], 12:[7,4], 15:[8,4]};
 const PR_MODOS = {figuras:'Figuras', combina:'Combina', bagunca:'Bagunça total'};
+const prTemas = D => Object.assign({misturado:{nome:'Misturado', ico:'🌀', cor:['#0f766e','#115e59'], figuras:(D.pares || {}).figuras || [], duplas:(D.pares || {}).duplas || []}}, (D.pares || {}).temas || {});
 
 // distribui as cartas em anéis (roda): devolve [{x,y}] em % e o tamanho da carta em %
 function prRoda(n){
@@ -1125,16 +1130,24 @@ function prRoda(n){
 function tvPares(A){
   const {GM, sync, area, areaK, side, titleRow, av, chip, P, addPts, addRound, sfx, podiumHtml, isHost, host, D2} = A;
   const DP = D2.pares || {figuras:['🐶','🐱','🍕','⚽','🚀','🎸','🌈','👑'], combos:[], itens:[]};
-  const PR = {phase:'lobby', modo:'bagunca', pares:12, cards:[], open:[], match:{}, order:[], t:0, pts:{}, end:0, closeAt:0, misses:0, swapN:0, swap:null, swapAt:0, combo:0, round:0, msg:'', last:null, poder:{}, spinAt:0};
+  const TEMAS = prTemas(D2);
+  const PR = {phase:'lobby', tema:'misturado', modo:'bagunca', pares:12, cards:[], open:[], match:{}, order:[], t:0, pts:{}, end:0, closeAt:0, misses:0, swapN:0, swap:null, swapAt:0, combo:0, round:0, msg:'', last:null, poder:{}, spinAt:0};
   const TURN = 25;
   const cur = () => PR.order.length ? PR.order[PR.t % PR.order.length] : null;
   function deal(){
     const n = PR.pares, cards = [];
-    const fig = () => shuffle(DP.figuras), cmb = () => shuffle(DP.combos);
+    const TM = TEMAS[PR.tema] || TEMAS.misturado;
+    const fig = () => shuffle(TM.figuras.length ? TM.figuras : DP.figuras), cmb = () => shuffle(TM.duplas || []);
     let nFig = PR.modo === 'figuras' ? n : PR.modo === 'combina' ? 0 : Math.ceil(n/2), nCmb = n - nFig;
-    if (nCmb > DP.combos.length) { nCmb = DP.combos.length; nFig = n - nCmb; }
-    fig().slice(0, nFig).forEach((e, k) => { cards.push({pair:'f'+k, e}); cards.push({pair:'f'+k, e}); });
-    cmb().slice(0, nCmb).forEach(([c1, t1, c2, t2], k) => { cards.push({pair:'c'+k, t:t1, c:c1}); cards.push({pair:'c'+k, t:t2, c:c2}); });
+    // escolhe duplas sem repetir figura (senão o par ficaria ambíguo)
+    const vistos = new Set(), duplas = cmb().filter(([a, b]) => { if (a === b || vistos.has(a) || vistos.has(b)) return false; vistos.add(a); vistos.add(b); return true; });
+    if (nCmb > duplas.length) { nCmb = duplas.length; nFig = n - nCmb; }
+    // figuras iguais não podem repetir as que já estão nas duplas
+    const usadas = new Set(duplas.slice(0, nCmb).flat());
+    const figs = [...new Set(fig())].filter(e => !usadas.has(e));
+    if (figs.length < nFig) DP.figuras.filter(e => !usadas.has(e) && !figs.includes(e)).forEach(e => figs.push(e));
+    figs.slice(0, nFig).forEach((e, k) => { cards.push({pair:'f'+k, e}); cards.push({pair:'f'+k, e}); });
+    duplas.slice(0, nCmb).forEach(([a, b], k) => { cards.push({pair:'c'+k, e:a}); cards.push({pair:'c'+k, e:b}); });
     cards.push({pair:'poder', poder:true});
     return shuffle(cards);
   }
@@ -1181,7 +1194,8 @@ function tvPares(A){
   GM.pares = {
     pub(){
       const [cols, rows] = PR_GRID[PR.pares];
-      return {phase:PR.phase, modo:PR.modo, pares:PR.pares, cols, rows, cur:cur(), left:secsLeft(PR.end), pts:PR.pts, msg:PR.msg, round:PR.round, swapN:PR.swapN, poder:PR.poder, spin: Date.now() - PR.spinAt < 3500 ? PR.spinBy : null,
+      const TM = TEMAS[PR.tema] || TEMAS.misturado;
+      return {phase:PR.phase, tema:PR.tema, temas:Object.entries(TEMAS).map(([k, t]) => [k, t.ico + ' ' + t.nome]), cor:TM.cor, modo:PR.modo, pares:PR.pares, cols, rows, cur:cur(), left:secsLeft(PR.end), pts:PR.pts, msg:PR.msg, round:PR.round, swapN:PR.swapN, poder:PR.poder, spin: Date.now() - PR.spinAt < 3500 ? PR.spinBy : null,
         swap: PR.swap && Date.now() - PR.swapAt < 4000 ? PR.swap : null, combo:PR.combo,
         cards: PR.phase === 'play' ? PR.cards.map((c, i) => { const m = PR.match[i], up = PR.open.includes(i);
           return m != null || up ? {s: m != null ? (c.poder ? 3 : 2) : 1, by: m, f: c.poder ? {e:'🌀'} : c.e ? {e:c.e} : {t:c.t, c:c.c}} : {s:0}; }) : []};
@@ -1190,6 +1204,7 @@ function tvPares(A){
       if (PR.phase === 'lobby' || PR.phase === 'fim') {
         if (!isHost(n)) return;
         if (a === 'modo') { if (!PR_MODOS[v]) return; PR.modo = v; }
+        else if (a === 'tema') { if (!TEMAS[v]) return; PR.tema = v; }
         else if (a === 'pares') { if (!PR_GRID[+v]) return; PR.pares = +v; }
         else if (a === 'start') {
           const ps = P(); if (!ps.length) { PR.msg = 'Conectem os celulares.'; sync(); return; }
@@ -1229,18 +1244,19 @@ function tvPares(A){
     leave(){ if (PR.phase === 'play') PR.phase = 'lobby'; },
     render(){
       side(`<h2>Pares</h2><ul class="q">${Object.entries(PR.pts).sort((a,b) => b[1] - a[1]).map(([n,p]) => `<li>${av(n)}<div><div class="t">${esc(n)}</div></div><span class="pts">${p}</span></li>`).join('') || '<li class="mut">—</li>'}</ul>`);
-      if (PR.phase === 'lobby') return area(`${titleRow('Memória Maluca')}<div class="center" style="flex-direction:column;gap:20px;text-align:center">
-          <div class="prdemo">${['🦄','🍕','🚀'].map(e => `<div class="pc up"><div class="in"><div class="bk"></div><div class="fr"><div class="pfe">${twImg(e)}</div></div></div></div>`).join('')}<div class="pc"><div class="in"><div class="bk"></div><div class="fr"></div></div></div></div>
+      const TMv = TEMAS[PR.tema] || TEMAS.misturado, corv = `--bk1:${TMv.cor[0]};--bk2:${TMv.cor[1]}`;
+      if (PR.phase === 'lobby') return area(`${titleRow('Memória Maluca')}<div class="center" style="flex-direction:column;gap:20px;text-align:center;${corv}">
+          <div class="prdemo">${shuffle(TMv.figuras).slice(0, 3).map(e => `<div class="pc up"><div class="in"><div class="bk"></div><div class="fr"><div class="pfe">${twImg(e)}</div></div></div></div>`).join('')}<div class="pc"><div class="in"><div class="bk"></div><div class="fr"></div></div></div></div>
           <p class="hint">Jogo da memória por turnos: na sua vez, escolha 2 cartas pelo celular. Achou o par? Ganha pontos e joga de novo (pares seguidos valem bônus).<br>
-          <b style="color:#fff">Figuras</b>: emojis iguais · <b style="color:#fff">Combina</b>: cartas diferentes que formam dupla (Titanic + Iceberg) · <b style="color:#fff">Bagunça total</b>: tudo misturado e as cartas trocam de lugar!<br>🌀 Tem uma carta de <b style="color:#fff">PODER</b> escondida na roda: quem achar guarda e pode usar na sua vez para girar a roda e embaralhar tudo.</p>
-          <div class="bigname" style="font-size:26px">${PR_MODOS[PR.modo]} · ${PR.pares} pares</div>
+          <b style="color:#fff">Figuras</b>: emojis iguais · <b style="color:#fff">Combina</b>: figuras diferentes que formam dupla (🐝 + 🍯) · <b style="color:#fff">Bagunça total</b>: tudo misturado e as cartas trocam de lugar!<br>🌀 Tem uma carta de <b style="color:#fff">PODER</b> escondida na roda: quem achar guarda e pode usar na sua vez para girar a roda e embaralhar tudo.</p>
+          <div class="bigname" style="font-size:26px">Tema: ${twImg(TMv.ico, 'twc2')} ${esc(TMv.nome)} · ${PR_MODOS[PR.modo]} · ${PR.pares} pares</div>
           <p class="hint" style="font-size:18px">Anfitrião: <b style="color:#fff">${esc(host() || '—')}</b> · a partida começa pelo celular</p>
           <p class="hint" style="color:var(--yel)">${esc(PR.msg)}</p><p class="mut" style="font-size:12px">Emojis: Twemoji (CC-BY 4.0)</p></div>`);
       if (PR.phase === 'fim') return areaK('pr-fim-' + PR.round, podiumHtml('Memória Maluca', Object.entries(PR.pts).sort((a,b) => b[1] - a[1]).filter(x => x[1] > 0)));
       const [cols, rows] = PR_GRID[PR.pares], L = prRoda(PR.cards.length);
       const spinning = Date.now() - PR.spinAt < 3200;
       areaK('pr-' + PR.round + '-' + PR.swapN, `<div class="gtitle"><span class="chip" id="prTurn" style="font-size:28px"></span><span class="tmr" data-end="${PR.end}">${secsLeft(PR.end)}</span></div>
-        <div class="prwrap"><div id="prGrid" class="prroda ${spinning ? 'rolling' : ''}"><div class="eixo"></div>${PR.cards.map((c, i) => `<div class="pc ${PR.swap && PR.swap.includes(i) && Date.now() - PR.swapAt < 3000 ? 'swp' : ''}" data-i="${i}" style="left:${L.pos[i].x.toFixed(2)}%;top:${L.pos[i].y.toFixed(2)}%;width:${L.size.toFixed(2)}%"><div class="in"><div class="bk"><span>${i + 1}</span></div><div class="fr">${faceHtml(c)}<span class="who1"></span></div></div></div>`).join('')}</div>
+        <div class="prwrap"><div id="prGrid" class="prroda ${spinning ? 'rolling' : ''}" style="${corv}"><div class="eixo"></div>${PR.cards.map((c, i) => `<div class="pc ${PR.swap && PR.swap.includes(i) && Date.now() - PR.swapAt < 3000 ? 'swp' : ''}" data-i="${i}" style="left:${L.pos[i].x.toFixed(2)}%;top:${L.pos[i].y.toFixed(2)}%;width:${L.size.toFixed(2)}%"><div class="in"><div class="bk"><span>${i + 1}</span></div><div class="fr">${faceHtml(c)}<span class="who1"></span></div></div></div>`).join('')}</div>
         ${spinning ? `<div class="prbag">🌀 ${esc(PR.spinBy)} usou o PODER! Tudo embaralhado!</div>` : PR.swap && Date.now() - PR.swapAt < 3000 ? '<div class="prbag">BAGUNÇA! Duas cartas trocaram de lugar</div>' : ''}</div>`);
       const tmr = document.querySelector('#gArea .tmr'); if (tmr) tmr.dataset.end = PR.end;
       paint();
@@ -1256,21 +1272,22 @@ function phonePares(A){
   VIEWS.pares = (g, p, me) => {
     const H = host();
     if (g.phase === 'lobby' || g.phase === 'fim') return {html:`${g.phase === 'fim' ? '<h2>Fim de jogo!</h2>' : ''}
+      ${cfg('Tema:', 'tema', g.temas || [], g.tema, H)}
       ${cfg('Modo:', 'modo', [['figuras','🐶 Figuras'],['combina','🔗 Combina'],['bagunca','🌀 Bagunça total']], g.modo, H)}
       ${cfg('Tamanho:', 'pares', [[8,'8 pares'],[10,'10 pares'],[12,'12 pares'],[15,'15 pares']], g.pares, H)}
       ${H ? `<button data-a="start">▶ ${g.phase === 'fim' ? 'Jogar de novo' : 'Começar'}</button>` : waitP(`Aguardando o anfitrião <b>${esc(A.st().host || '')}</b> começar.`)}
       ${g.msg ? `<p class="msg" style="color:var(--yel)">${esc(g.msg)}</p>` : ''}`};
     const minha = g.cur === me;
-    return {key:'pr' + g.round + '-' + g.swapN + '-' + g.cards.length + '-' + g.cols + '-' + (g.spin ? 's' : ''),
+    return {key:'pr' + g.tema + g.round + '-' + g.swapN + '-' + g.cards.length + '-' + g.cols + '-' + (g.spin ? 's' : ''),
       html:`<div class="ghead"><b id="prMsg" style="font-size:20px"></b>${tmr(g.left)}</div><button id="prPow" class="hide" data-a="poder">🌀 Usar poder: girar e embaralhar</button>
-        <div class="prph" style="grid-template-columns:repeat(${g.cols},1fr)">${g.cards.map((_, i) => `<button class="sec" data-a="flip" data-v="${i}" data-pi="${i}">${i + 1}</button>`).join('')}</div>
+        <div class="prph ${g.spin ? 'rolling' : ''}" style="--bk1:${(g.cor || [])[0] || '#0f766e'};--bk2:${(g.cor || [])[1] || '#115e59'}"><div class="eixo"></div>${(() => { const L = prRoda(g.cards.length); return g.cards.map((_, i) => `<button class="sec" data-a="flip" data-v="${i}" data-pi="${i}" style="left:${L.pos[i].x.toFixed(2)}%;top:${L.pos[i].y.toFixed(2)}%;width:${L.size.toFixed(2)}%">${i + 1}</button>`).join(''); })()}</div>
         <p class="msg" id="prPts" style="text-align:center"></p>`,
       upd(){
         const minha = g.cur === me, ups = g.cards.filter(c => c.s === 1).length;
         const m = document.getElementById('prMsg'); if (m) m.innerHTML = minha ? (ups === 1 ? 'Agora a 2ª carta!' : '👉 Sua vez! Escolha 2 cartas') : `Vez de ${esc(g.cur || '')}`;
         document.querySelectorAll('[data-pi]').forEach(b => {
           const c = g.cards[+b.dataset.pi] || {s:0};
-          b.className = 'sec pcb' + (c.s === 3 ? ' gone' : c.s === 2 ? ' ok' : c.s === 1 ? ' up' : '') + (g.swap && g.swap.includes(+b.dataset.pi) ? ' swp' : '') + (g.spin && !c.s ? ' spin' : '');
+          b.className = 'sec pcb' + (c.s === 3 ? ' gone' : c.s === 2 ? ' ok' : c.s === 1 ? ' up' : '') + (g.swap && g.swap.includes(+b.dataset.pi) ? ' swp' : '');
           b.innerHTML = c.s ? face(c.f) : String(+b.dataset.pi + 1);
           b.disabled = !minha || c.s !== 0 || ups >= 2;
         });
