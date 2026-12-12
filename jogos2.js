@@ -9,7 +9,8 @@ const jogos = [
   {id:'escolha', nome:'Escolha Impossível', ico:'⚖️', cor:'#c2410c', desc:'Dilemas: e você, prefere qual?'},
   {id:'quemgrupo', nome:'Quem do Grupo?', ico:'👉', cor:'#0e7490', desc:'Votem em quem mais combina'},
   {id:'memoria', nome:'Memória Coletiva', ico:'🧠', cor:'#4338ca', desc:'Memorize a TV e responda rápido'},
-  {id:'reflexo', nome:'Reflexo Rápido', ico:'⚡', cor:'#15803d', desc:'Aperte na hora certa!'}
+  {id:'reflexo', nome:'Reflexo Rápido', ico:'⚡', cor:'#15803d', desc:'Aperte na hora certa!'},
+  {id:'movimento', nome:'Mão Firme', ico:'📱', cor:'#be185d', desc:'O celular vira controle: incline, equilibre e chacoalhe'}
 ];
 const BF = 'font-family="Baloo 2,Arial,sans-serif" font-weight="900"';
 const art = {
@@ -17,9 +18,10 @@ const art = {
   escolha:`<svg viewBox="0 0 120 100"><path d="M60 14v72M36 86h48" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 30h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 30l-12 26h24zM102 30l-12 26h24z" fill="none" stroke="#fde68a" stroke-width="3"/><path d="M6 56a12 7 0 0 0 24 0z" fill="#fb923c"/><path d="M90 56a12 7 0 0 0 24 0z" fill="#a78bfa"/><circle cx="60" cy="14" r="6" fill="#fde68a"/><text x="18" y="52" text-anchor="middle" font-size="14" fill="#fff" ${BF}>A</text><text x="102" y="52" text-anchor="middle" font-size="14" fill="#fff" ${BF}>B</text></svg>`,
   quemgrupo:`<svg viewBox="0 0 120 100"><g fill="#fff" opacity=".9"><circle cx="24" cy="40" r="11"/><path d="M8 84c0-17 7-26 16-26s16 9 16 26z"/><circle cx="96" cy="40" r="11"/><path d="M80 84c0-17 7-26 16-26s16 9 16 26z"/></g><circle cx="60" cy="34" r="14" fill="#fde68a"/><path d="M38 88c0-21 10-32 22-32s22 11 22 32z" fill="#fde68a"/><path d="M60 6l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#facc15"/><path d="M20 22l14 8M100 22l-14 8" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/></svg>`,
   memoria:`<svg viewBox="0 0 120 100"><path d="M60 14c-14-8-34 0-34 16-12 4-14 22-4 30 0 14 16 22 28 16 4 6 16 6 20 0 12 6 28-2 28-16 10-8 8-26-4-30 0-16-20-24-34-16z" fill="#c4b5fd"/><path d="M60 16v66M44 30c6 2 8 8 6 14M76 30c-6 2-8 8-6 14M38 56c6-2 12 0 14 6M82 56c-6-2-12 0-14 6" stroke="#6d28d9" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="6" y="80" width="16" height="16" rx="3" fill="#ef4444"/><rect x="26" y="80" width="16" height="16" rx="3" fill="#3b82f6"/><rect x="78" y="80" width="16" height="16" rx="3" fill="#22c55e"/><rect x="98" y="80" width="16" height="16" rx="3" fill="#facc15"/></svg>`,
+  movimento:`<svg viewBox="0 0 120 100"><rect x="10" y="70" width="100" height="10" rx="5" fill="#fde68a"/><rect x="40" y="14" width="40" height="58" rx="7" fill="#1f2937" stroke="#fff" stroke-width="3"/><circle cx="60" cy="43" r="14" fill="none" stroke="#f9a8d4" stroke-width="3"/><circle cx="63" cy="41" r="6" fill="#86efac"/><path d="M20 40q-6 10 0 20M100 40q6 10 0 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
   reflexo:`<svg viewBox="0 0 120 100"><circle cx="60" cy="52" r="38" fill="#14532d" stroke="#fff" stroke-width="4"/><circle cx="60" cy="52" r="28" fill="#22c55e"/><path d="M66 22L46 56h14l-6 26 22-36H62z" fill="#fde047" stroke="#713f12" stroke-width="2" stroke-linejoin="round"/></svg>`
 };
-const mus = {quemsou:'mystery', escolha:'arcade', quemgrupo:'arcade', memoria:'chill', reflexo:'tense'};
+const mus = {quemsou:'mystery', escolha:'arcade', quemgrupo:'arcade', memoria:'chill', reflexo:'tense', movimento:'arcade'};
 
 /* ---------- ícones e formas (desenhos próprios: a TV mostra emoji em branco) ---------- */
 const IC = {
@@ -63,6 +65,30 @@ const css = `
 .play[data-g=quemgrupo]{background:radial-gradient(circle at 50% 40%,#155e75,#082f49 70%)}
 .play[data-g=memoria]{background:radial-gradient(#ffffff10 1.5px,transparent 2px) 0 0/26px 26px,radial-gradient(ellipse at 50% 0,#4338ca,#1e1b4b 70%)}
 .play[data-g=reflexo]{background:#111827}
+.play[data-g=movimento]{background:radial-gradient(circle at 50% 120%,#be185d88,transparent 60%),repeating-linear-gradient(0deg,#ffffff06 0 2px,transparent 2px 40px),repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 40px),#1a0b24}
+.mvico{width:min(22vh,200px);height:min(18vh,165px)}.mvico svg{width:100%;height:100%}
+.mvico.go{width:min(26vh,240px);height:min(21vh,200px)}
+.mvico.go.chacoalhar svg{animation:mvShake .18s linear infinite}.mvico.go.girar svg{animation:mvSpin 4s linear infinite}
+.mvico.go.bandeja svg,.mvico.go.estatua svg{animation:mvBob 2.4s ease-in-out infinite}
+@keyframes mvShake{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
+@keyframes mvSpin{to{transform:rotate(360deg)}}@keyframes mvBob{50%{transform:translateY(-6px)}}
+.mvalvo{font-family:"Baloo 2",system-ui,sans-serif;font-size:72px;color:var(--yel);line-height:1}
+.mvgo{display:flex;align-items:center;justify-content:center;gap:40px;flex:1;min-height:0}
+.mvarrow{display:flex;flex-direction:column;align-items:center;gap:6px}.mvarrow svg{width:min(26vh,230px);height:min(26vh,230px);transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}.mvarrow b{font-size:40px;color:var(--yel);font-family:"Baloo 2",system-ui,sans-serif}
+.mvcards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.mvc{width:200px;border-radius:18px;background:#ffffff12;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;border:3px solid #22c55e66;transition:border-color .2s,background .2s,opacity .3s}
+.mvc .av{width:64px;height:64px;font-size:36px}.mvc .nm{font-weight:900;font-size:20px}
+.mvc .bg{width:100%;height:12px;border-radius:6px;background:#ffffff1a;overflow:hidden}.mvc .bg i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a3e635);transition:width .25s}
+.mvc .row2{display:flex;justify-content:space-between;width:100%;font-size:16px;font-weight:800}.mvc .num{color:var(--yel)}
+.mvc.warn{border-color:#f59e0b;background:#f59e0b22}.mvc.out{border-color:#ef4444;opacity:.45;filter:grayscale(.7)}
+.mvph{display:flex;flex-direction:column;align-items:center;gap:8px}
+.lvl{position:relative;width:min(62vw,240px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1e293b,#0f172a);border:4px solid #ffffff33;overflow:hidden}
+.lvl .ring{position:absolute;inset:36%;border:3px dashed #86efac;border-radius:50%}
+.lvl .cross{position:absolute;inset:0;background:linear-gradient(#ffffff22,#ffffff22) center/2px 100% no-repeat,linear-gradient(#ffffff22,#ffffff22) center/100% 2px no-repeat}
+.lvl .bub{position:absolute;left:38%;top:38%;width:24%;height:24%;border-radius:50%;background:#86efac;box-shadow:0 0 20px #86efac;transition:left .08s linear,top .08s linear}
+.lvl .bub.no{background:#fbbf24;box-shadow:0 0 20px #fbbf24}.lvl .bub.out{background:#ef4444;box-shadow:0 0 20px #ef4444}
+.mvbig{font-family:"Baloo 2",system-ui,sans-serif;font-size:54px;line-height:1;text-align:center}
+#mvPerm{font-size:22px;min-height:70px}
 .qsbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .qsb{border-radius:22px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;min-height:200px}
 .qsb b{font-family:"Baloo 2",system-ui,sans-serif;font-size:90px;line-height:1}
@@ -723,5 +749,277 @@ function phone(A){
   };
 }
 
-return {jogos, art, mus, css, tv, phone};
+/* ======================================================================
+   MÃO FIRME — jogo de movimento com os sensores do celular
+   ====================================================================== */
+const MV_TIPOS = {
+  bandeja:   {nome:'Bandeja',        txt:'Segure o celular DEITADO, reto como uma bandeja. Não deixe o copo cair!', resist:true},
+  angulo:    {nome:'Ângulo certo',   txt:'Incline o celular até o ângulo da TV e segure firme.'},
+  estatua:   {nome:'Estátua',        txt:'Fique PARADO como uma estátua. Qualquer tremida conta!', resist:true},
+  girar:     {nome:'Gira devagar',   txt:'Deite o celular na mão e gire devagar, como um prato, sem parar.'},
+  seta:      {nome:'Siga a seta',    txt:'Incline o celular para o lado que a seta mostrar.'},
+  chacoalhar:{nome:'Chacoalha!',     txt:'Chacoalhe o celular o máximo que conseguir. Segure FIRME com a mão inteira!'}
+};
+const MV_TOL = {leve:1.5, normal:1, exigente:0.65};
+const MV_TOLNOME = {leve:'Leve', normal:'Normal', exigente:'Exigente'};
+const MV_DIRS = ['esq','dir','cima','baixo'];
+const MV_ICO = {
+  bandeja:'<svg viewBox="0 0 120 100"><rect x="14" y="66" width="92" height="10" rx="5" fill="#fde68a"/><path d="M48 30h24l-4 36H52z" fill="#7dd3fc" stroke="#fff" stroke-width="3"/><path d="M50 42h20" stroke="#fff" stroke-width="2"/><path d="M8 88h104" stroke="#fff6" stroke-width="3" stroke-dasharray="6 6"/></svg>',
+  angulo:'<svg viewBox="0 0 120 100"><path d="M20 84h88" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="22" y="20" width="16" height="66" rx="4" fill="#a78bfa" transform="rotate(45 30 84)"/><path d="M70 84a40 40 0 0 0-11.7-28.3" stroke="#ffd23f" stroke-width="4" fill="none"/><text x="82" y="66" font-size="20" fill="#ffd23f" font-family="Arial" font-weight="900">45°</text></svg>',
+  estatua:'<svg viewBox="0 0 120 100"><circle cx="60" cy="22" r="12" fill="#e5e7eb"/><path d="M42 92l6-42h24l6 42z" fill="#e5e7eb"/><path d="M48 52l-16 16M72 52l16 16" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/><rect x="34" y="90" width="52" height="8" fill="#9ca3af"/></svg>',
+  girar:'<svg viewBox="0 0 120 100"><ellipse cx="60" cy="56" rx="40" ry="16" fill="none" stroke="#fff" stroke-width="4"/><path d="M96 46l6 12-13 1" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="50" y="34" width="20" height="36" rx="4" fill="#34d399" transform="rotate(-20 60 52)"/></svg>',
+  seta:'<svg viewBox="0 0 120 100"><path d="M60 10l34 36H72v44H48V46H26z" fill="#ffd23f"/></svg>',
+  chacoalhar:'<svg viewBox="0 0 120 100"><rect x="46" y="18" width="28" height="56" rx="6" fill="#fb7185" transform="rotate(-12 60 46)"/><path d="M24 30q-8 16 0 32M14 24q-12 22 0 44M96 30q8 16 0 32M106 24q12 22 0 44" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
+};
+const MV_ARROW = {esq:'rotate(-90deg)', dir:'rotate(90deg)', cima:'none', baixo:'rotate(180deg)'};
+const MV_DIRNOME = {esq:'ESQUERDA', dir:'DIREITA', cima:'FRENTE', baixo:'TRÁS'};
+const mvArrowAt = (setas, el) => { let d = setas[0].d; for (const s of setas) if (el >= s.at) d = s.d; return d; };
+
+function tvMov(A){
+  const {GM, sync, area, areaK, side, titleRow, av, chip, md, P, addPts, addRound, sfx, podiumHtml, isHost, host} = A;
+  const MV = {phase:'lobby', rodadas:8, tol:'normal', tipo:'mix', seq:[], r:0, rid:'', cur:null, end:0, live:{}, ready:{}, pts:{}, res:null, round:0, msg:''};
+  const placar = () => Object.entries(MV.pts).sort((a,b) => b[1] - a[1]);
+  function mkCur(tipo, r){
+    const f = Math.max(0.6, 1 - 0.05*r) * MV_TOL[MV.tol], dur = tipo === 'chacoalhar' ? 8 : Math.max(8, 15 - r);
+    const c = {tipo, dur};
+    if (tipo === 'bandeja') { c.tol = +(9*f).toFixed(1); c.grace = +(1.1*Math.min(1.4, f)).toFixed(2); }
+    if (tipo === 'estatua') { c.tol = +(22*f).toFixed(1); c.grace = +(1.0*Math.min(1.4, f)).toFixed(2); }
+    if (tipo === 'angulo') { c.alvo = pick([25, 30, 40, 45, 50, 60]); c.tol = +(8*f).toFixed(1); }
+    if (tipo === 'girar') { c.alvo = pick([40, 60, 80]); c.tol = +Math.min(0.75, 0.45*f).toFixed(2); }
+    if (tipo === 'seta') { c.tol = 14; const setas = []; let t = 0, last = ''; const passo = Math.max(1.1, 2.2 - 0.12*r);
+      while (t < dur) { const d = pick(MV_DIRS.filter(x => x !== last)); setas.push({d, at:+t.toFixed(2)}); last = d; t += passo + Math.random()*0.5; } c.setas = setas; }
+    if (tipo === 'chacoalhar') c.tol = 13;
+    return c;
+  }
+  function mvRound(){
+    const tipo = MV.seq[MV.r]; MV.cur = mkCur(tipo, MV.r); MV.rid = MV.round + '-' + MV.r + '-' + Date.now().toString(36);
+    MV.live = {}; MV.res = null; MV.phase = 'prep'; MV.end = Date.now() + 5000; sfx('whoosh'); sync();
+  }
+  function mvGo(){ MV.phase = 'go'; MV.goAt = Date.now(); MV.end = MV.goAt + MV.cur.dur*1000; sfx('bell'); sync(); }
+  function mvJudge(){
+    const ps = P(), c = MV.cur, max = c.tipo === 'chacoalhar' ? Math.max(1, ...ps.map(n => (MV.live[n] || {}).n || 0)) : 0;
+    const rows = ps.map(n => { const l = MV.live[n]; let p = l ? (c.tipo === 'chacoalhar' ? Math.round(100*(l.n || 0)/max) : Math.max(0, Math.min(100, l.p || 0))) : 0;
+      return {n, p, out: !!(l && l.out), n2: l ? l.n || 0 : 0, sem: !l}; }).sort((a,b) => b.p - a.p);
+    rows.forEach(r => MV.pts[r.n] = (MV.pts[r.n] || 0) + r.p);
+    MV.res = rows; MV.phase = 'res'; MV.end = Date.now() + 6000; sfx(rows.some(r => r.p > 0) ? 'good' : 'bad'); sync();
+  }
+  function mvNext(){
+    MV.r++;
+    if (MV.r < MV.seq.length) return mvRound();
+    MV.phase = 'fim'; MV.round++; Object.entries(MV.pts).forEach(([n,p]) => addPts('movimento', n, p)); addRound('movimento', Object.keys(MV.pts)); sync();
+  }
+  const liveCard = (n) => { const l = MV.live[n] || {}, c = MV.cur || {};
+    const st = !l.t ? '<span class="mut">aguardando sensor…</span>' : l.out ? '❌ caiu!' : c.tipo === 'chacoalhar' ? `${l.n || 0} chacoalhadas` : l.ok ? '✅ firme' : '⚠️ fora';
+    return {cls: l.out ? 'out' : l.t && !l.ok && c.tipo !== 'chacoalhar' ? 'warn' : '', st, p: c.tipo === 'chacoalhar' ? null : (l.p || 0)}; };
+  function paintCard(n){
+    const el = [...document.querySelectorAll('#gArea .mvc')].find(x => x.dataset.n === n); if (!el) return;
+    const k = liveCard(n); el.className = 'mvc ' + k.cls; el.querySelector('.st').innerHTML = k.st;
+    const bar = el.querySelector('.bg i'); if (bar) bar.style.width = (k.p == null ? Math.min(100, 4*((MV.live[n] || {}).n || 0)) : k.p) + '%';
+    const num = el.querySelector('.num'); if (num) num.textContent = k.p == null ? ((MV.live[n] || {}).n || 0) : k.p;
+  }
+  GM.movimento = {
+    pub: () => ({phase:MV.phase, rodadas:MV.rodadas, tol:MV.tol, tipo:MV.tipo, r:MV.r, n:MV.seq.length, rid:MV.rid, cur:MV.cur, left:secsLeft(MV.end),
+      ready:Object.keys(MV.ready).filter(n => MV.ready[n]), res:MV.res, pts:MV.pts, msg:MV.msg, round:MV.round}),
+    act(a, v, n){
+      if (a === 'ready') { const b = !!v; if (MV.ready[n] !== b) { MV.ready[n] = b; if (MV.phase === 'lobby' || MV.phase === 'fim') sync(); } return; }
+      if (a === 's') { if (MV.phase !== 'go' || !v || v.rid !== MV.rid) return;
+        MV.live[n] = {p: +v.p || 0, ok: !!v.ok, out: !!v.out, n: +v.n || 0, t: Date.now()}; paintCard(n); return; }
+      if (MV.phase !== 'lobby' && MV.phase !== 'fim') return;
+      if (!isHost(n)) return;
+      if (a === 'rodadas') { if (![5,8,10].includes(+v)) return; MV.rodadas = +v; }
+      else if (a === 'tol') { if (!MV_TOL[v]) return; MV.tol = v; }
+      else if (a === 'tipo') { if (v !== 'mix' && !MV_TIPOS[v]) return; MV.tipo = v; }
+      else if (a === 'start') {
+        const ps = P(); if (!ps.length) { MV.msg = 'Conectem os celulares.'; sync(); return; }
+        const tipos = Object.keys(MV_TIPOS), seq = [];
+        if (MV.tipo === 'mix') { let bag = []; for (let i = 0; i < MV.rodadas; i++) { if (!bag.length) bag = shuffle(tipos); seq.push(bag.pop()); } }
+        else for (let i = 0; i < MV.rodadas; i++) seq.push(MV.tipo);
+        Object.assign(MV, {seq, r:0, pts:{}, msg:''}); ps.forEach(x => MV.pts[x] = 0); mvRound(); return;
+      } else return;
+      sync();
+    },
+    tick(now){
+      if (MV.phase === 'prep' && now > MV.end) mvGo();
+      else if (MV.phase === 'go') {
+        if (MV.cur.tipo === 'seta') { const d = mvArrowAt(MV.cur.setas, (now - MV.goAt)/1000), el = document.getElementById('mvArrow');
+          if (el && el.dataset.d !== d) { el.dataset.d = d; el.style.transform = MV_ARROW[d]; const t = document.getElementById('mvDir'); if (t) t.textContent = MV_DIRNOME[d]; sfx('click'); } }
+        if (now > MV.end + 800) mvJudge();
+      }
+      else if (MV.phase === 'res' && now > MV.end) mvNext();
+    },
+    leave(){ if (MV.phase !== 'lobby' && MV.phase !== 'fim') MV.phase = 'lobby'; },
+    render(){
+      side(`<h2>Placar</h2><ul class="q">${placar().map(([n,p]) => `<li>${av(n)}<div><div class="t">${esc(n)}</div></div><span class="pts">${p}</span></li>`).join('') || '<li class="mut">—</li>'}</ul>`);
+      if (MV.phase === 'lobby') {
+        const ps = P();
+        return area(`${titleRow('Mão Firme')}<div class="center" style="flex-direction:column;gap:20px;text-align:center">
+          <p class="hint">Use o celular como controle: segure reto, incline, fique parado, gire e chacoalhe.<br>Quanto mais preciso e firme, mais pontos. A cada rodada o tempo e a tolerância apertam.</p>
+          <div class="qgp">${ps.map(n => `<div class="pp ${MV.ready[n] ? 'v' : ''}">${av(n)}${esc(n)}<small class="mut" style="font-size:16px">${MV.ready[n] ? 'sensores ok' : 'ative os sensores'}</small></div>`).join('')}</div>
+          <div class="bigname" style="font-size:26px">${MV.rodadas} rodadas · tolerância ${MV_TOLNOME[MV.tol]} · ${MV.tipo === 'mix' ? 'desafios misturados' : MV_TIPOS[MV.tipo].nome}</div>
+          <p class="hint" style="font-size:18px">Anfitrião: <b style="color:#fff">${esc(host() || '—')}</b> · a partida começa pelo celular · segurem o celular com firmeza!</p>
+          <p class="hint" style="color:var(--yel)">${esc(MV.msg)}</p></div>`);
+      }
+      if (MV.phase === 'fim') return areaK('mv-fim-' + MV.round, podiumHtml('Mão Firme', placar().filter(x => x[1] > 0)));
+      const c = MV.cur, T = MV_TIPOS[c.tipo];
+      const alvo = c.tipo === 'angulo' ? `<div class="mvalvo">${c.alvo}°</div>` : c.tipo === 'girar' ? `<div class="mvalvo" style="font-size:44px">ritmo ${c.alvo < 50 ? 'lento' : c.alvo < 70 ? 'médio' : 'rápido'}</div>` : '';
+      if (MV.phase === 'prep') return areaK('mv-prep-' + MV.rid, `<div class="center" style="flex-direction:column;gap:16px;text-align:center">
+          <div class="hint">Rodada ${MV.r + 1} de ${MV.seq.length}</div><div class="mvico">${MV_ICO[c.tipo]}</div>
+          <div class="big" style="font-size:min(11vh,90px)">${T.nome}</div><p class="hint" style="font-size:26px;max-width:900px">${T.txt}</p>${alvo}
+          <div class="big" data-end="${MV.end}">${secsLeft(MV.end)}</div></div>`);
+      if (MV.phase === 'res') return area(`${titleRow('Resultado: ' + T.nome)}<div class="center"><div class="rfres">${MV.res.map((r,i) => `<div class="rw">${r.p > 0 ? md(i) : '<span></span>'}${av(r.n)}<span>${esc(r.n)}</span><span class="ms ${r.out ? 'bad' : 'ok'}">${r.sem ? 'sem sensor' : c.tipo === 'chacoalhar' ? r.n2 + ' chacoalhadas' : r.out ? 'caiu' : r.p + '% de precisão'}</span><b style="color:var(--yel)">+${r.p}</b></div>`).join('')}</div></div>`);
+      // rodada valendo
+      const center = c.tipo === 'seta' ? `<div class="mvarrow"><svg id="mvArrow" data-d="" viewBox="0 0 100 100" style="transform:${MV_ARROW[c.setas[0].d]}"><path d="M50 6l38 40H64v48H36V46H12z" fill="#ffd23f"/></svg><b id="mvDir">${MV_DIRNOME[c.setas[0].d]}</b></div>`
+        : `<div class="mvico go ${c.tipo}">${MV_ICO[c.tipo]}</div>${alvo}`;
+      areaK('mv-go-' + MV.rid, `<div class="gtitle"><h2>${T.nome}</h2><span class="tmr" data-end="${MV.end}">${secsLeft(MV.end)}</span></div>
+        <div class="mvgo">${center}</div>
+        <div class="mvcards">${P().map(n => { const k = liveCard(n); return `<div class="mvc ${k.cls}" data-n="${esc(n)}">${av(n)}<div class="nm">${esc(n)}</div><div class="bg"><i style="width:0%"></i></div><div class="row2"><span class="st">${k.st}</span><b class="num">0</b></div></div>`; }).join('')}</div>`);
+      P().forEach(paintCard);
+    }
+  };
+}
+
+function phoneMov(A){
+  const {VIEWS, txIn, chip, tmr, waitP} = A;
+  const $ = s => document.querySelector(s);
+  const host = () => A.st().livre !== false || A.st().host === A.me();
+  const cfg = (label, a, list, cur, isH) => `<p class="msg">${label}</p><div class="row">${list.map(([v,t]) => `<button class="sec ${String(cur) === String(v) ? 'sel' : ''}" ${isH ? `data-a="${a}" data-v="${esc(v)}"` : 'disabled'} style="flex:1 1 28%">${t}</button>`).join('')}</div>`;
+
+  /* ---- sensores ---- */
+  const SN = {on:false, b:0, g:0, a:null, last:0, lastM:0, rr:null, acc:null, accG:null, perm:false, prevA:null, prevAT:0, spin:0, prevO:null, oRate:0};
+  const needPerm = () => typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
+  function snStart(){
+    if (SN.on) return; SN.on = true;
+    window.addEventListener('deviceorientation', e => {
+      if (e.beta == null && e.gamma == null) return;
+      const now = performance.now();
+      if (SN.prevO) { const dt = (now - SN.prevO.t)/1000; if (dt > 0.01) { const dd = Math.hypot((e.beta||0) - SN.prevO.b, (e.gamma||0) - SN.prevO.g); SN.oRate = SN.oRate*0.6 + 0.4*dd/dt; } }
+      SN.prevO = {b:e.beta||0, g:e.gamma||0, t:now};
+      if (e.alpha != null) { if (SN.prevA != null) { const dt = (now - SN.prevAT)/1000; let da = e.alpha - SN.prevA; if (da > 180) da -= 360; if (da < -180) da += 360; if (dt > 0.01) SN.spin = SN.spin*0.7 + 0.3*Math.abs(da/dt); } SN.prevA = e.alpha; SN.prevAT = now; }
+      SN.b = e.beta || 0; SN.g = e.gamma || 0; SN.a = e.alpha; SN.last = Date.now();
+    });
+    window.addEventListener('devicemotion', e => { SN.rr = e.rotationRate; SN.acc = e.acceleration; SN.accG = e.accelerationIncludingGravity; SN.lastM = Date.now(); });
+  }
+  async function snAsk(){
+    try {
+      if (needPerm()) {
+        const r = await DeviceOrientationEvent.requestPermission();
+        if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') { try { await DeviceMotionEvent.requestPermission(); } catch(e){} }
+        if (r !== 'granted') return false;
+      }
+      SN.perm = true; snStart(); return true;
+    } catch(e) { return false; }
+  }
+  const snOk = () => Date.now() - SN.last < 1500 || Date.now() - SN.lastM < 1500;
+  const rad = Math.PI/180;
+  // inclinação em relação ao celular deitado (0° = reto, 90° = em pé)
+  function tilt(){
+    if (Date.now() - SN.last < 1500) return Math.acos(Math.max(-1, Math.min(1, Math.cos(SN.b*rad) * Math.cos(SN.g*rad)))) / rad;
+    const g = SN.accG; if (g && g.z != null) { const m = Math.hypot(g.x||0, g.y||0, g.z||0) || 1; return Math.acos(Math.min(1, Math.abs(g.z)/m)) / rad; }
+    return 0;
+  }
+  const rate = () => { const r = SN.rr; return r && (r.alpha != null || r.beta != null) && Date.now() - SN.lastM < 500 ? Math.hypot(r.alpha||0, r.beta||0, r.gamma||0) : SN.oRate; };
+  const spin = () => { const r = SN.rr; return r && r.alpha != null && Date.now() - SN.lastM < 500 ? Math.abs(r.alpha) : SN.spin; };
+  function shakeMag(){
+    if (SN.acc && SN.acc.x != null) return Math.hypot(SN.acc.x||0, SN.acc.y||0, SN.acc.z||0);
+    if (SN.accG && SN.accG.x != null) return Math.abs(Math.hypot(SN.accG.x||0, SN.accG.y||0, SN.accG.z||0) - 9.81);
+    return 0;
+  }
+  const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch(e){} };
+
+  /* ---- motor da rodada (roda no celular e manda um resumo para a TV) ---- */
+  let EN = null, LB = null, readySent = null;
+  function enStop(){ if (EN) { clearInterval(EN.iv); EN = null; } }
+  function enStart(g){
+    enStop();
+    const c = g.cur, countFrom = {angulo:1.5, estatua:0.6, girar:1.2}[c.tipo] || 0;
+    EN = {rid:g.rid, c, t0:Date.now(), countFrom, total:Math.max(1, (c.dur - countFrom)/0.05), samples:0, inS:0, out:false, outSince:0, n:0, lastPeak:0, lastSend:0, wasOk:true, lastVib:0, dirAt:0, dir:null, done:false};
+    EN.iv = setInterval(enTick, 50);
+  }
+  function enTick(){
+    const e = EN; if (!e) return;
+    if (A.st().mode !== 'movimento' || !A.st().g || A.st().g.rid !== e.rid) { enStop(); return; }
+    const c = e.c, now = Date.now(), el = (now - e.t0)/1000;
+    if (el > c.dur) { if (!e.done) { e.done = true; send(true); } return; }
+    let ok = true, count = el >= e.countFrom, val = 0;
+    if (c.tipo === 'bandeja') { val = tilt(); ok = val <= c.tol; }
+    else if (c.tipo === 'angulo') { val = tilt(); ok = Math.abs(val - c.alvo) <= c.tol; }
+    else if (c.tipo === 'estatua') { val = rate(); ok = val <= c.tol; }
+    else if (c.tipo === 'girar') { val = spin(); ok = val >= c.alvo*(1 - c.tol) && val <= c.alvo*(1 + c.tol); }
+    else if (c.tipo === 'seta') {
+      const d = mvArrowAt(c.setas, el); if (d !== e.dir) { e.dir = d; e.dirAt = el; vib(30); }
+      const T = c.tol; ok = (d === 'esq' && SN.g < -T) || (d === 'dir' && SN.g > T) || (d === 'cima' && SN.b < -T) || (d === 'baixo' && SN.b > T);
+      if (el - e.dirAt < 0.7) count = false;
+    }
+    else if (c.tipo === 'chacoalhar') { const m = shakeMag(); if (m > c.tol && now - e.lastPeak > 140) { e.n++; e.lastPeak = now; } }
+    if (!snOk()) { ok = false; }
+    const resist = MV_TIPOS[c.tipo].resist;
+    if (!e.out && count) {
+      if (resist && !ok) { if (!e.outSince) e.outSince = now; if (now - e.outSince > c.grace*1000) { e.out = true; vib([80, 60, 160]); } }
+      else e.outSince = 0;
+      if (!e.out) { e.samples++; if (ok) e.inS++; }
+    }
+    if (count && ok !== e.wasOk) { if (!ok && now - e.lastVib > 400 && c.tipo !== 'chacoalhar') { vib(40); e.lastVib = now; } e.wasOk = ok; }
+    e.ok = ok; e.val = val;
+    paint(el);
+    if (now - e.lastSend > 250) send(false);
+  }
+  const pts = () => { const e = EN, c = e.c; if (c.tipo === 'chacoalhar') return e.n;
+    return Math.round(100 * (MV_TIPOS[c.tipo].resist ? e.inS / e.total : e.inS / Math.max(1, e.samples))); };
+  function send(fin){ const e = EN; if (!e) return; e.lastSend = Date.now(); txIn('s', {rid:e.rid, p:Math.min(100, pts()), ok:!!e.ok, out:e.out, n:e.n, fin:!!fin}); }
+  function bubble(x, y, ok, out){
+    const b = $('#mvBub'); if (!b) return;
+    const k = v => Math.max(-38, Math.min(38, v/40*38));   // 40° de inclinação = bolinha na borda
+    b.style.left = (38 + k(x)) + '%'; b.style.top = (38 + k(y)) + '%';
+    b.className = 'bub ' + (out ? 'out' : ok ? 'ok' : 'no');
+  }
+  function paint(el){
+    const e = EN, c = e.c, big = $('#mvBig'), sub = $('#mvSub'); if (!big) return;
+    const left = Math.max(0, Math.ceil(c.dur - el));
+    if (e.out) { big.textContent = 'Caiu! 😵'; sub.textContent = 'Espere a próxima rodada.'; bubble(0, 0, false, true); return; }
+    if (c.tipo === 'chacoalhar') { big.textContent = e.n; sub.textContent = `chacoalhadas · ${left}s`; bubble((Math.random()-0.5)*40*(shakeMag() > 4), (Math.random()-0.5)*40*(shakeMag() > 4), true); return; }
+    if (c.tipo === 'seta') { big.innerHTML = `<span class="parr" style="display:inline-block;transform:${MV_ARROW[e.dir]}">⬆</span>`; sub.textContent = e.ok ? 'Isso!' : 'Incline para ' + MV_DIRNOME[e.dir].toLowerCase(); }
+    else if (c.tipo === 'angulo') { big.textContent = Math.round(e.val) + '°'; sub.textContent = `alvo ${c.alvo}° · ${e.ok ? 'segura aí!' : e.val < c.alvo ? 'incline mais' : 'volte um pouco'}`; }
+    else if (c.tipo === 'girar') { big.textContent = Math.round(e.val) + '°/s'; sub.textContent = e.ok ? 'ritmo certo!' : e.val < c.alvo ? 'gire mais rápido' : 'mais devagar'; }
+    else if (c.tipo === 'estatua') { big.textContent = e.ok ? 'Parado!' : 'Mexeu!'; sub.textContent = `${pts()}% · ${left}s`; }
+    else { big.textContent = e.ok ? 'Reto!' : 'Tortinho!'; sub.textContent = `${Math.round(e.val)}° de inclinação · ${left}s`; }
+    bubble(SN.g, SN.b, e.ok);
+  }
+  /* ---- teste dos sensores na sala de espera ---- */
+  function lobbyLoop(){
+    clearInterval(LB);
+    LB = setInterval(() => {
+      const g = A.st().g; if (A.st().mode !== 'movimento' || !g || (g.phase !== 'lobby' && g.phase !== 'fim' && g.phase !== 'prep')) { clearInterval(LB); LB = null; return; }
+      const ok = snOk(), s = $('#mvSt'), pb = $('#mvPerm'); if (pb && ok && !pb.disabled) pb.remove();
+      if (s) s.innerHTML = ok ? '✅ Sensores funcionando. Incline o celular para testar.' : $('#mvPerm') ? 'Toque em "Ativar sensores".' : '⏳ Procurando os sensores do celular…';
+      bubble(SN.g, SN.b, tilt() < 8);
+      const v = ok ? 1 : 0; if (readySent !== v || Math.random() < 0.02) { readySent = v; txIn('ready', !!ok); }
+    }, 120);
+  }
+  const lvl = () => `<div class="lvl"><i class="ring"></i><i class="cross"></i><b class="bub" id="mvBub"></b></div>`;
+
+  VIEWS.movimento = (g, p, me) => {
+    snStart();   // no Android os sensores já funcionam direto; no iPhone só depois do toque em "Ativar sensores"
+    const H = host();
+    const permBtn = needPerm() && !SN.perm && !snOk() ? '<button id="mvPerm">📱 Ativar sensores</button>' : '';
+    const bindLobby = () => { const b = $('#mvPerm'); if (b) b.onclick = async () => { const ok = await snAsk(); b.textContent = ok ? '✅ Sensores ativados' : '⚠ Permissão negada. Recarregue a página e permita.'; if (ok) b.disabled = true; }; lobbyLoop(); };
+    if (g.phase === 'lobby' || g.phase === 'fim') return {key:'mvl-' + g.phase + g.round + H + g.rodadas + g.tol + g.tipo, html:`${g.phase === 'fim' ? '<h2>Fim de jogo!</h2>' : ''}
+      ${permBtn}<div class="mvph">${lvl()}<p class="msg" id="mvSt" style="text-align:center"></p></div>
+      <p class="msg">💡 Trave a rotação da tela do celular e segure com a mão inteira.</p>
+      ${cfg('Rodadas:', 'rodadas', [[5,'5'],[8,'8'],[10,'10']], g.rodadas, H)}
+      ${cfg('Tolerância (tremidas):', 'tol', [['leve','Leve'],['normal','Normal'],['exigente','Exigente']], g.tol, H)}
+      ${cfg('Desafios:', 'tipo', [['mix','Misturados'], ...Object.entries(MV_TIPOS).map(([k,t]) => [k, t.nome])], g.tipo, H)}
+      ${H ? `<button data-a="start">▶ ${g.phase === 'fim' ? 'Jogar de novo' : 'Começar'}</button>` : waitP(`Aguardando o anfitrião <b>${esc(A.st().host || '')}</b> começar.`)}
+      ${g.msg ? `<p class="msg" style="color:var(--yel)">${esc(g.msg)}</p>` : ''}`, bind: bindLobby};
+    const c = g.cur, T = MV_TIPOS[c.tipo];
+    if (g.phase === 'prep') return {key:'mvp-' + g.rid, html:`${permBtn}<div class="pbig" style="font-size:30px">${T.nome}</div><p class="msg" style="text-align:center;font-size:17px">${T.txt}</p>
+      ${c.tipo === 'angulo' ? `<div class="pbig">Alvo: ${c.alvo}°</div>` : ''}<div class="mvph">${lvl()}<p class="msg" id="mvSt" style="text-align:center"></p></div>${tmr(g.left)}`, bind: bindLobby};
+    if (g.phase === 'go') return {key:'mvg-' + g.rid, html:`<div class="pbig" style="font-size:24px">${T.nome}</div><div class="mvph">${lvl()}<div class="mvbig" id="mvBig">…</div><p class="msg" id="mvSub" style="text-align:center"></p></div>`,
+      bind(){ if (!EN || EN.rid !== g.rid) enStart(g); }};
+    if (g.phase === 'res') { const r = (g.res || []).find(x => x.n === me), i = (g.res || []).findIndex(x => x.n === me);
+      return {key:'mvr-' + g.rid, html:`<div class="pbig">${!r ? '—' : r.sem ? 'Sem sinal do sensor' : `+${r.p} pontos`}</div>${r && !r.sem ? waitP(`${i + 1}º nesta rodada${r.out ? ' (caiu!)' : ''}`) : ''}<p class="msg" style="text-align:center">Total: <b>${(g.pts || {})[me] || 0}</b></p>`}; }
+    return {html: waitP('Aguarde…')};
+  };
+}
+
+return {jogos, art, mus, css, tv: A => { tv(A); tvMov(A); }, phone: A => { phone(A); phoneMov(A); }};
 })();

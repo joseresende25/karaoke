@@ -115,6 +115,7 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 .strip .q .av,.strip .chip .av{width:30px;height:30px;font-size:17px}
 .strip .q .t{font-size:15px}.strip .q small{font-size:12px}.strip .q .pts{font-size:20px}.strip .q .n{display:none}
 .strip p,.strip .mut{margin:0!important;font-size:14px;white-space:nowrap}
+.strip .panel>h2,.strip .panel>.chip{flex:none}.strip .panel>.mut{overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:24vw}
 .strip .vs{flex-direction:row;font-size:16px;gap:18px}.strip .vs .hint{display:none}
 .strip .keys{margin:0;font-size:14px}.strip .btns button{padding:5px 10px;min-height:32px;font-size:14px}
 .strip .bigname{font-size:22px}.strip .hint{display:none}
@@ -150,6 +151,32 @@ input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2p
 .livebar{position:absolute;left:0;right:0;bottom:0;padding:14px 22px;background:linear-gradient(transparent,#000c);display:flex;align-items:center;gap:16px;font-size:20px;font-weight:800;pointer-events:none}
 .livebar .meter{flex:1;height:16px}
 .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#120a2aee;text-align:center;padding:30px;z-index:5}
+.kwait{z-index:4}
+.kwait .sing{display:flex;gap:40px;justify-content:center}
+.kwait .sg{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:24px;font-weight:800}
+.kwait .sg .av{width:120px;height:120px;font-size:70px;border:4px solid #ffffff33}
+.kwait .sg.ok .av{border-color:var(--green);box-shadow:0 0 30px #22c55e88}
+.kwait .sg .st{font-size:18px;color:var(--mut)}.kwait .sg.ok .st{color:#7dffa8}
+.kwait .sg:not(.ok) .av{animation:pulse .9s ease-in-out infinite alternate}
+.livebar .lv{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.livebar .lv .av{width:44px;height:44px;font-size:24px;flex:none}
+.livebar .lv .meter{flex:1}
+.duo{position:absolute;inset:0;z-index:6;padding:20px;gap:12px!important;background:radial-gradient(circle at 50% 40%,#3a1675,#0b0620 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;overflow:hidden}
+.duo .ttl{font-size:24px;color:var(--mut);max-width:80%}
+.duo .vs3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;width:min(1100px,92%)}
+.duo .side{display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .6s,filter .6s,opacity .6s}
+.duo .side.l{animation:duoL .7s cubic-bezier(.2,.9,.3,1.2) both}.duo .side.r{animation:duoR .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes duoL{from{transform:translateX(-60vw)}to{transform:none}}@keyframes duoR{from{transform:translateX(60vw)}to{transform:none}}
+.duo .side .av{width:min(17vh,170px);height:min(17vh,170px);font-size:min(10vh,100px);border:5px solid #fff3}
+.duo .side .nm{font-size:34px;font-weight:900}
+.duo .side .num{font-family:"Baloo 2",system-ui,sans-serif;font-size:min(11vh,100px);line-height:1;color:var(--yel)}
+.duo .side .cr{height:44px;opacity:0;transform:scale(.3) translateY(30px);transition:all .5s cubic-bezier(.2,.9,.3,1.4)}.duo .side .cr svg{height:100%}
+.duo .side.dwin{transform:scale(1.12)}.duo .side.dwin .cr{opacity:1;transform:none}.duo .side.dwin .av{border-color:var(--yel);box-shadow:0 0 60px #ffd23f99}
+.duo .side.dlose{filter:grayscale(.8) brightness(.6);transform:scale(.9)}
+.duo .vsb{font-family:"Baloo 2",system-ui,sans-serif;font-size:80px;color:#fff;text-shadow:0 0 30px #ff3d8b;animation:vsP .8s .3s ease-in-out infinite alternate}
+@keyframes vsP{to{transform:scale(1.15)}}
+.duo .res{font-size:clamp(34px,6vh,56px);font-weight:900;color:var(--yel);opacity:0;transform:scale(.5);transition:all .5s cubic-bezier(.2,.9,.3,1.4)}.duo .res.on{opacity:1;transform:none}
+.duo .sub{font-size:20px;color:var(--mut)}
 .over>.av{width:130px;height:130px;font-size:80px;border:4px solid var(--yel)}
 .big{font-family:"Baloo 2",system-ui,sans-serif;font-size:140px;font-weight:800;color:var(--yel);line-height:1}
 .stars{font-size:50px;letter-spacing:8px;color:var(--yel)}
@@ -269,6 +296,9 @@ table.rtab td.p10{color:#7dffa8}table.rtab td.p5{color:var(--yel)}table.rtab td.
 .ghead h2{font-size:24px}
 .now{font-weight:800}
 #micBtn.on{background:var(--green)}
+#micBtn.need{animation:pulse .8s ease-in-out infinite alternate;box-shadow:0 0 0 4px var(--yel)}
+.kwp{background:#ffd23f22;border:2px solid var(--yel);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+#duoSel button{flex:1 1 40%;padding:8px 10px}
 .res{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .res li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center}
 .res img{width:96px;height:54px;object-fit:cover;border-radius:10px;background:#0006}
@@ -347,7 +377,9 @@ details summary{cursor:pointer;font-weight:800}
       <div class="play" id="play">
       <div id="kStage" class="hide">
         <div id="player"></div>
-        <div class="livebar hide" id="live"><span class="av" id="liveAv"></span><span id="liveName"></span><div class="meter"><i id="liveMeter"></i></div><span id="liveNum">0</span></div>
+        <div class="livebar hide" id="live"></div>
+        <div class="cover kwait hide" id="kWait"></div>
+        <div class="duo hide" id="duoBox"></div>
         <div class="cover" id="kCover">
           <h2>🎤 Karaokê</h2>
           <p>Busque a música no celular e adicione na fila.</p>
@@ -418,6 +450,7 @@ details summary{cursor:pointer;font-weight:800}
         <button class="sec" id="pauseBtn">⏯ Pausar</button>
         <button class="sec" id="skipBtn">⏭ Pular</button>
       </div>
+      <div id="kWaitPh"></div>
       <button id="micBtn">🎙 Ligar microfone para pontuar</button>
       <div id="micArea" class="hide">
         <div class="meter"><i id="volMeter"></i></div>
@@ -431,6 +464,8 @@ details summary{cursor:pointer;font-weight:800}
     </div>
     <div class="card">
       <h2>Buscar música</h2>
+      <p class="msg" style="margin:0">Quem vai cantar a próxima que você adicionar?</p>
+      <div class="row" id="duoSel"></div>
       <form id="searchForm" class="row">
         <input id="q" placeholder="Música ou artista" enterkeyhint="search">
         <button style="flex:none">Buscar</button>
@@ -782,7 +817,7 @@ function tv(){
     peer.on('connection', c => {
       c.on('open', () => { conns.add(c); send(c); });
       c.on('data', d => { try { handle(d, c); } catch(e){ console.error(e); } });
-      c.on('close', () => { conns.delete(c); render(); });
+      c.on('close', () => { conns.delete(c); if (mode === 'karaoke') sync(); else render(); });
     });
     peer.on('error', e => {
       if (e.type === 'unavailable-id') { code = String(Math.floor(1000 + Math.random()*9000)); peer.destroy(); openPeer(); }
@@ -811,11 +846,12 @@ function tv(){
     }
     else if (d.t === 'mode' && (d.m === 'home' || JG[d.m]) && canCtl(c.nome)) setMode(d.m);
     else if (d.t === 'livre' && isHost(c.nome)) { livre = !!d.v; store.set('kc-livre', livre ? '1' : '0'); sync(); }
+    else if (d.t === 'hi') send(c);
     else if (d.t === 'som') { SOM.toggle(); sync(); }
     else if (d.t === 'luz') { AMB.toggle(); sync(); }
     else if (d.t === 'resetRank' && (JG[d.g] || d.g === 'all')) {
       if (!confere(c, d.senha)) return;
-      if (d.g === 'all') rank = {}; else rank[d.g] = {};
+      if (d.g === 'all') rank = {}; else { rank[d.g] = {}; if (d.g === 'karaoke') rank.dueto = {}; }
       saveRank(); reply(c, true, d.g === 'all' ? 'Todos os rankings foram zerados.' : 'Ranking de ' + JG[d.g].nome.replace('\u00AD','') + ' zerado.'); sync();
     }
     else if (d.t === 'removePlayer' && d.nome) {
@@ -900,34 +936,54 @@ function tv(){
   const GM = {};
 
   /* ---------- KARAOKÊ ---------- */
-  const K = {cur:null, queue:[], hist:[], score:null, ending:false, timer:null};
+  const K = {cur:null, queue:[], hist:[], scores:{}, ending:false, timer:null, wait:false, semNota:false, duoT:[]};
+  const kSing = s => s ? [s.cantor, s.duo].filter(Boolean) : [];
+  const micOk = n => [...conns].some(c => c.nome === n && c.kmic && c.open !== false);
+  const kMics = () => P().filter(micOk);
+  function kCheck(){ if (K.wait && started && K.cur && (K.semNota || kSing(K.cur).every(micOk))) kGo(); }
+  function kGo(){ K.wait = false; if (K.cur && player && player.loadVideoById) player.loadVideoById(K.cur.id); sfx('bell'); sync(); }
+  function kLive(){
+    const el = $('#live'); if (!K.cur || K.wait) { el.classList.add('hide'); return; }
+    el.classList.remove('hide');
+    el.innerHTML = K.semNota ? `<div class="lv">${kSing(K.cur).map(av).join('')}<span>${kSing(K.cur).map(esc).join(' & ')} · cantando sem nota</span></div>`
+      : kSing(K.cur).map(n => { const v = (K.scores[n] || {}).v || 0; return `<div class="lv">${av(n)}<span>${esc(n)}</span><div class="meter"><i style="width:${v}%"></i></div><span>${v}</span></div>`; }).join('');
+  }
   GM.karaoke = {
-    pub: () => ({cur:K.cur, queue:K.queue, paused: !!(player && player.getPlayerState && player.getPlayerState() === 2)}),
+    pub: () => ({cur:K.cur, queue:K.queue, wait:K.wait, mics:kMics(), semNota:K.semNota, paused: !!(player && player.getPlayerState && player.getPlayerState() === 2)}),
     enter(){ if (K.cur && player && player.playVideo) player.playVideo(); setTimeout(() => { if (!started) $('#startBtn').focus(); }, 150); },
     leave(){ if (player && player.pauseVideo) player.pauseVideo(); },
-    act(a, v, n){
+    act(a, v, n, c){
+      if (a === 'mic') { if (c) c.kmic = !!v; kCheck(); sync(); return; }
+      if (a === 'semNota') { if (K.wait) { K.semNota = true; kGo(); } return; }
       if (a === 'add' && v && v.song && /^[\w-]{6,20}$/.test(v.song.id)) {
-        K.queue.push({uid: Date.now() + Math.random().toString(36).slice(2,6), id:v.song.id, title:String(v.song.title).slice(0,140), thumb:String(v.song.thumb||''), cantor:n});
+        const duo = typeof v.duo === 'string' && v.duo !== n && P().includes(v.duo) ? v.duo : null;
+        K.queue.push({uid: Date.now() + Math.random().toString(36).slice(2,6), id:v.song.id, title:String(v.song.title).slice(0,140), thumb:String(v.song.thumb||''), cantor:n, duo});
         if (!K.cur && started) kNext(); else sync();
       }
       else if (a === 'remove') { K.queue = K.queue.filter(s => s.uid !== v); sync(); }
       else if (a === 'skip') kFinish();
       else if (a === 'prev') kPrev();
       else if (a === 'pause') kPause();
-      else if (a === 'score' && v && K.cur && v.uid === K.cur.uid) {
-        K.score = {v: +v.v || 0, voz: +v.voz || 0, afin: +v.afin || 0};
-        $('#liveMeter').style.width = K.score.v + '%'; $('#liveNum').textContent = K.score.v;
+      else if (a === 'score' && v && K.cur && v.uid === K.cur.uid && !K.wait && !K.semNota && !K.ending) {
+        const quem = K.cur.duo ? (kSing(K.cur).includes(n) ? n : null) : K.cur.cantor;
+        if (!quem) return;
+        K.scores[quem] = {v: Math.max(0, Math.min(100, +v.v || 0)), voz: +v.voz || 0, afin: +v.afin || 0};
+        kLive();
       }
     },
     render(){
       $('#kCover').classList.toggle('hide', !!K.cur && started);
       $('#startBtn').classList.toggle('hide', started);
-      $('#live').classList.toggle('hide', !K.cur);
-      if (K.cur) { $('#liveName').textContent = K.cur.cantor; $('#liveAv').innerHTML = avHtml(foto(K.cur.cantor)); }
+      kLive();
+      const w = $('#kWait'); w.classList.toggle('hide', !(K.cur && K.wait && started));
+      if (K.cur && K.wait && started) w.innerHTML = `<h2 style="font-size:40px">${K.cur.duo ? 'Dueto!' : 'Prontos para cantar?'}</h2><p>${esc(K.cur.title)}</p>
+        <div class="sing">${kSing(K.cur).map(n => { const ok = micOk(n), on = P().includes(n); return `<div class="sg ${ok ? 'ok' : ''}">${av(n)}${esc(n)}<span class="st">${ok ? '🎙 microfone ligado' : on ? 'ligue o microfone no celular' : 'desconectado'}</span></div>`; }).join('')}</div>
+        <p class="hint" style="font-size:20px">A música começa quando ${K.cur.duo ? 'os dois microfones estiverem ligados' : 'o microfone estiver ligado'}. Para cantar só por diversão, toque em "Cantar sem nota".</p>
+        <button class="sec" data-k="semnota" style="font-size:22px">Cantar sem nota</button>${K.cur.duo && duoRank() ? `<p class="hint" style="font-size:18px">Vitórias em dueto: ${duoRank()}</p>` : ''}`;
       $('#gSide').innerHTML = `
-        <div class="panel"><h2>Cantando agora</h2>${K.cur ? `<div class="chip" style="font-size:20px">${av(K.cur.cantor)}${esc(K.cur.cantor)}</div><div class="mut" style="margin-top:6px">${esc(K.cur.title)}</div>` : '<span class="mut">Ninguém ainda</span>'}</div>
+        <div class="panel"><h2>Cantando agora</h2>${K.cur ? `<div class="chip" style="font-size:20px;white-space:nowrap">${kSing(K.cur).map(av).join('')}${kSing(K.cur).map(esc).join(' & ')}</div><div class="mut" style="margin-top:6px">${esc(K.cur.title)}</div>` : '<span class="mut">Ninguém ainda</span>'}</div>
         <div class="panel" style="max-height:30vh;display:flex;flex-direction:column"><h2>Próximas</h2>
-          <ul class="q">${K.queue.map((s,i) => `<li><span class="n">${i+1}</span>${av(s.cantor)}<div><div class="t">${esc(s.title)}</div><small>${esc(s.cantor)}</small></div></li>`).join('')}</ul>
+          <ul class="q">${K.queue.map((s,i) => `<li><span class="n">${i+1}</span>${kSing(s).map(av).join('')}<div><div class="t">${esc(s.title)}</div><small>${s.duo ? 'Dueto: ' : ''}${kSing(s).map(esc).join(' & ')}</small></div></li>`).join('')}</ul>
           ${K.queue.length ? '' : '<p class="mut" style="margin:0">Fila vazia. Adicione pelo celular.</p>'}</div>
         <div class="panel"><p class="keys"><span><b>⏪</b> volta</span><span><b>⏸ ▶</b> pausa</span><span><b>⏩</b> pula</span></p>
           <div class="btns"><button class="sec" data-k="fs">Tela cheia</button><button class="sec" data-k="prev">Voltar</button><button class="sec" data-k="skip">Pular</button></div></div>`;
@@ -939,19 +995,19 @@ function tv(){
     if (b.dataset.k === 'prev') kPrev();
     if (b.dataset.k === 'skip') kFinish();
   });
+  $('#kWait').addEventListener('click', e => { if (e.target.closest('[data-k=semnota]') && K.wait) { K.semNota = true; kGo(); } });
   function kPause(){
     if (!player || !player.getPlayerState) return;
-    if (!started) { started = true; if (!K.cur && K.queue.length) kNext(); else render(); return; }
+    if (!started) { started = true; if (!K.cur && K.queue.length) kNext(); else { render(); kCheck(); } return; }
+    if (K.wait) return;
     player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
   }
   function kPlay(song){
-    clearTimeout(K.timer); K.ending = false; K.score = null;
-    $('#scoreBox').classList.add('hide');
-    $('#liveMeter').style.width = '0%'; $('#liveNum').textContent = '0';
-    K.cur = song;
-    if (K.cur && player && player.loadVideoById) player.loadVideoById(K.cur.id);
-    else if (player && player.stopVideo) player.stopVideo();
-    sync();
+    clearTimeout(K.timer); K.duoT.forEach(clearTimeout); K.duoT = []; K.ending = false; K.scores = {}; K.semNota = false;
+    $('#scoreBox').classList.add('hide'); $('#duoBox').classList.add('hide');
+    K.cur = song; K.wait = !!song;
+    if (player && player.stopVideo) player.stopVideo();
+    sync(); kCheck();
   }
   function kNext(){ if (K.cur) { K.hist.push(K.cur); if (K.hist.length > 30) K.hist.shift(); } kPlay(K.queue.shift() || null); }
   function kPrev(){
@@ -964,18 +1020,45 @@ function tv(){
     if (K.ending) { kNext(); return; }
     K.ending = true;
     if (player && player.pauseVideo) player.pauseVideo();
-    if (K.score && K.score.v > 0) {
-      const s = K.score.v, nst = Math.round(s/20), nome = K.cur.cantor;
+    if (K.cur.duo && !K.semNota && !K.wait) { kDuoEnd(); return; }
+    const sc = K.scores[K.cur.cantor];
+    if (sc && sc.v > 0 && !K.semNota) {
+      const s = sc.v, nst = Math.round(s/20), nome = K.cur.cantor;
       addBest('karaoke', nome, s);
       const pos = rankList('karaoke').findIndex(x => x.nome === nome) + 1;
       $('#scAv').innerHTML = avHtml(foto(nome));
       $('#scName').textContent = nome + ' cantou ' + K.cur.title.slice(0,60);
       $('#scNum').textContent = s;
       $('#scStars').textContent = '★'.repeat(nst) + '☆'.repeat(5-nst);
-      $('#scDet').textContent = `Presença ${K.score.voz}% · Afinação ${K.score.afin}% · ${pos}º no ranking · ` + (s>=85?'Arrasou! 🔥': s>=65?'Mandou bem!': s>=40?'Bom ensaio!':'Bora de novo!');
+      $('#scDet').textContent = `Presença ${sc.voz}% · Afinação ${sc.afin}% · ${pos}º no ranking · ` + (s>=85?'Arrasou! 🔥': s>=65?'Mandou bem!': s>=40?'Bom ensaio!':'Bora de novo!');
       $('#scoreBox').classList.remove('hide');
       sync(); K.timer = setTimeout(kNext, 8000);
     } else kNext();
+  }
+  const duoRank = () => rankList('dueto').filter(x => x.main > 0).slice(0,3).map((x,i) => `${md(i)} ${esc(x.nome)} <b style="color:#fff">${x.main}</b>`).join(' &nbsp; ');
+  function kDuoEnd(){
+    const [a, b] = kSing(K.cur), sa = (K.scores[a] || {}).v || 0, sb = (K.scores[b] || {}).v || 0;
+    if (!sa && !sb) { kNext(); return; }
+    if (sa) addBest('karaoke', a, sa); if (sb) addBest('karaoke', b, sb);
+    const win = sa > sb ? a : sb > sa ? b : null;
+    addRound('dueto', [a, b]); if (win) addPts('dueto', win, 1);
+    const box = $('#duoBox'), side = (n, cls) => `<div class="side ${cls}" data-n="${esc(n)}"><div class="cr">${CROWN}</div>${av(n)}<div class="nm">${esc(n)}</div><div class="num">0</div></div>`;
+    box.innerHTML = `<div class="ttl">Dueto · ${esc(K.cur.title.slice(0,70))}</div><div class="vs3">${side(a,'l')}<div class="vsb">VS</div>${side(b,'r')}</div><div class="res"></div><div class="sub"></div>`;
+    box.classList.remove('hide'); SOM.duck(8); sfx('drum');
+    const nums = box.querySelectorAll('.num'), t0 = performance.now(), D = 2600;
+    const step = now => { const k = Math.min(1, (now - t0)/D), e = 1 - Math.pow(1-k, 3); nums[0].textContent = Math.round(sa*e); nums[1].textContent = Math.round(sb*e); if (k < 1 && !box.classList.contains('hide')) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+    K.duoT.push(setTimeout(() => {
+      const sides = box.querySelectorAll('.side');
+      if (win) { sides.forEach(s => s.classList.add(s.dataset.n === win ? 'dwin' : 'dlose')); sfx('fanfare'); }
+      else sfx('bell');
+      const r = box.querySelector('.res'); r.textContent = win ? `${win} venceu o dueto!` : 'Empate! Os dois arrasaram!'; r.classList.add('on');
+      const pos = rankList('dueto').findIndex(x => x.nome === win) + 1;
+      const vw = win ? ((rank.dueto || {})[win] || {}).pts || 1 : 0;
+      box.querySelector('.sub').innerHTML = (win ? `${esc(win)}: ${vw} ${vw === 1 ? 'vitória' : 'vitórias'} em dueto · ${pos}º lugar` : 'Ninguém leva o ponto desta vez.') + `<br>Ranking de duetos: ${duoRank()}`;
+      AMB.flash && AMB.flash('#ffd23f');
+    }, D + 900));
+    sync(); K.timer = setTimeout(kNext, 11000);
   }
   window.onYouTubeIframeAPIReady = () => {
     player = new YT.Player('player', {
@@ -988,7 +1071,7 @@ function tv(){
     });
   };
   { const yt = document.createElement('script'); yt.src = 'https://www.youtube.com/iframe_api'; document.body.appendChild(yt); }
-  $('#startBtn').onclick = () => { started = true; if (!K.cur && K.queue.length) kNext(); else render(); };
+  $('#startBtn').onclick = () => { started = true; if (!K.cur && K.queue.length) kNext(); else { render(); kCheck(); } };
   // teclas do controle (só no karaokê)
   const K_PREV = ['MediaRewind','MediaTrackPrevious','ColorF0Red','1'], C_PREV = [412, 403, 177, 49, 97];
   const K_PAUSE = ['MediaPlayPause','MediaPause','MediaPlay','ColorF1Green','ColorF2Yellow','2'], C_PAUSE = [19, 179, 415, 10252, 404, 405, 50, 98];
@@ -1683,18 +1766,38 @@ function phone(code){
   /* ---------- conexão ---------- */
   const peer = new Peer();
   const setConn = (txt, ok) => { $('#conn').textContent = txt; $('#conn').classList.toggle('ok', !!ok); };
+  let lastMsg = 0, rcT = null, connAt = 0;
   function connect(){
-    conn = peer.connect(PREF + code, {reliable:true});
-    conn.on('open', () => { setConn('Conectado', true); sendPerfil(); });
-    conn.on('data', d => { if (d && d.t === 'pong') { PHX.pong && PHX.pong(d); return; }
+    clearTimeout(rcT);
+    if (kicked) return;
+    if (peer.destroyed) { location.reload(); return; }
+    if (peer.disconnected) { try { peer.reconnect(); } catch(e){} return; }   // o 'open' do peer chama connect de novo
+    const old = conn, c = peer.connect(PREF + code, {reliable:true}); conn = c; connAt = Date.now();
+    if (old && old !== c) { try { old.close(); } catch(e){} }
+    c.on('open', () => { if (c !== conn) return; setConn('Conectado', true); lastMsg = Date.now(); sendPerfil(); micSent = null; });
+    c.on('close', () => { if (kicked || c !== conn) return; setConn('Reconectando…'); rcT = setTimeout(connect, 2000); });
+    c.on('error', () => { if (c === conn && !kicked) { rcT = setTimeout(connect, 2000); } });
+    c.on('data', d => { if (c !== conn) return; lastMsg = Date.now(); if (d && d.t === 'pong') { PHX.pong && PHX.pong(d); return; }
       if (d && d.t === 'kicked') { kicked = true; $('#ph').innerHTML = '<div class="card" style="margin-top:30px;text-align:center"><h2>' + (d.closed ? 'A sala foi encerrada' : 'Você foi removido da sala') + '</h2><p class="msg">Se foi engano, toque abaixo para entrar de novo.</p><button onclick="location.reload()">Entrar de novo</button></div>'; return; }
       if (d && d.t === 'adminRes') { const t = (d.ok ? '✅ ' : '⚠ ') + d.msg; $('#admMsg').textContent = t; $('#rkMsg').textContent = t; return; }
       if (d && d.t === 'state') { if (d.perfis) perfis = d.perfis; st = d; try { render(); } catch(e){ console.error(e); } } });
-    conn.on('close', () => { if (kicked) return; setConn('Reconectando…'); setTimeout(connect, 3000); });
   }
+  // ao voltar para a página (depois de minimizar), confere a conexão e reconecta sozinho
+  function revive(){
+    if (kicked || document.visibilityState !== 'visible') return;
+    if (conn && !conn.open && Date.now() - connAt < 6000) return;   // já está conectando
+    if (!conn || !conn.open || peer.disconnected) { setConn('Reconectando…'); connect(); return; }
+    const t0 = Date.now(); try { conn.send({t:'hi'}); } catch(e){}
+    setTimeout(() => { if (lastMsg < t0 && !kicked) { setConn('Reconectando…'); connect(); } }, 2500);
+  }
+  document.addEventListener('visibilitychange', revive);
+  window.addEventListener('pageshow', e => { if (e.persisted) revive(); });
+  window.addEventListener('online', revive);
+  setInterval(() => { if (Date.now() - lastMsg > 25000) revive(); }, 10000);
+  peer.on('disconnected', () => { if (!kicked) setTimeout(() => { try { if (peer.disconnected && !peer.destroyed) peer.reconnect(); } catch(e){} }, 1500); });
   let kicked = false;
   peer.on('open', connect);
-  peer.on('error', e => { setConn(e.type === 'peer-unavailable' ? 'TV não encontrada' : 'Sem conexão'); if (e.type === 'peer-unavailable') setTimeout(connect, 4000); });
+  peer.on('error', e => { setConn(e.type === 'peer-unavailable' ? 'TV não encontrada' : 'Sem conexão'); if (['peer-unavailable','network','server-error','socket-error','socket-closed'].includes(e.type)) { clearTimeout(rcT); rcT = setTimeout(connect, 4000); } });
   const tx = m => { if (conn && conn.open) conn.send(m); else setConn('TV desconectada'); };
   const txIn = (a, v) => tx({t:'in', g:st.mode, a, v});
   function sendPerfil(){ if (nome && conn && conn.open) conn.send({t:'perfil', nome, foto}); }
@@ -2003,7 +2106,7 @@ function phone(code){
       };
       r.onend = () => {
         if (this.interim) { this.finals += ' ' + this.interim; this.interim = ''; }
-        if (this.wantOn) setTimeout(() => { if (this.wantOn) { try { this.session(); } catch(e){} } }, 60);
+        if (this.wantOn && !document.hidden) setTimeout(() => { if (this.wantOn && !document.hidden) { try { this.session(); } catch(e){} } }, 60);
       };
       r.onerror = () => {};
       try { r.start(); } catch(e){}
@@ -2048,13 +2151,30 @@ function phone(code){
   /* ---------- karaokê no celular ---------- */
   function kRender(){
     const g = st.g || {cur:null, queue:[]};
-    $('#nowPh').textContent = g.cur ? `${g.cur.cantor} — ${g.cur.title}` : 'Nada tocando';
+    const sing = g.cur ? [g.cur.cantor, g.cur.duo].filter(Boolean) : [];
+    $('#nowPh').textContent = g.cur ? `${sing.join(' & ')} — ${g.cur.title}` : 'Nada tocando';
+    const souEu = !!g.cur && sing.includes(nome);
+    const kw = $('#kWaitPh');
+    if (g.cur && g.wait) {
+      const falta = sing.filter(n => !(g.mics || []).includes(n));
+      kw.innerHTML = `<div class="kwp"><b>${g.cur.duo ? '👥 Dueto' : '🎤 Vez de ' + esc(g.cur.cantor)}: a TV está esperando ${falta.length ? 'o microfone de ' + falta.map(esc).join(' e ') : 'para começar'}.</b>${souEu && !mic.on ? '<span>Toque no botão verde abaixo para ligar o seu.</span>' : ''}<button class="sec" id="semNotaBtn">Cantar sem nota</button></div>`;
+    } else kw.innerHTML = '';
+    $('#micBtn').classList.toggle('need', !!(g.cur && g.wait && souEu && !mic.on));
+    const others = (st.players || []).filter(x => x !== nome);
+    if (kDuo && !others.includes(kDuo)) kDuo = '';
+    $('#duoSel').innerHTML = `<button type="button" class="sec ${kDuo ? '' : 'sel'}" data-duo="">🎤 Só eu</button>` + others.map(x => `<button type="button" class="sec ${kDuo === x ? 'sel' : ''}" data-duo="${esc(x)}">👥 Dueto com ${esc(x)}</button>`).join('');
+    // avisa a TV se o microfone está ligado (e corrige se ela não souber, por exemplo depois de reconectar)
+    const tvSabe = (g.mics || []).includes(nome);
+    if (nome && tvSabe !== mic.on && micSent !== mic.on + ':' + Math.floor(Date.now()/1500)) { micSent = mic.on + ':' + Math.floor(Date.now()/1500); kTx('mic', mic.on); }
     $('#queuePh').innerHTML = (g.queue || []).map(s => `<li><img src="${esc(s.thumb)}" alt=""><div><div class="t">${esc(s.title)}</div><span class="msg">${esc(s.cantor)}</span></div><button class="sec" data-rm="${esc(s.uid)}">Tirar</button></li>`).join('');
     $('#emptyPh').classList.toggle('hide', (g.queue || []).length > 0);
     const uid = g.cur ? g.cur.uid : null;
     if (uid !== mic.uid) mic.reset(uid);
   }
   const kTx = (a, v) => tx({t:'in', g:'karaoke', a, v});
+  let kDuo = '', micSent = null;
+  $('#duoSel').onclick = e => { const b = e.target.closest('[data-duo]'); if (!b) return; kDuo = b.dataset.duo; kRender(); };
+  $('#kWaitPh').onclick = e => { if (e.target.closest('#semNotaBtn')) kTx('semNota'); };
   $('#queuePh').onclick = e => { const b = e.target.closest('[data-rm]'); if (b) kTx('remove', b.dataset.rm); };
   $('#pauseBtn').onclick = () => kTx('pause');
   $('#skipBtn').onclick = () => kTx('skip');
@@ -2077,13 +2197,14 @@ function phone(code){
   };
   $('#results').onclick = e => {
     const b = e.target.closest('[data-add]'); if (!b) return;
-    kTx('add', {song: found[+b.dataset.add]});
+    kTx('add', {song: found[+b.dataset.add], duo: kDuo || null});
     b.textContent = '✓'; b.disabled = true;
   };
   const mic = {
     on:false, uid:null, ticks:0, voiced:0, afSum:0, afN:0, ctx:null, an:null, buf:null, timer:null, lock:null,
     reset(uid){ if (uid === this.uid) return; this.uid = uid; this.ticks = this.voiced = this.afSum = this.afN = 0; show(0,0,0); },
     async start(){
+      if (this.on) return;
       try {
         const s = await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false, noiseSuppression:false}});
         this.ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -2093,18 +2214,20 @@ function phone(code){
         this.on = true; this.timer = setInterval(() => this.tick(), 100);
         try { this.lock = await navigator.wakeLock.request('screen') } catch(e){}
         $('#micBtn').textContent = '🎙 Microfone ligado (toque para desligar)'; $('#micBtn').classList.add('on'); $('#micArea').classList.remove('hide');
+        kTx('mic', true); if (st.mode === 'karaoke') kRender();
       } catch(e) { $('#micBtn').textContent = '⚠ Sem acesso ao microfone. Libere nas configurações.'; }
     },
     stop(){
       clearInterval(this.timer); this.on = false;
       try { this.stream.getTracks().forEach(t => t.stop()); this.ctx.close(); this.lock && this.lock.release(); } catch(e){}
       $('#micBtn').textContent = '🎙 Ligar microfone para pontuar'; $('#micBtn').classList.remove('on'); $('#micArea').classList.add('hide');
+      kTx('mic', false); if (st.mode === 'karaoke') kRender();
     },
     tick(){
       this.an.getFloatTimeDomainData(this.buf);
       const {rms, f} = pitch(this.buf, this.ctx.sampleRate);
       $('#volMeter').style.width = Math.min(100, rms*400) + '%';
-      if (!this.uid || (st.g && st.g.paused) || st.mode !== 'karaoke') return;
+      if (!this.uid || (st.g && (st.g.paused || st.g.wait || st.g.semNota)) || st.mode !== 'karaoke') return;
       this.ticks++;
       if (rms > 0.03) this.voiced++;
       if (f) { const cents = 1200 * Math.log2(f/440), dev = Math.abs(cents - Math.round(cents/100)*100); this.afSum += Math.max(0, 1 - dev/35); this.afN++; }
@@ -2118,7 +2241,17 @@ function phone(code){
     }
   };
   function show(v, voz, af){ $('#sPts').textContent = v; $('#sVoz').textContent = voz + '%'; $('#sAf').textContent = af + '%'; }
-  $('#micBtn').onclick = () => mic.on ? mic.stop() : mic.start();
+  $('#micBtn').onclick = () => { mic.resume = false; mic.on ? mic.stop() : mic.start(); };
+  // ao minimizar, solta o microfone (assim o WhatsApp e outros apps conseguem gravar) e religa ao voltar
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      if (mic.on) { mic.stop(); mic.resume = true; }
+      if (rec.on) { rec.held = true; try { rec.r && rec.r.stop(); } catch(e){} }
+    } else {
+      if (mic.resume) { mic.resume = false; mic.start(); }
+      if (rec.on && rec.held) { rec.held = false; try { rec.session(); } catch(e){} }
+    }
+  });
 }
 }
 </script>
