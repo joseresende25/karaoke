@@ -11,7 +11,8 @@ const jogos = [
   {id:'memoria', nome:'Memória Coletiva', ico:'🧠', cor:'#4338ca', desc:'Memorize a TV e responda rápido'},
   {id:'reflexo', nome:'Reflexo Rápido', ico:'⚡', cor:'#15803d', desc:'Aperte na hora certa!'},
   {id:'movimento', nome:'Mão Firme', ico:'📱', cor:'#be185d', desc:'O celular vira controle: incline, equilibre e chacoalhe'},
-  {id:'pares', nome:'Memória Maluca', ico:'🃏', cor:'#0d9488', desc:'Jogo da memória com tudo misturado'}
+  {id:'pares', nome:'Memória Maluca', ico:'🃏', cor:'#0d9488', desc:'Jogo da memória com tudo misturado'},
+  {id:'coelho', nome:'Cajadada!', ico:'🐰', cor:'#65a30d', desc:'Acerte o coelho que sai da toca (cuidado com a armadura)'}
 ];
 const BF = 'font-family="Baloo 2,Arial,sans-serif" font-weight="900"';
 const art = {
@@ -19,11 +20,12 @@ const art = {
   escolha:`<svg viewBox="0 0 120 100"><path d="M60 14v72M36 86h48" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 30h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 30l-12 26h24zM102 30l-12 26h24z" fill="none" stroke="#fde68a" stroke-width="3"/><path d="M6 56a12 7 0 0 0 24 0z" fill="#fb923c"/><path d="M90 56a12 7 0 0 0 24 0z" fill="#a78bfa"/><circle cx="60" cy="14" r="6" fill="#fde68a"/><text x="18" y="52" text-anchor="middle" font-size="14" fill="#fff" ${BF}>A</text><text x="102" y="52" text-anchor="middle" font-size="14" fill="#fff" ${BF}>B</text></svg>`,
   quemgrupo:`<svg viewBox="0 0 120 100"><g fill="#fff" opacity=".9"><circle cx="24" cy="40" r="11"/><path d="M8 84c0-17 7-26 16-26s16 9 16 26z"/><circle cx="96" cy="40" r="11"/><path d="M80 84c0-17 7-26 16-26s16 9 16 26z"/></g><circle cx="60" cy="34" r="14" fill="#fde68a"/><path d="M38 88c0-21 10-32 22-32s22 11 22 32z" fill="#fde68a"/><path d="M60 6l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#facc15"/><path d="M20 22l14 8M100 22l-14 8" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/></svg>`,
   memoria:`<svg viewBox="0 0 120 100"><path d="M60 14c-14-8-34 0-34 16-12 4-14 22-4 30 0 14 16 22 28 16 4 6 16 6 20 0 12 6 28-2 28-16 10-8 8-26-4-30 0-16-20-24-34-16z" fill="#c4b5fd"/><path d="M60 16v66M44 30c6 2 8 8 6 14M76 30c-6 2-8 8-6 14M38 56c6-2 12 0 14 6M82 56c-6-2-12 0-14 6" stroke="#6d28d9" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="6" y="80" width="16" height="16" rx="3" fill="#ef4444"/><rect x="26" y="80" width="16" height="16" rx="3" fill="#3b82f6"/><rect x="78" y="80" width="16" height="16" rx="3" fill="#22c55e"/><rect x="98" y="80" width="16" height="16" rx="3" fill="#facc15"/></svg>`,
+  coelho:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="86" rx="44" ry="12" fill="#713f12"/><path d="M46 52C40 26 44 12 50 12s8 16 6 40zM74 52C80 26 76 12 70 12s-8 16-6 40z" fill="#f5f5f4"/><ellipse cx="60" cy="68" rx="24" ry="20" fill="#f5f5f4"/><circle cx="52" cy="64" r="4" fill="#111"/><circle cx="68" cy="64" r="4" fill="#111"/><ellipse cx="60" cy="72" rx="4" ry="3" fill="#f472b6"/><ellipse cx="60" cy="88" rx="40" ry="8" fill="#92400e"/><rect x="88" y="8" width="8" height="52" rx="4" fill="#a16207" transform="rotate(30 92 34)"/><path d="M20 30l6 4M16 42l8 1M24 20l4 6" stroke="#fde047" stroke-width="4" stroke-linecap="round"/></svg>`,
   pares:`<svg viewBox="0 0 120 100"><rect x="14" y="22" width="40" height="54" rx="7" fill="#fff" transform="rotate(-12 34 49)"/><text x="34" y="58" text-anchor="middle" font-size="26" transform="rotate(-12 34 49)">🦄</text><rect x="66" y="22" width="40" height="54" rx="7" fill="#fff" transform="rotate(12 86 49)"/><text x="86" y="58" text-anchor="middle" font-size="26" transform="rotate(12 86 49)">🦄</text><rect x="40" y="30" width="40" height="54" rx="7" fill="#115e59" stroke="#5eead4" stroke-width="3"/><text x="60" y="66" text-anchor="middle" font-size="28" fill="#5eead4" ${BF}>?</text></svg>`,
   movimento:`<svg viewBox="0 0 120 100"><rect x="10" y="70" width="100" height="10" rx="5" fill="#fde68a"/><rect x="40" y="14" width="40" height="58" rx="7" fill="#1f2937" stroke="#fff" stroke-width="3"/><circle cx="60" cy="43" r="14" fill="none" stroke="#f9a8d4" stroke-width="3"/><circle cx="63" cy="41" r="6" fill="#86efac"/><path d="M20 40q-6 10 0 20M100 40q6 10 0 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
   reflexo:`<svg viewBox="0 0 120 100"><circle cx="60" cy="52" r="38" fill="#14532d" stroke="#fff" stroke-width="4"/><circle cx="60" cy="52" r="28" fill="#22c55e"/><path d="M66 22L46 56h14l-6 26 22-36H62z" fill="#fde047" stroke="#713f12" stroke-width="2" stroke-linejoin="round"/></svg>`
 };
-const mus = {quemsou:'mystery', escolha:'arcade', quemgrupo:'arcade', memoria:'chill', reflexo:'tense', movimento:'arcade', pares:'chill'};
+const mus = {quemsou:'mystery', escolha:'arcade', quemgrupo:'arcade', memoria:'chill', reflexo:'tense', movimento:'arcade', pares:'chill', coelho:'arcade'};
 
 /* ---------- ícones e formas (desenhos próprios: a TV mostra emoji em branco) ---------- */
 const IC = {
@@ -67,6 +69,40 @@ const css = `
 .play[data-g=quemgrupo]{background:radial-gradient(circle at 50% 40%,#155e75,#082f49 70%)}
 .play[data-g=memoria]{background:radial-gradient(#ffffff10 1.5px,transparent 2px) 0 0/26px 26px,radial-gradient(ellipse at 50% 0,#4338ca,#1e1b4b 70%)}
 .play[data-g=reflexo]{background:#111827}
+.cards{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.play[data-g=coelho]{background:linear-gradient(#7dd3fc 0,#bae6fd 22%,#65a30d 22%,#4d7c0f 100%)}
+.cjwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.cjcampo{display:grid;gap:1vh 4vw;height:100%;max-width:100%;transition:filter .4s;padding-top:6vh}
+.play[data-g=coelho] .gtitle h2,.play[data-g=coelho] .tmr{color:#fff;text-shadow:0 2px 10px #000a,0 0 2px #000}
+.cjcampo.apagao{filter:brightness(.12)}.cjcampo.apagao .bicho.on svg circle[r="5"]{fill:#fde047}
+.cjcampo.apagao .bicho.on{filter:drop-shadow(0 0 10px #fde047)}
+.toca{position:relative;min-width:0;min-height:0;overflow:visible}
+.toca .monte{position:absolute;left:0;right:0;bottom:0;height:40%;z-index:2;background:radial-gradient(ellipse at 50% 30%,#1c0f05 0 38%,#78350f 40% 62%,#92400e 64%,transparent 66%);display:flex;align-items:flex-end;justify-content:center}
+.toca .monte span{font-family:"Baloo 2",system-ui,sans-serif;font-size:2.6vh;color:#fef3c7;background:#0006;border-radius:10px;padding:0 10px;margin-bottom:-1.2vh}
+.toca .bicho{position:absolute;left:50%;bottom:18%;height:135%;aspect-ratio:1;transform:translate(-50%,55%) scale(.3);opacity:0;transition:transform .14s ease-out,opacity .1s;z-index:1;clip-path:inset(0 0 0 0)}
+.toca .bicho svg{width:100%;height:100%}
+.toca .bicho.on{transform:translate(-50%,0) scale(1);opacity:1}
+.toca .bicho.bonk{transform:translate(-50%,40%) scale(.85) rotate(-20deg)!important;filter:brightness(1.6)}
+.toca .bicho.clang{animation:cjClang .35s}.toca .bicho.ouch{animation:cjClang .25s}
+@keyframes cjClang{25%{transform:translate(-55%,0) rotate(-8deg)}75%{transform:translate(-45%,0) rotate(8deg)}}
+.toca .bicho .hp{position:absolute;top:-6%;left:50%;transform:translateX(-50%);color:#ef4444;font-size:2.4vh;letter-spacing:2px;text-shadow:0 2px 4px #0008}
+.toca .bicho.gigante{height:165%;bottom:14%}
+.toca.boom::after{content:'';position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle,#fde047,#f97316 40%,transparent 70%);animation:cjBoom .6s forwards;z-index:3}
+@keyframes cjBoom{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
+.cjpop{position:absolute;left:50%;top:10%;transform:translateX(-50%);font-family:"Baloo 2",system-ui,sans-serif;font-size:3vh;white-space:nowrap;z-index:5;animation:cjPop 1.1s ease-out forwards;text-shadow:0 2px 6px #000}
+.cjpop.g{color:#fff;text-shadow:0 0 8px #16a34a,0 2px 4px #000}.cjpop.b{color:#fff;text-shadow:0 0 8px #dc2626,0 2px 4px #000}
+@keyframes cjPop{from{opacity:1;transform:translate(-50%,0) scale(1.2)}to{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+.cjevt{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);font-family:"Baloo 2",system-ui,sans-serif;font-size:6vh;color:#fff;text-shadow:0 4px 20px #000,0 0 30px #f97316;opacity:0;pointer-events:none;white-space:nowrap;z-index:6}
+.cjevt.on{animation:cjEvt 2.6s ease forwards}
+@keyframes cjEvt{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}25%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0}}
+.cjgo{position:absolute;inset:0;display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif;font-size:10vh;color:#fff;text-shadow:0 6px 30px #000;pointer-events:none;animation:cjGo 3s forwards;z-index:7}
+@keyframes cjGo{0%,85%{opacity:1}100%{opacity:0}}
+.cjdemo{display:flex;gap:22px}.cjdemo>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px}
+.cjdemo .cjd{width:100px;height:100px}.cjdemo .cjd svg{width:100%;height:100%}.cjdemo .ok{color:#86efac;font-weight:900}.cjdemo .bad{color:#fca5a5;font-weight:900}
+.cjph{display:grid;gap:10px}
+.cjb{aspect-ratio:1.2;border-radius:50%/40%;background:radial-gradient(ellipse at 50% 35%,#1c0f05 0 35%,#78350f 37% 70%,#92400e 72%);border:none;font-family:"Baloo 2",system-ui,sans-serif;font-size:26px;color:#fef3c7;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 6px 0 #451a03}
+.cjb.hit{animation:cjHit .18s}
+@keyframes cjHit{50%{transform:scale(.88);background:radial-gradient(ellipse at 50% 35%,#fde047 0 35%,#78350f 37% 70%,#92400e 72%)}}
 .play[data-g=pares]{background:radial-gradient(circle at 20% 10%,#14b8a655,transparent 40%),radial-gradient(circle at 85% 90%,#f472b655,transparent 40%),repeating-conic-gradient(from 0deg at 50% 50%,#ffffff05 0 10deg,transparent 10deg 20deg),#0b1f2a}
 .prwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
 .prgrid{display:grid;gap:1.2vh;height:100%;max-width:100%}
@@ -1246,5 +1282,147 @@ function phonePares(A){
   };
 }
 
-return {jogos, art, mus, css, tv: A => { tv(A); tvMov(A); tvPares(A); }, phone: A => { phone(A); phoneMov(A); phonePares(A); }};
+/* ======================================================================
+   CAJADADA! — acerte o coelho que sai das tocas (todos ao mesmo tempo)
+   ====================================================================== */
+const CJ_TIPOS = {
+  normal:  {pts:10,  life:1, nome:'Coelho'},
+  armadura:{pts:-15, life:1.15, nome:'Coelho de armadura'},
+  dourado: {pts:25,  life:0.6, nome:'Coelho dourado'},
+  gigante: {pts:30,  life:1.8, hp:3, nome:'Coelhão'},
+  bomba:   {pts:-20, life:1, nome:'Bomba'}
+};
+const CJ_EVT = {chuva:'CHUVA DE COELHOS!', apagao:'APAGÃO! Achem os olhinhos…', turbo:'TURBO! Tudo mais rápido!'};
+function cjArt(t){
+  const ears = c => `<path d="M34 46C26 18 30 4 38 4s10 18 8 42z" fill="${c}"/><path d="M66 46C74 18 70 4 62 4s-10 18-8 42z" fill="${c}"/><path d="M37 40c-3-16-2-28 1-30M63 40c3-16 2-28-1-30" stroke="#f9a8d4" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+  const face = (c, extra) => `${ears(c)}<ellipse cx="50" cy="64" rx="30" ry="27" fill="${c}"/><circle cx="39" cy="60" r="5" fill="#111"/><circle cx="61" cy="60" r="5" fill="#111"/><circle cx="40.5" cy="58.5" r="1.6" fill="#fff"/><circle cx="62.5" cy="58.5" r="1.6" fill="#fff"/><ellipse cx="50" cy="70" rx="5" ry="3.5" fill="#f472b6"/><path d="M44 76q6 5 12 0" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="45" y="78" width="4" height="6" rx="1" fill="#fff"/><rect x="51" y="78" width="4" height="6" rx="1" fill="#fff"/>${extra || ''}`;
+  if (t === 'armadura') return `<svg viewBox="0 0 100 100">${face('#e5e7eb', `<path d="M22 58c0-22 12-32 28-32s28 10 28 32H22z" fill="#94a3b8" stroke="#475569" stroke-width="3"/><rect x="47" y="26" width="6" height="32" fill="#64748b"/><circle cx="30" cy="54" r="2.5" fill="#475569"/><circle cx="70" cy="54" r="2.5" fill="#475569"/><path d="M14 66l14-6 2 22-12 6z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><path d="M86 66l-14-6-2 22 12 6z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>`)}</svg>`;
+  if (t === 'dourado') return `<svg viewBox="0 0 100 100"><defs><radialGradient id="cjg" cx=".4" cy=".35"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#eab308"/></radialGradient></defs>${face('url(#cjg)', '<path d="M18 30l4 6 6-2-4 6 4 6-6-2-4 6v-7l-7-3 7-3z" fill="#fff"/><path d="M82 20l3 5 5-1-3 4 3 5-5-1-3 5v-6l-5-2 5-2z" fill="#fff"/>')}</svg>`;
+  if (t === 'gigante') return `<svg viewBox="0 0 100 100">${face('#a8a29e', '<path d="M30 46l8 3M70 46l-8 3" stroke="#111" stroke-width="4" stroke-linecap="round"/>')}</svg>`;
+  if (t === 'bomba') return `<svg viewBox="0 0 100 100"><circle cx="48" cy="62" r="30" fill="#1f2937"/><circle cx="38" cy="52" r="8" fill="#ffffff22"/><rect x="58" y="26" width="14" height="12" rx="3" fill="#6b7280" transform="rotate(35 65 32)"/><path d="M70 26q8-14 18-10" stroke="#a16207" stroke-width="3" fill="none"/><circle cx="88" cy="15" r="6" fill="#f97316"/><circle cx="88" cy="15" r="3" fill="#fde047"/></svg>`;
+  return `<svg viewBox="0 0 100 100">${face('#f5f5f4')}</svg>`;
+}
+
+function tvCoelho(A){
+  const {GM, sync, area, areaK, side, titleRow, av, P, addPts, addRound, sfx, podiumHtml, isHost, host} = A;
+  const CJ = {phase:'lobby', dur:60, tocas:9, imp:true, pts:{}, ent:{}, end:0, t0:0, iv:null, nextAt:0, evt:null, evtEnd:0, evtsLeft:[], fx:{}, cd:{}, round:0, msg:'', seq:0, hits:{}};
+  const cols = () => CJ.tocas === 9 ? 3 : 4;
+  const el = i => document.querySelector(`#cjCampo .toca[data-i="${i}"]`);
+  function show(i){ const t = el(i); if (!t) return; const e = CJ.ent[i], b = t.querySelector('.bicho');
+    if (!e) { b.classList.remove('on'); return; }
+    b.innerHTML = cjArt(e.tipo) + (e.hp ? `<span class="hp">${'❤'.repeat(e.hp)}</span>` : ''); b.className = 'bicho on ' + e.tipo; }
+  function pop(i, txt, good){ const t = el(i); if (!t) return; const d = document.createElement('div'); d.className = 'cjpop ' + (good ? 'g' : 'b'); d.innerHTML = txt; t.appendChild(d); setTimeout(() => d.remove(), 1100); }
+  function spawnTipo(){
+    if (!CJ.imp || CJ.evt === 'chuva') return Math.random() < (CJ.imp ? 0.1 : 0) ? 'dourado' : 'normal';
+    const p = Math.min(1, (Date.now() - CJ.t0)/(CJ.dur*1000));
+    const w = [['normal', 58 - 15*p], ['armadura', 12 + 14*p], ['dourado', 6], ['gigante', 5], ['bomba', 7 + 5*p]];
+    let r = Math.random()*w.reduce((a, x) => a + x[1], 0); for (const [k, v] of w) { if ((r -= v) < 0) return k; } return 'normal';
+  }
+  function loop(){
+    const now = Date.now();
+    if (now > CJ.end) return fim();
+    const p = Math.min(1, (now - CJ.t0)/(CJ.dur*1000));
+    // eventos surpresa
+    if (CJ.evt && now > CJ.evtEnd) { CJ.evt = null; document.getElementById('cjCampo')?.classList.remove('apagao', 'turbo'); const b = document.getElementById('cjEvt'); if (b) b.textContent = ''; }
+    if (!CJ.evt && CJ.evtsLeft.length && now - CJ.t0 > CJ.evtsLeft[0].at) {
+      const e = CJ.evtsLeft.shift(); CJ.evt = e.k; CJ.evtEnd = now + 4500; sfx(e.k === 'apagao' ? 'boom' : 'alarm');
+      const c = document.getElementById('cjCampo'); if (c && e.k !== 'chuva') c.classList.add(e.k);
+      const b = document.getElementById('cjEvt'); if (b) { b.textContent = CJ_EVT[e.k]; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
+    }
+    // some quem passou do tempo
+    for (const i in CJ.ent) if (now > CJ.ent[i].until) { delete CJ.ent[i]; show(i); }
+    const turbo = CJ.evt === 'turbo' ? 0.55 : 1;
+    const maxAt = CJ.evt === 'chuva' ? CJ.tocas - 1 : 1 + Math.floor(p*3);
+    if (now >= CJ.nextAt && Object.keys(CJ.ent).length < maxAt) {
+      const livres = [...Array(CJ.tocas).keys()].filter(i => !CJ.ent[i]);
+      if (livres.length) {
+        const i = pick(livres), tipo = spawnTipo(), T = CJ_TIPOS[tipo];
+        const life = (1500 - 650*p) * T.life * turbo * (CJ.evt === 'chuva' ? 0.8 : 1);
+        CJ.ent[i] = {tipo, until: now + life, hp: T.hp || 0, id: ++CJ.seq, by:{}}; show(i);
+      }
+      CJ.nextAt = now + (CJ.evt === 'chuva' ? 160 : (1000 - 560*p)*turbo*(0.7 + Math.random()*0.6));
+    }
+    const tm = document.getElementById('cjTime'); if (tm) { const s = Math.max(0, Math.ceil((CJ.end - now)/1000)); if (tm.textContent !== String(s)) { tm.textContent = s; if (s <= 5 && s > 0) sfx('tick'); } }
+  }
+  function fim(){
+    clearInterval(CJ.iv); CJ.iv = null; CJ.ent = {}; CJ.phase = 'fim'; CJ.round++; sfx('fanfare');
+    Object.entries(CJ.pts).forEach(([n,p]) => addPts('coelho', n, Math.max(0, p))); addRound('coelho', Object.keys(CJ.pts)); sync();
+  }
+  const add = (n, v) => { CJ.pts[n] = (CJ.pts[n] || 0) + v; };
+  function hit(n, i){
+    const now = Date.now(); if ((CJ.cd[n] || 0) > now) return; CJ.cd[n] = now + 180;
+    const e = CJ.ent[i];
+    if (!e) { add(n, -1); CJ.fx[n] = {id: now, t:'Errou a toca! −1', g:0}; pop(i, `−1 ${esc(n)}`, 0); sfx('click'); sync(); return; }
+    const T = CJ_TIPOS[e.tipo];
+    if (e.tipo === 'armadura') { add(n, T.pts); CJ.fx[n] = {id: now, t:'Tinha armadura! −15', g:0}; pop(i, `🛡 −15 ${esc(n)}`, 0); sfx('bad'); const b = el(i)?.querySelector('.bicho'); if (b) { b.classList.remove('clang'); void b.offsetWidth; b.classList.add('clang'); } sync(); return; }
+    if (e.tipo === 'bomba') { add(n, T.pts); delete CJ.ent[i]; show(i); CJ.fx[n] = {id: now, t:'BOMBA! −20', g:0}; pop(i, `💥 −20 ${esc(n)}`, 0); sfx('boom'); const t = el(i); if (t) { t.classList.remove('boom'); void t.offsetWidth; t.classList.add('boom'); } sync(); return; }
+    if (e.tipo === 'gigante' && e.hp > 1) { e.hp--; e.by[n] = 1; add(n, 5); CJ.fx[n] = {id: now, t:'Cajadada! +5 (mais uma!)', g:1}; pop(i, `+5 ${esc(n)}`, 1); sfx('place'); show(i); el(i)?.querySelector('.bicho')?.classList.add('ouch'); sync(); return; }
+    add(n, T.pts); delete CJ.ent[i];
+    const b = el(i)?.querySelector('.bicho'); if (b) { b.classList.add('bonk'); setTimeout(() => show(i), 220); }
+    CJ.fx[n] = {id: now, t: e.tipo === 'dourado' ? 'COELHO DOURADO! +25' : e.tipo === 'gigante' ? 'Derrubou o Coelhão! +30' : 'Pegou! +10', g:1};
+    pop(i, `+${T.pts} ${esc(n)}`, 1); sfx(e.tipo === 'dourado' ? 'treasure' : e.tipo === 'gigante' ? 'fanfare' : 'good'); sync();
+  }
+  GM.coelho = {
+    pub: () => ({phase:CJ.phase, dur:CJ.dur, tocas:CJ.tocas, cols:cols(), imp:CJ.imp, pts:CJ.pts, fx:CJ.fx, left:secsLeft(CJ.end), round:CJ.round, msg:CJ.msg}),
+    act(a, v, n){
+      if (CJ.phase === 'play') { if (a === 'hit') { const i = +v; if (i >= 0 && i < CJ.tocas) hit(n, i); } return; }
+      if (!isHost(n)) return;
+      if (a === 'dur') { if (![45,60,90].includes(+v)) return; CJ.dur = +v; }
+      else if (a === 'tocas') { if (![9,12].includes(+v)) return; CJ.tocas = +v; }
+      else if (a === 'imp') CJ.imp = v === '1';
+      else if (a === 'start') {
+        const ps = P(); if (!ps.length) { CJ.msg = 'Conectem os celulares.'; sync(); return; }
+        const evts = CJ.imp ? shuffle(Object.keys(CJ_EVT)).slice(0, CJ.dur >= 60 ? 3 : 2).map((k, j, arr) => ({k, at: (CJ.dur*1000)*(0.18 + 0.7*(j + Math.random()*0.6)/arr.length)})) : [];
+        Object.assign(CJ, {phase:'play', pts:{}, ent:{}, fx:{}, cd:{}, evt:null, evtsLeft:evts, msg:''}); ps.forEach(x => CJ.pts[x] = 0);
+        CJ.t0 = Date.now() + 3000; CJ.end = CJ.t0 + CJ.dur*1000; CJ.nextAt = CJ.t0; sfx('bell'); sync();
+        clearInterval(CJ.iv); CJ.iv = setInterval(() => { if (Date.now() >= CJ.t0) loop(); }, 40); return;
+      } else return;
+      sync();
+    },
+    leave(){ clearInterval(CJ.iv); CJ.iv = null; if (CJ.phase === 'play') CJ.phase = 'lobby'; CJ.ent = {}; },
+    render(){
+      side(`<h2>Placar</h2><ul class="q">${Object.entries(CJ.pts).sort((a,b) => b[1] - a[1]).map(([n,p]) => `<li>${av(n)}<div><div class="t">${esc(n)}</div></div><span class="pts">${p}</span></li>`).join('') || '<li class="mut">—</li>'}</ul>`);
+      if (CJ.phase === 'lobby') return area(`${titleRow('Cajadada!')}<div class="center" style="flex-direction:column;gap:18px;text-align:center">
+        <div class="cjdemo">${['normal','armadura','dourado','gigante','bomba'].map(t => `<div><div class="cjd">${cjArt(t)}</div><b>${CJ_TIPOS[t].nome}</b><span class="${CJ_TIPOS[t].pts > 0 ? 'ok' : 'bad'}">${CJ_TIPOS[t].pts > 0 ? '+' : ''}${CJ_TIPOS[t].pts}${t === 'gigante' ? ' (3 cajadadas)' : ''}</span></div>`).join('')}</div>
+        <p class="hint">Olhe para a TV e bata na toca certa pelo celular. Quem acertar primeiro leva os pontos.<br>${CJ.imp ? 'Cuidado: <b style="color:#fff">coelho de armadura e bomba tiram pontos</b>, e vêm imprevistos (chuva de coelhos, apagão, turbo)!' : 'Imprevistos desligados: só coelhos normais.'} Bater em toca vazia: −1.</p>
+        <div class="bigname" style="font-size:26px">${CJ.dur}s · ${CJ.tocas} tocas · imprevistos ${CJ.imp ? 'ligados' : 'desligados'}</div>
+        <p class="hint" style="font-size:18px">Anfitrião: <b style="color:#fff">${esc(host() || '—')}</b> · a partida começa pelo celular</p><p class="hint" style="color:var(--yel)">${esc(CJ.msg)}</p></div>`);
+      if (CJ.phase === 'fim') return areaK('cj-fim-' + CJ.round, podiumHtml('Cajadada!', Object.entries(CJ.pts).sort((a,b) => b[1] - a[1]).filter(x => x[1] > 0)));
+      const c = cols(), r = CJ.tocas / c;
+      areaK('cj-play-' + CJ.round + '-' + CJ.t0, `<div class="gtitle"><h2>Cajadada!</h2><span class="tmr" id="cjTime">${CJ.dur}</span></div>
+        <div class="cjwrap"><div id="cjCampo" class="cjcampo" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr);aspect-ratio:${c*1.4}/${r}">
+          ${[...Array(CJ.tocas).keys()].map(i => `<div class="toca" data-i="${i}"><div class="bicho"></div><div class="monte"><span>${i + 1}</span></div></div>`).join('')}
+        </div><div id="cjEvt" class="cjevt"></div><div class="cjgo" style="animation-delay:0s">${Date.now() < CJ.t0 ? 'Preparar…' : ''}</div></div>`);
+      Object.keys(CJ.ent).forEach(show);
+    }
+  };
+}
+
+function phoneCoelho(A){
+  const {VIEWS, txIn, waitP} = A;
+  const host = () => A.st().livre !== false || A.st().host === A.me();
+  const cfg = (label, a, list, cur, isH) => `<p class="msg">${label}</p><div class="row">${list.map(([v,t]) => `<button class="sec ${String(cur) === String(v) ? 'sel' : ''}" ${isH ? `data-a="${a}" data-v="${esc(v)}"` : 'disabled'} style="flex:1 1 28%">${t}</button>`).join('')}</div>`;
+  let lastFx = 0;
+  VIEWS.coelho = (g, p, me) => {
+    const H = host();
+    if (g.phase !== 'play') return {html:`${g.phase === 'fim' ? '<h2>Fim de jogo!</h2>' : ''}
+      ${cfg('Duração:', 'dur', [[45,'45 s'],[60,'60 s'],[90,'90 s']], g.dur, H)}
+      ${cfg('Tocas:', 'tocas', [[9,'9 tocas'],[12,'12 tocas']], g.tocas, H)}
+      ${cfg('Imprevistos (armadura, bomba, apagão…):', 'imp', [['1','Ligados'],['0','Desligados']], g.imp ? '1' : '0', H)}
+      ${H ? `<button data-a="start">▶ ${g.phase === 'fim' ? 'Jogar de novo' : 'Começar'}</button>` : waitP(`Aguardando o anfitrião <b>${esc(A.st().host || '')}</b> começar.`)}
+      ${g.msg ? `<p class="msg" style="color:var(--yel)">${esc(g.msg)}</p>` : ''}`};
+    return {key:'cj-' + g.round + '-' + g.tocas,
+      html:`<div class="ghead"><b style="font-size:20px">👀 Olhe a TV e bata!</b><b class="pbig" id="cjMe" style="font-size:28px">0</b></div>
+        <div class="cjph" style="grid-template-columns:repeat(${g.cols},1fr)">${[...Array(g.tocas).keys()].map(i => `<button class="cjb" data-cj="${i}"><span>${i + 1}</span></button>`).join('')}</div>
+        <p class="msg" id="cjFx" style="text-align:center;font-size:20px;font-weight:900;min-height:28px"></p>`,
+      bind(){ document.querySelectorAll('[data-cj]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); txIn('hit', +b.dataset.cj); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); try { navigator.vibrate && navigator.vibrate(12); } catch(_){} })); },
+      upd(){
+        const m = document.getElementById('cjMe'); if (m) m.textContent = (g.pts || {})[me] || 0;
+        const f = (g.fx || {})[me]; if (f && f.id !== lastFx) { lastFx = f.id; const el = document.getElementById('cjFx'); if (el) { el.textContent = f.t; el.style.color = f.g ? '#7dffa8' : '#ff8080'; }
+          if (!f.g) { try { navigator.vibrate && navigator.vibrate([60, 40, 120]); } catch(_){} } }
+      }};
+  };
+}
+
+return {jogos, art, mus, css, tv: A => { tv(A); tvMov(A); tvPares(A); tvCoelho(A); }, phone: A => { phone(A); phoneMov(A); phonePares(A); phoneCoelho(A); }};
 })();
