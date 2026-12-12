@@ -146,5 +146,58 @@ quemgrupo: [
 memoria: {
   cores: [['Vermelho','#ef4444'],['Azul','#3b82f6'],['Verde','#22c55e'],['Amarelo','#facc15'],['Roxo','#a855f7'],['Laranja','#f97316'],['Rosa','#ec4899'],['Branco','#f8fafc'],['Marrom','#92400e'],['Cinza','#9ca3af']],
   palavras: ['CADEIRA','JANELA','LIMÃO','FOGUETE','PIANO','TAPETE','MOCHILA','CAMELO','RELÓGIO','PANELA','GIRASSOL','TROVÃO','BIGODE','PIPOCA','ESCADA','VIOLÃO','PIRATA','SAPATO','CASTELO','ABACAXI','BALEIA','TOMADA','ESPELHO','CHINELO','DRAGÃO','LAGOA','MARTELO','COMETA','BULE','PALHAÇO','CENOURA','TELHADO','PINGUIM','MÚSICA','NUVEM','FARINHA','BONECA','PONTE','LANTERNA','SORVETE','CAVALO','BANDEIRA','GELADEIRA','TAMBOR','PEDRA','CACHIMBO','ÂNCORA','TECLADO','PIMENTA','ESTRELA']
+},
+/* ---------- Memória Maluca (jogo da memória) ----------
+   'itens': cartas para o modo "pares iguais" → [categoria, nome]
+   'combos': pares que combinam (modo bagunçado) → [categoria A, nome A, categoria B, nome B]
+   Categorias aceitas: filme, serie, personagem, desenho, novela, musica, comida, animal, lugar, objeto, esporte */
+pares: {
+  /* Figuras (emojis). Ficam coloridos na TV com o Twemoji. Misture à vontade. */
+  figuras: ['🐶','🐱','🦁','🐸','🐵','🐼','🐧','🦉','🦄','🐙','🦀','🐢','🦒','🦓','🐘','🦩','🐝','🦋','🐌','🦖',
+    '🍕','🍔','🌭','🍟','🍩','🍪','🍉','🍌','🍓','🍍','🥑','🌽','🥥','🧀','🍦','🎂','🍿','🥐','🌮','🍣',
+    '⚽','🏀','🎾','🏈','🎱','🛹','🏆','🎯','🎲','🎮','🎸','🎺','🥁','🎤','🎧','🎨','🎬','📷','📺','💡',
+    '🚀','🚗','🚲','🚁','⛵','🚂','🛸','🏰','🗿','🌋','🌈','⭐','🌙','🌵','🌻','🍄','🔥','💎','🎁','🎈',
+    '👑','🎩','👓','🧦','👟','🧸','🪁','🔑','🧲','⏰','📚','🧩','🧪','🔭','🪐','🦷','👻','🤖','👽','💩',
+    '😂','😎','🥶','🤡','😱','🥳','😴','🤠','🇧🇷','🇯🇵','🇫🇷','🇺🇸','🇮🇹','🇦🇷'],
+  itens: [
+    ['filme','Titanic'],['filme','Avatar'],['filme','Tropa de Elite'],['filme','Cidade de Deus'],['filme','O Rei Leão'],['filme','Matrix'],['filme','Jurassic Park'],['filme','Toy Story'],['filme','O Auto da Compadecida'],['filme','De Volta para o Futuro'],['filme','Harry Potter'],['filme','Star Wars'],['filme','Shrek'],['filme','Frozen'],['filme','Barbie'],['filme','Esqueceram de Mim'],
+    ['serie','Friends'],['serie','La Casa de Papel'],['serie','Stranger Things'],['serie','Breaking Bad'],['serie','Game of Thrones'],['serie','The Office'],['serie','Round 6'],['serie','Grey’s Anatomy'],['serie','Chaves'],['serie','Todo Mundo Odeia o Chris'],['serie','Wandinha'],['serie','Sintonia'],
+    ['personagem','Homer Simpson'],['personagem','Bob Esponja'],['personagem','Batman'],['personagem','Mulher-Maravilha'],['personagem','Pikachu'],['personagem','Mario'],['personagem','Sherlock Holmes'],['personagem','Chapolin'],['personagem','Mônica'],['personagem','Cebolinha'],['personagem','Shrek'],['personagem','Coringa'],['personagem','Hermione'],['personagem','Darth Vader'],['personagem','Buzz Lightyear'],['personagem','Seu Madruga'],
+    ['desenho','Pica-Pau'],['desenho','Scooby-Doo'],['desenho','Tom e Jerry'],['desenho','Os Flintstones'],['desenho','Pokémon'],['desenho','Turma da Mônica'],['desenho','Peppa Pig'],['desenho','Bob Esponja'],
+    ['novela','Avenida Brasil'],['novela','O Clone'],['novela','Senhora do Destino'],['novela','Mulheres Apaixonadas'],['novela','Pantanal'],['novela','Vale Tudo'],['novela','Chocolate com Pimenta'],['novela','Rebelde'],
+    ['musica','Evidências'],['musica','Garota de Ipanema'],['musica','Aquarela'],['musica','Ai Se Eu Te Pego'],['musica','Despacito'],['musica','Macarena'],['musica','Bohemian Rhapsody'],['musica','Trem-Bala'],
+    ['comida','Brigadeiro'],['comida','Coxinha'],['comida','Feijoada'],['comida','Pão de Queijo'],['comida','Açaí'],['comida','Pastel'],['comida','Pizza'],['comida','Pamonha'],
+    ['animal','Capivara'],['animal','Preguiça'],['animal','Tucano'],['animal','Pinguim'],['animal','Girafa'],['animal','Polvo'],['animal','Calopsita'],['animal','Vira-lata caramelo'],
+    ['lugar','Cristo Redentor'],['lugar','Torre Eiffel'],['lugar','Lençóis Maranhenses'],['lugar','Pão de Açúcar'],['lugar','Coliseu'],['lugar','Fernando de Noronha'],
+    ['objeto','Controle remoto'],['objeto','Chinelo'],['objeto','Guarda-chuva'],['objeto','Pochete'],['objeto','Fita cassete'],['objeto','Orelhão'],
+    ['esporte','Futebol'],['esporte','Vôlei'],['esporte','Skate'],['esporte','Fórmula 1'],['esporte','Surfe'],['esporte','Capoeira']
+  ],
+  combos: [
+    ['personagem','Batman','lugar','Gotham'],['personagem','Harry Potter','lugar','Hogwarts'],['personagem','Bob Esponja','lugar','Fenda do Biquíni'],['personagem','Homer Simpson','comida','Rosquinha'],
+    ['personagem','Mario','personagem','Luigi'],['personagem','Tom','personagem','Jerry'],['personagem','Mônica','objeto','Sansão'],['personagem','Cebolinha','objeto','Plano infalível'],
+    ['personagem','Chaves','objeto','Barril'],['personagem','Seu Madruga','objeto','Aluguel atrasado'],['personagem','Chapolin','objeto','Marreta biônica'],['personagem','Popeye','comida','Espinafre'],
+    ['personagem','Superman','objeto','Kryptonita'],['personagem','Pikachu','personagem','Ash'],['personagem','Shrek','personagem','Burro'],['personagem','Scooby-Doo','comida','Biscoito Scooby'],
+    ['personagem','Darth Vader','frase','Eu sou seu pai'],['personagem','Buzz Lightyear','frase','Ao infinito e além'],['personagem','Pica-Pau','frase','Hehehe-hê'],['personagem','Sherlock Holmes','personagem','Watson'],
+    ['serie','Friends','lugar','Central Perk'],['serie','La Casa de Papel','objeto','Máscara de Dalí'],['serie','Stranger Things','lugar','Mundo Invertido'],['serie','Breaking Bad','personagem','Walter White'],
+    ['serie','Game of Thrones','objeto','Trono de Ferro'],['serie','The Office','personagem','Michael Scott'],['serie','Round 6','comida','Biscoito de açúcar'],['serie','Wandinha','personagem','Mãozinha'],
+    ['filme','Titanic','objeto','Iceberg'],['filme','Matrix','objeto','Pílula vermelha'],['filme','Jurassic Park','animal','Dinossauro'],['filme','O Rei Leão','personagem','Simba'],
+    ['filme','Tropa de Elite','personagem','Capitão Nascimento'],['filme','O Auto da Compadecida','personagem','João Grilo'],['filme','Esqueceram de Mim','personagem','Kevin'],['filme','Frozen','personagem','Olaf'],
+    ['filme','Toy Story','personagem','Woody'],['filme','De Volta para o Futuro','objeto','DeLorean'],['filme','Star Wars','objeto','Sabre de luz'],['filme','Cidade de Deus','personagem','Zé Pequeno'],
+    ['novela','Avenida Brasil','personagem','Carminha'],['novela','O Clone','frase','Inshallah'],['novela','Senhora do Destino','personagem','Nazaré'],['novela','Pantanal','animal','Onça'],
+    ['novela','Vale Tudo','personagem','Odete Roitman'],['novela','Rebelde','musica','Rebelde Way'],
+    ['musica','Evidências','personagem','Chitãozinho & Xororó'],['musica','Garota de Ipanema','lugar','Ipanema'],['musica','Ai Se Eu Te Pego','personagem','Michel Teló'],['musica','Macarena','frase','Ehhh Macarena!'],
+    ['comida','Brigadeiro','objeto','Granulado'],['comida','Feijoada','comida','Couve'],['comida','Pão de Queijo','lugar','Minas Gerais'],['comida','Açaí','lugar','Pará'],
+    ['comida','Pastel','lugar','Feira'],['comida','Coxinha','objeto','Catupiry'],['comida','Pipoca','lugar','Cinema'],['comida','Pamonha','frase','Olha a pamonha!'],
+    ['animal','Capivara','lugar','Lago'],['animal','Tucano','objeto','Bico gigante'],['animal','Pinguim','lugar','Antártida'],['animal','Preguiça','objeto','Rede'],
+    ['animal','Vira-lata caramelo','objeto','Nota de 200'],['animal','Calopsita','objeto','Topete'],
+    ['lugar','Cristo Redentor','lugar','Rio de Janeiro'],['lugar','Torre Eiffel','lugar','Paris'],['lugar','Coliseu','lugar','Roma'],['lugar','Lençóis Maranhenses','lugar','Maranhão'],
+    ['esporte','Futebol','objeto','Chuteira'],['esporte','Fórmula 1','personagem','Ayrton Senna'],['esporte','Skate','objeto','Shape'],['esporte','Surfe','objeto','Prancha'],
+    ['esporte','Vôlei','lugar','Praia'],['esporte','Capoeira','musica','Berimbau'],
+    ['personagem','Saci','objeto','Gorro vermelho'],['personagem','Curupira','objeto','Pés virados para trás'],['personagem','Iara','lugar','Fundo do rio'],['personagem','Boitatá','objeto','Cobra de fogo'],
+    ['personagem','Mula sem cabeça','objeto','Fogo no pescoço'],['personagem','Boto-cor-de-rosa','lugar','Rio Amazonas'],['personagem','Emília','personagem','Visconde de Sabugosa'],['personagem','Cuca','animal','Jacaré'],
+    ['personagem','Pinóquio','objeto','Nariz que cresce'],['personagem','Alice','animal','Coelho branco'],['personagem','Drácula','comida','Alho'],['personagem','Robin Hood','objeto','Arco e flecha'],
+    ['personagem','Dom Quixote','objeto','Moinho de vento'],['personagem','Frankenstein','objeto','Raio'],['personagem','Cinderela','objeto','Sapatinho de cristal'],['personagem','Chapeuzinho Vermelho','animal','Lobo mau'],
+    ['objeto','Controle remoto','objeto','Sofá'],['objeto','Guarda-chuva','objeto','Chuva'],['objeto','Orelhão','objeto','Ficha telefônica'],['objeto','Fita cassete','objeto','Caneta Bic']
+  ]
 }
 };

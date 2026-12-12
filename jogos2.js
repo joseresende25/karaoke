@@ -10,7 +10,8 @@ const jogos = [
   {id:'quemgrupo', nome:'Quem do Grupo?', ico:'👉', cor:'#0e7490', desc:'Votem em quem mais combina'},
   {id:'memoria', nome:'Memória Coletiva', ico:'🧠', cor:'#4338ca', desc:'Memorize a TV e responda rápido'},
   {id:'reflexo', nome:'Reflexo Rápido', ico:'⚡', cor:'#15803d', desc:'Aperte na hora certa!'},
-  {id:'movimento', nome:'Mão Firme', ico:'📱', cor:'#be185d', desc:'O celular vira controle: incline, equilibre e chacoalhe'}
+  {id:'movimento', nome:'Mão Firme', ico:'📱', cor:'#be185d', desc:'O celular vira controle: incline, equilibre e chacoalhe'},
+  {id:'pares', nome:'Memória Maluca', ico:'🃏', cor:'#0d9488', desc:'Jogo da memória com tudo misturado'}
 ];
 const BF = 'font-family="Baloo 2,Arial,sans-serif" font-weight="900"';
 const art = {
@@ -18,10 +19,11 @@ const art = {
   escolha:`<svg viewBox="0 0 120 100"><path d="M60 14v72M36 86h48" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 30h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 30l-12 26h24zM102 30l-12 26h24z" fill="none" stroke="#fde68a" stroke-width="3"/><path d="M6 56a12 7 0 0 0 24 0z" fill="#fb923c"/><path d="M90 56a12 7 0 0 0 24 0z" fill="#a78bfa"/><circle cx="60" cy="14" r="6" fill="#fde68a"/><text x="18" y="52" text-anchor="middle" font-size="14" fill="#fff" ${BF}>A</text><text x="102" y="52" text-anchor="middle" font-size="14" fill="#fff" ${BF}>B</text></svg>`,
   quemgrupo:`<svg viewBox="0 0 120 100"><g fill="#fff" opacity=".9"><circle cx="24" cy="40" r="11"/><path d="M8 84c0-17 7-26 16-26s16 9 16 26z"/><circle cx="96" cy="40" r="11"/><path d="M80 84c0-17 7-26 16-26s16 9 16 26z"/></g><circle cx="60" cy="34" r="14" fill="#fde68a"/><path d="M38 88c0-21 10-32 22-32s22 11 22 32z" fill="#fde68a"/><path d="M60 6l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#facc15"/><path d="M20 22l14 8M100 22l-14 8" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/></svg>`,
   memoria:`<svg viewBox="0 0 120 100"><path d="M60 14c-14-8-34 0-34 16-12 4-14 22-4 30 0 14 16 22 28 16 4 6 16 6 20 0 12 6 28-2 28-16 10-8 8-26-4-30 0-16-20-24-34-16z" fill="#c4b5fd"/><path d="M60 16v66M44 30c6 2 8 8 6 14M76 30c-6 2-8 8-6 14M38 56c6-2 12 0 14 6M82 56c-6-2-12 0-14 6" stroke="#6d28d9" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="6" y="80" width="16" height="16" rx="3" fill="#ef4444"/><rect x="26" y="80" width="16" height="16" rx="3" fill="#3b82f6"/><rect x="78" y="80" width="16" height="16" rx="3" fill="#22c55e"/><rect x="98" y="80" width="16" height="16" rx="3" fill="#facc15"/></svg>`,
+  pares:`<svg viewBox="0 0 120 100"><rect x="14" y="22" width="40" height="54" rx="7" fill="#fff" transform="rotate(-12 34 49)"/><text x="34" y="58" text-anchor="middle" font-size="26" transform="rotate(-12 34 49)">🦄</text><rect x="66" y="22" width="40" height="54" rx="7" fill="#fff" transform="rotate(12 86 49)"/><text x="86" y="58" text-anchor="middle" font-size="26" transform="rotate(12 86 49)">🦄</text><rect x="40" y="30" width="40" height="54" rx="7" fill="#115e59" stroke="#5eead4" stroke-width="3"/><text x="60" y="66" text-anchor="middle" font-size="28" fill="#5eead4" ${BF}>?</text></svg>`,
   movimento:`<svg viewBox="0 0 120 100"><rect x="10" y="70" width="100" height="10" rx="5" fill="#fde68a"/><rect x="40" y="14" width="40" height="58" rx="7" fill="#1f2937" stroke="#fff" stroke-width="3"/><circle cx="60" cy="43" r="14" fill="none" stroke="#f9a8d4" stroke-width="3"/><circle cx="63" cy="41" r="6" fill="#86efac"/><path d="M20 40q-6 10 0 20M100 40q6 10 0 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
   reflexo:`<svg viewBox="0 0 120 100"><circle cx="60" cy="52" r="38" fill="#14532d" stroke="#fff" stroke-width="4"/><circle cx="60" cy="52" r="28" fill="#22c55e"/><path d="M66 22L46 56h14l-6 26 22-36H62z" fill="#fde047" stroke="#713f12" stroke-width="2" stroke-linejoin="round"/></svg>`
 };
-const mus = {quemsou:'mystery', escolha:'arcade', quemgrupo:'arcade', memoria:'chill', reflexo:'tense', movimento:'arcade'};
+const mus = {quemsou:'mystery', escolha:'arcade', quemgrupo:'arcade', memoria:'chill', reflexo:'tense', movimento:'arcade', pares:'chill'};
 
 /* ---------- ícones e formas (desenhos próprios: a TV mostra emoji em branco) ---------- */
 const IC = {
@@ -65,6 +67,46 @@ const css = `
 .play[data-g=quemgrupo]{background:radial-gradient(circle at 50% 40%,#155e75,#082f49 70%)}
 .play[data-g=memoria]{background:radial-gradient(#ffffff10 1.5px,transparent 2px) 0 0/26px 26px,radial-gradient(ellipse at 50% 0,#4338ca,#1e1b4b 70%)}
 .play[data-g=reflexo]{background:#111827}
+.play[data-g=pares]{background:radial-gradient(circle at 20% 10%,#14b8a655,transparent 40%),radial-gradient(circle at 85% 90%,#f472b655,transparent 40%),repeating-conic-gradient(from 0deg at 50% 50%,#ffffff05 0 10deg,transparent 10deg 20deg),#0b1f2a}
+.prwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.prgrid{display:grid;gap:1.2vh;height:100%;max-width:100%}
+.pc{perspective:900px;min-width:0;min-height:0;aspect-ratio:1}
+.pc.gone{opacity:0;transition:opacity .6s .8s}
+.prroda{position:relative;height:100%;aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(circle,#134e4a 0 30%,#0f3b3a 31% 60%,#0b2e2d 61% 92%,transparent 93%);box-shadow:inset 0 0 0 6px #5eead455,0 0 60px #14b8a633}
+.prroda>.pc{position:absolute;transform:translate(-50%,-50%)}
+.prroda .eixo{position:absolute;left:50%;top:50%;width:8%;height:8%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fde68a,#b45309);box-shadow:0 0 20px #fde68a88}
+.prroda.rolling{animation:prRoll 3s cubic-bezier(.12,.55,.2,1)}
+.prroda.rolling .pc .bk{filter:brightness(1.3)}
+@keyframes prRoll{0%{transform:rotate(0)}100%{transform:rotate(1440deg)}}
+@keyframes prSpin{0%{transform:none}50%{transform:rotate(540deg) scale(.6)}100%{transform:rotate(1080deg)}}
+.pfe.pow{flex-direction:column;background:radial-gradient(circle,#c4b5fd,#7c3aed);color:#fff;font-size:1.6vh}.pfe.pow .tw{width:55%;height:55%}.pfe.pow b{font-size:1.5vh;letter-spacing:1px}
+.pc .in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.pc.up .in{transform:rotateY(180deg)}
+.pc .bk,.pc .fr{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pc .bk{background:repeating-linear-gradient(45deg,#0f766e 0 8px,#115e59 8px 16px);border:3px solid #5eead4;box-shadow:0 4px 12px #0006}
+.pc .bk span{font-family:"Baloo 2",system-ui,sans-serif;font-size:2.2vh;color:#ccfbf1;background:#0008;border-radius:50%;width:52%;height:52%;display:grid;place-items:center}
+.pc .fr{transform:rotateY(180deg);background:#fffbeb;color:#1f2937;border:3px solid #fde68a;flex-direction:column}
+.pc.ok .fr{border-color:#22c55e;box-shadow:0 0 18px #22c55eaa;background:#f0fdf4}
+.pc.bad .fr{border-color:#ef4444;animation:prNo .4s}
+@keyframes prNo{25%{transform:rotateY(180deg) translateX(-6px)}75%{transform:rotateY(180deg) translateX(6px)}}
+.pc.swp .in{animation:prSwp 1.2s ease-in-out 2}
+@keyframes prSwp{0%,100%{transform:none}25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(14deg) scale(1.1)}}
+.pfe{width:100%;height:100%;display:grid;place-items:center;font-size:6vh}.pfe .tw{width:66%;height:66%;object-fit:contain}
+.pft{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3vh;padding:12%;text-align:center;font-size:1.8vh;line-height:1.1;width:100%;height:100%}
+.pft b{font-weight:900;word-break:break-word}
+.pcat{display:inline-flex;align-items:center;gap:3px;color:#fff;font-size:1.1vh;font-weight:800;border-radius:20px;padding:2px 7px}.pcat .twc{width:1.6vh;height:1.6vh}
+.who1{position:absolute;right:3px;bottom:3px}.who1 .av{width:3vh;height:3vh;font-size:1.8vh}
+.prcombo{color:var(--yel);font-weight:900;margin-left:8px;animation:pulse .5s ease-in-out infinite alternate}
+.prbag{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:#7c3aed;color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-size:44px;padding:14px 30px;border-radius:20px;box-shadow:0 10px 40px #0008;animation:prBag 3s ease forwards;pointer-events:none;white-space:nowrap}
+@keyframes prBag{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-10deg)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(3deg)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+.prdemo{display:flex;gap:16px;height:130px}.prdemo .pc{width:130px;height:130px}
+.prph{display:grid;gap:6px}
+.pcb{aspect-ratio:1;min-height:0;padding:2px;font-size:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(45deg,#0f766e 0 6px,#115e59 6px 12px);color:#ccfbf1;font-weight:900}
+.pcb.up{background:#fffbeb;color:#111;outline:3px solid var(--yel)}.pcb.ok{background:#dcfce7;color:#111;opacity:.75}
+.pcb.swp{animation:prSwp 1s ease-in-out 2}.pcb.gone{visibility:hidden}.pcb.spin{animation:prSpin 1.2s}
+#prPow{background:linear-gradient(135deg,#7c3aed,#c026d3);font-size:19px;min-height:60px}
+.pcb .pe{font-size:24px}.pcb .pt{font-size:9px;padding:0 3px;line-height:1.05;font-weight:800;word-break:break-word;border-bottom:3px solid var(--c)}
+.pcb:disabled{opacity:1}
 .play[data-g=movimento]{background:radial-gradient(circle at 50% 120%,#be185d88,transparent 60%),repeating-linear-gradient(0deg,#ffffff06 0 2px,transparent 2px 40px),repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 40px),#1a0b24}
 .mvico{width:min(22vh,200px);height:min(18vh,165px)}.mvico svg{width:100%;height:100%}
 .mvico.go{width:min(26vh,240px);height:min(21vh,200px)}
@@ -1021,5 +1063,188 @@ function phoneMov(A){
   };
 }
 
-return {jogos, art, mus, css, tv: A => { tv(A); tvMov(A); }, phone: A => { phone(A); phoneMov(A); }};
+/* ======================================================================
+   MEMÓRIA MALUCA — jogo da memória por turnos, com temas misturados
+   ====================================================================== */
+// emojis coloridos na TV: Twemoji (CC-BY 4.0, Twitter/X e colaboradores), carregados do jsDelivr
+const twUrl = e => 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/' + [...e].map(c => c.codePointAt(0).toString(16)).filter(x => x !== 'fe0f').join('-') + '.svg';
+const twImg = (e, cls) => `<img class="${cls || 'tw'}" src="${twUrl(e)}" alt="${e}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
+const PR_CAT = {
+  filme:['Filme','🎬','#e11d48'], serie:['Série','📺','#7c3aed'], personagem:['Personagem','🎭','#ea580c'], desenho:['Desenho','🖍','#0891b2'],
+  novela:['Novela','🌹','#be123c'], musica:['Música','🎵','#16a34a'], comida:['Comida','🍴','#ca8a04'], animal:['Animal','🐾','#65a30d'],
+  lugar:['Lugar','📍','#2563eb'], objeto:['Objeto','📦','#9333ea'], esporte:['Esporte','⚽','#059669'], frase:['Frase','💬','#db2777']
+};
+const PR_GRID = {8:[6,3], 10:[7,3], 12:[7,4], 15:[8,4]};
+const PR_MODOS = {figuras:'Figuras', combina:'Combina', bagunca:'Bagunça total'};
+
+// distribui as cartas em anéis (roda): devolve [{x,y}] em % e o tamanho da carta em %
+function prRoda(n){
+  const W = n <= 12 ? [1] : n <= 23 ? [1, .55] : [1, .66, .32];
+  const sum = W.reduce((a,b) => a+b, 0); let left = n; const counts = W.map((w, k) => { const c = k === W.length - 1 ? left : Math.round(n*w/sum); left -= c; return c; });
+  const R0 = 41, size = Math.min(17, 2*Math.PI*R0/counts[0]*0.8), pos = [];
+  counts.forEach((c, k) => { const r = R0*W[k], off = k % 2 ? Math.PI/c : 0;
+    for (let j = 0; j < c; j++) { const a = -Math.PI/2 + off + 2*Math.PI*j/c; pos.push({x: 50 + r*Math.cos(a), y: 50 + r*Math.sin(a)}); } });
+  return {pos, size};
+}
+function tvPares(A){
+  const {GM, sync, area, areaK, side, titleRow, av, chip, P, addPts, addRound, sfx, podiumHtml, isHost, host, D2} = A;
+  const DP = D2.pares || {figuras:['🐶','🐱','🍕','⚽','🚀','🎸','🌈','👑'], combos:[], itens:[]};
+  const PR = {phase:'lobby', modo:'bagunca', pares:12, cards:[], open:[], match:{}, order:[], t:0, pts:{}, end:0, closeAt:0, misses:0, swapN:0, swap:null, swapAt:0, combo:0, round:0, msg:'', last:null, poder:{}, spinAt:0};
+  const TURN = 25;
+  const cur = () => PR.order.length ? PR.order[PR.t % PR.order.length] : null;
+  function deal(){
+    const n = PR.pares, cards = [];
+    const fig = () => shuffle(DP.figuras), cmb = () => shuffle(DP.combos);
+    let nFig = PR.modo === 'figuras' ? n : PR.modo === 'combina' ? 0 : Math.ceil(n/2), nCmb = n - nFig;
+    if (nCmb > DP.combos.length) { nCmb = DP.combos.length; nFig = n - nCmb; }
+    fig().slice(0, nFig).forEach((e, k) => { cards.push({pair:'f'+k, e}); cards.push({pair:'f'+k, e}); });
+    cmb().slice(0, nCmb).forEach(([c1, t1, c2, t2], k) => { cards.push({pair:'c'+k, t:t1, c:c1}); cards.push({pair:'c'+k, t:t2, c:c2}); });
+    cards.push({pair:'poder', poder:true});
+    return shuffle(cards);
+  }
+  const restantes = () => PR.cards.filter((c, i) => !c.poder && !(i in PR.match)).length;
+  function usarPoder(n){
+    const down = PR.cards.map((_, i) => i).filter(i => !(i in PR.match) && !PR.open.includes(i));
+    const vals = shuffle(down.map(i => PR.cards[i])); down.forEach((i, k) => PR.cards[i] = vals[k]);
+    PR.poder[n]--; PR.swapN++; PR.swap = null; PR.spinAt = Date.now(); PR.spinBy = n; sfx('whirl');
+    // catraca da roleta: cliques que aceleram e depois vão freando
+    let t = 0; for (let k = 0; k < 34; k++) { const x = k/33, gap = 40 + 230*Math.pow(Math.abs(x - 0.25)/0.75, 2)*(x > 0.25 ? 1 : 0.4); t += gap; setTimeout(() => sfx('click'), t); }
+    setTimeout(() => sfx('bell'), t + 120);
+  }
+  function nextTurn(){
+    PR.open = []; PR.combo = 0;
+    const ps = P(); let guard = 0;
+    do { PR.t++; guard++; } while (guard <= PR.order.length && !ps.includes(cur()));
+    PR.end = Date.now() + TURN*1000;
+  }
+  function bagunca(){
+    const down = PR.cards.map((_, i) => i).filter(i => !(i in PR.match));
+    if (down.length < 3) return;   // (bagunça automática do modo Bagunça total)
+    const [a, b] = shuffle(down);
+    [PR.cards[a], PR.cards[b]] = [PR.cards[b], PR.cards[a]];
+    PR.swapN++; PR.swap = [a, b]; PR.swapAt = Date.now(); sfx('whirl');
+  }
+  function fim(){
+    PR.phase = 'fim'; PR.round++;
+    Object.entries(PR.pts).forEach(([n,p]) => addPts('pares', n, p)); addRound('pares', PR.order); sync();
+  }
+  const faceHtml = c => c.poder ? `<div class="pfe pow">${twImg('🌀')}<b>PODER</b></div>` : c.e ? `<div class="pfe">${twImg(c.e)}</div>`
+    : `<div class="pft"><span class="pcat" style="background:${PR_CAT[c.c] ? PR_CAT[c.c][2] : '#555'}">${twImg(PR_CAT[c.c] ? PR_CAT[c.c][1] : '❓', 'twc')}${PR_CAT[c.c] ? PR_CAT[c.c][0] : ''}</span><b style="font-size:${c.t.length > 18 ? 0.72 : c.t.length > 11 ? 0.88 : 1.05}em">${esc(c.t)}</b></div>`;
+  function paint(){
+    const g = document.getElementById('prGrid'); if (!g) return;
+    g.querySelectorAll('.pc').forEach(el => {
+      const i = +el.dataset.i, m = PR.match[i];
+      el.classList.toggle('up', PR.open.includes(i) || m != null);
+      el.classList.toggle('gone', !!(PR.cards[i].poder && m != null));
+      el.classList.toggle('ok', m != null);
+      el.classList.toggle('bad', PR.open.length === 2 && PR.open.includes(i) && PR.closeAt > 0);
+      const who = el.querySelector('.who1'); if (who) who.innerHTML = m != null ? av(m) : '';
+    });
+    const ttl = document.getElementById('prTurn'); if (ttl && PR.phase === 'play') ttl.innerHTML = `${av(cur())}Vez de ${esc(cur())}${PR.poder[cur()] ? ` <span class="prcombo">🌀×${PR.poder[cur()]}</span>` : ''}${PR.combo > 1 ? ` <span class="prcombo">combo x${PR.combo}!</span>` : ''}`;
+  }
+  GM.pares = {
+    pub(){
+      const [cols, rows] = PR_GRID[PR.pares];
+      return {phase:PR.phase, modo:PR.modo, pares:PR.pares, cols, rows, cur:cur(), left:secsLeft(PR.end), pts:PR.pts, msg:PR.msg, round:PR.round, swapN:PR.swapN, poder:PR.poder, spin: Date.now() - PR.spinAt < 3500 ? PR.spinBy : null,
+        swap: PR.swap && Date.now() - PR.swapAt < 4000 ? PR.swap : null, combo:PR.combo,
+        cards: PR.phase === 'play' ? PR.cards.map((c, i) => { const m = PR.match[i], up = PR.open.includes(i);
+          return m != null || up ? {s: m != null ? (c.poder ? 3 : 2) : 1, by: m, f: c.poder ? {e:'🌀'} : c.e ? {e:c.e} : {t:c.t, c:c.c}} : {s:0}; }) : []};
+    },
+    act(a, v, n){
+      if (PR.phase === 'lobby' || PR.phase === 'fim') {
+        if (!isHost(n)) return;
+        if (a === 'modo') { if (!PR_MODOS[v]) return; PR.modo = v; }
+        else if (a === 'pares') { if (!PR_GRID[+v]) return; PR.pares = +v; }
+        else if (a === 'start') {
+          const ps = P(); if (!ps.length) { PR.msg = 'Conectem os celulares.'; sync(); return; }
+          Object.assign(PR, {cards:deal(), open:[], match:{}, order:shuffle(ps), t:0, pts:{}, misses:0, swapN:0, swap:null, combo:0, closeAt:0, msg:'', phase:'play', end:Date.now() + TURN*1000, poder:{}, spinAt:0});
+          ps.forEach(x => PR.pts[x] = 0); sfx('bell'); sync(); return;
+        } else return;
+        sync(); return;
+      }
+      if (PR.phase !== 'play' || n !== cur() || PR.closeAt) return;
+      if (a === 'poder') { if ((PR.poder[n] || 0) > 0 && PR.open.length === 0 && restantes() > 2) { usarPoder(n); PR.end = Date.now() + TURN*1000; sync(); } return; }
+      if (a !== 'flip') return;
+      const i = +v; if (!(i >= 0 && i < PR.cards.length) || i in PR.match || PR.open.includes(i)) return;
+      if (PR.cards[i].poder) {   // achou o poder: guarda e continua jogando
+        PR.match[i] = n; PR.poder[n] = (PR.poder[n] || 0) + 1; sfx('treasure'); PR.end = Date.now() + TURN*1000; sync(); return;
+      }
+      PR.open.push(i); sfx('place');
+      if (PR.open.length === 2) {
+        const [x, y] = PR.open;
+        if (PR.cards[x].pair === PR.cards[y].pair) {
+          PR.match[x] = PR.match[y] = n; PR.combo++;
+          const ganho = 10 + (PR.combo > 1 ? 5*(PR.combo - 1) : 0); PR.pts[n] = (PR.pts[n] || 0) + ganho; PR.last = {n, ganho};
+          PR.open = []; PR.end = Date.now() + TURN*1000; sfx(PR.combo > 1 ? 'fanfare' : 'good');
+          if (restantes() === 0) { setTimeout(fim, 1200); sync(); return; }
+        } else { PR.closeAt = Date.now() + 1900; sfx('bad'); }
+      }
+      sync();
+    },
+    tick(now){
+      if (PR.phase !== 'play') return;
+      if (PR.closeAt && now > PR.closeAt) {
+        PR.closeAt = 0; PR.misses++; nextTurn();
+        if (PR.modo === 'bagunca' && PR.misses % 3 === 0) bagunca();
+        sync(); return;
+      }
+      if (!PR.closeAt && (now > PR.end || !P().includes(cur()))) { sfx('wah'); nextTurn(); sync(); }
+    },
+    leave(){ if (PR.phase === 'play') PR.phase = 'lobby'; },
+    render(){
+      side(`<h2>Pares</h2><ul class="q">${Object.entries(PR.pts).sort((a,b) => b[1] - a[1]).map(([n,p]) => `<li>${av(n)}<div><div class="t">${esc(n)}</div></div><span class="pts">${p}</span></li>`).join('') || '<li class="mut">—</li>'}</ul>`);
+      if (PR.phase === 'lobby') return area(`${titleRow('Memória Maluca')}<div class="center" style="flex-direction:column;gap:20px;text-align:center">
+          <div class="prdemo">${['🦄','🍕','🚀'].map(e => `<div class="pc up"><div class="in"><div class="bk"></div><div class="fr"><div class="pfe">${twImg(e)}</div></div></div></div>`).join('')}<div class="pc"><div class="in"><div class="bk"></div><div class="fr"></div></div></div></div>
+          <p class="hint">Jogo da memória por turnos: na sua vez, escolha 2 cartas pelo celular. Achou o par? Ganha pontos e joga de novo (pares seguidos valem bônus).<br>
+          <b style="color:#fff">Figuras</b>: emojis iguais · <b style="color:#fff">Combina</b>: cartas diferentes que formam dupla (Titanic + Iceberg) · <b style="color:#fff">Bagunça total</b>: tudo misturado e as cartas trocam de lugar!<br>🌀 Tem uma carta de <b style="color:#fff">PODER</b> escondida na roda: quem achar guarda e pode usar na sua vez para girar a roda e embaralhar tudo.</p>
+          <div class="bigname" style="font-size:26px">${PR_MODOS[PR.modo]} · ${PR.pares} pares</div>
+          <p class="hint" style="font-size:18px">Anfitrião: <b style="color:#fff">${esc(host() || '—')}</b> · a partida começa pelo celular</p>
+          <p class="hint" style="color:var(--yel)">${esc(PR.msg)}</p><p class="mut" style="font-size:12px">Emojis: Twemoji (CC-BY 4.0)</p></div>`);
+      if (PR.phase === 'fim') return areaK('pr-fim-' + PR.round, podiumHtml('Memória Maluca', Object.entries(PR.pts).sort((a,b) => b[1] - a[1]).filter(x => x[1] > 0)));
+      const [cols, rows] = PR_GRID[PR.pares], L = prRoda(PR.cards.length);
+      const spinning = Date.now() - PR.spinAt < 3200;
+      areaK('pr-' + PR.round + '-' + PR.swapN, `<div class="gtitle"><span class="chip" id="prTurn" style="font-size:28px"></span><span class="tmr" data-end="${PR.end}">${secsLeft(PR.end)}</span></div>
+        <div class="prwrap"><div id="prGrid" class="prroda ${spinning ? 'rolling' : ''}"><div class="eixo"></div>${PR.cards.map((c, i) => `<div class="pc ${PR.swap && PR.swap.includes(i) && Date.now() - PR.swapAt < 3000 ? 'swp' : ''}" data-i="${i}" style="left:${L.pos[i].x.toFixed(2)}%;top:${L.pos[i].y.toFixed(2)}%;width:${L.size.toFixed(2)}%"><div class="in"><div class="bk"><span>${i + 1}</span></div><div class="fr">${faceHtml(c)}<span class="who1"></span></div></div></div>`).join('')}</div>
+        ${spinning ? `<div class="prbag">🌀 ${esc(PR.spinBy)} usou o PODER! Tudo embaralhado!</div>` : PR.swap && Date.now() - PR.swapAt < 3000 ? '<div class="prbag">BAGUNÇA! Duas cartas trocaram de lugar</div>' : ''}</div>`);
+      const tmr = document.querySelector('#gArea .tmr'); if (tmr) tmr.dataset.end = PR.end;
+      paint();
+    }
+  };
+}
+
+function phonePares(A){
+  const {VIEWS, txIn, tmr, waitP} = A;
+  const host = () => A.st().livre !== false || A.st().host === A.me();
+  const cfg = (label, a, list, cur, isH) => `<p class="msg">${label}</p><div class="row">${list.map(([v,t]) => `<button class="sec ${String(cur) === String(v) ? 'sel' : ''}" ${isH ? `data-a="${a}" data-v="${esc(v)}"` : 'disabled'} style="flex:1 1 28%">${t}</button>`).join('')}</div>`;
+  const face = f => f.e ? `<span class="pe">${f.e}</span>` : `<span class="pt" style="--c:${PR_CAT[f.c] ? PR_CAT[f.c][2] : '#555'}">${esc(f.t)}</span>`;
+  VIEWS.pares = (g, p, me) => {
+    const H = host();
+    if (g.phase === 'lobby' || g.phase === 'fim') return {html:`${g.phase === 'fim' ? '<h2>Fim de jogo!</h2>' : ''}
+      ${cfg('Modo:', 'modo', [['figuras','🐶 Figuras'],['combina','🔗 Combina'],['bagunca','🌀 Bagunça total']], g.modo, H)}
+      ${cfg('Tamanho:', 'pares', [[8,'8 pares'],[10,'10 pares'],[12,'12 pares'],[15,'15 pares']], g.pares, H)}
+      ${H ? `<button data-a="start">▶ ${g.phase === 'fim' ? 'Jogar de novo' : 'Começar'}</button>` : waitP(`Aguardando o anfitrião <b>${esc(A.st().host || '')}</b> começar.`)}
+      ${g.msg ? `<p class="msg" style="color:var(--yel)">${esc(g.msg)}</p>` : ''}`};
+    const minha = g.cur === me;
+    return {key:'pr' + g.round + '-' + g.swapN + '-' + g.cards.length + '-' + g.cols + '-' + (g.spin ? 's' : ''),
+      html:`<div class="ghead"><b id="prMsg" style="font-size:20px"></b>${tmr(g.left)}</div><button id="prPow" class="hide" data-a="poder">🌀 Usar poder: girar e embaralhar</button>
+        <div class="prph" style="grid-template-columns:repeat(${g.cols},1fr)">${g.cards.map((_, i) => `<button class="sec" data-a="flip" data-v="${i}" data-pi="${i}">${i + 1}</button>`).join('')}</div>
+        <p class="msg" id="prPts" style="text-align:center"></p>`,
+      upd(){
+        const minha = g.cur === me, ups = g.cards.filter(c => c.s === 1).length;
+        const m = document.getElementById('prMsg'); if (m) m.innerHTML = minha ? (ups === 1 ? 'Agora a 2ª carta!' : '👉 Sua vez! Escolha 2 cartas') : `Vez de ${esc(g.cur || '')}`;
+        document.querySelectorAll('[data-pi]').forEach(b => {
+          const c = g.cards[+b.dataset.pi] || {s:0};
+          b.className = 'sec pcb' + (c.s === 3 ? ' gone' : c.s === 2 ? ' ok' : c.s === 1 ? ' up' : '') + (g.swap && g.swap.includes(+b.dataset.pi) ? ' swp' : '') + (g.spin && !c.s ? ' spin' : '');
+          b.innerHTML = c.s ? face(c.f) : String(+b.dataset.pi + 1);
+          b.disabled = !minha || c.s !== 0 || ups >= 2;
+        });
+        const pw = document.getElementById('prPow'), meus = (g.poder || {})[me] || 0;
+        if (pw) { pw.classList.toggle('hide', !meus); pw.disabled = !minha || ups > 0; pw.textContent = minha ? `🌀 Usar poder: girar e embaralhar (${meus})` : `🌀 Você tem ${meus} poder${meus > 1 ? 'es' : ''} (use na sua vez)`; }
+        const pp = document.getElementById('prPts'); if (pp) pp.innerHTML = `Seus pontos: <b>${(g.pts || {})[me] || 0}</b>` + (g.spin ? `<br>🌀 ${esc(g.spin)} embaralhou tudo!` : '');
+        const t = document.querySelector('#gp .pbig[data-end]'); if (t) t.textContent = g.left;
+      }};
+  };
+}
+
+return {jogos, art, mus, css, tv: A => { tv(A); tvMov(A); tvPares(A); }, phone: A => { phone(A); phoneMov(A); phonePares(A); }};
 })();
